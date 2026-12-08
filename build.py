@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Toolboxar static site generator.
+Usage: python3 build.py  -> writes the full site into ./dist
+Add a tool: append a dict to TOOLS in one of the tools_*.py files, then rebuild.
+"""
+import json, os, shutil, html, datetime, importlib, glob
+
+SITE = "https://toolboxar.com"
+NAME = "Toolboxar"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(ROOT, "dist")
+CONFIG = json.load(open(os.path.join(ROOT, "config.json")))
+TODAY = datetime.date.today().isoformat()
+
+CATS = [
+    ("finance", "Finance Calculators", "💰", "Mortgage, loan, interest, debt and salary calculators."),
+    ("everyday", "Everyday & Date Calculators", "📅", "Percentages, ages, dates, hours and grades."),
+    ("health", "Health & Fitness", "❤️", "BMI, calories and body calculators."),
+    ("image", "Image Tools", "🖼️", "Compress, resize and convert images in your browser."),
+    ("pdf", "PDF Tools", "📄", "Merge, create and compress PDF files privately."),
+    ("developer", "Developer Tools", "🧑‍💻", "JSON, Base64, hashes and other dev utilities."),
+    ("text", "Text Tools", "✍️", "Count, convert and clean up text."),
+    ("generators", "Generators", "✨", "QR codes, passwords, UUIDs and more."),
+    ("converters", "Unit Converters", "📏", "Length, weight, temperature and more."),
+]
+CAT = {c[0]: c for c in CATS}
+
+TOOLS = []
+for f in sorted(glob.glob(os.path.join(ROOT, "tools_*.py"))):
+    mod = importlib.import_module(os.path.basename(f)[:-3])
+    TOOLS.extend(mod.TOOLS)
+BY_SLUG = {t["slug"]: t for t in TOOLS}
+
+esc = html.escape
+
+def ga_snippet():
+    gid = CONFIG.get("ga4_id", "").strip()
+    if not gid:
+        return ""
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>'
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{gid}');</script>")
+
+def adsense_head():
+    pub = CONFIG.get("adsense_client", "").strip()
+    if not pub:
+        return ""
+    return f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={pub}" crossorigin="anonymous"></script>'
+
+def ad(slot_key, cls=""):
+    pub = CONFIG.get("adsense_client", "").strip()
+    slot = CONFIG.get("ad_slots", {}).get(slot_key, "")
+    if not pub or not slot:
+        return f'<div class="ad-slot {cls}"></div>'
+    return (f'<div class="ad-slot {cls}"><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="{pub}" '
+            f'data-ad-slot="{slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+            f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>')
+
+def head(title, desc, path, extra_ld=None, noindex=False):
+    url = SITE + path
+    ld = [{
+        "@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/",
+        "potentialAction": {"@type": "SearchAction", "target": SITE + "/?q={search_term_string}", "query-input": "required name=search_term_string"}
+    }]
+    if extra_ld:
+        ld.extend(extra_ld)
+    meta_verify = ""
+    if CONFIG.get("google_site_verification"):
+        meta_verify = f'<meta name="google-site-verification" content="{esc(CONFIG["google_site_verification"])}">'
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+{'<meta name="robots" content="noindex">' if noindex else ''}
+{meta_verify}
+<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v={TODAY}">
+<script src="/assets/app.js?v={TODAY}"></script>
+{ga_snippet()}
+{adsense_head()}
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/"><span class="logo-mark">🧰</span><span>Toolbox<b>ar</b></span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+<nav class="nav" id="nav">
+<a href="/category/finance/">Finance</a><a href="/category/everyday/">Everyday</a><a href="/category/image/">Image</a>
+<a href="/category/pdf/">PDF</a><a href="/category/developer/">Developer</a><a href="/all-tools/">All tools</a>
+<button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">🌓</button>
+</nav></div></header>
+"""
+
+def footer():
+    cols = []
+    for key in ["finance", "everyday", "image"]:
+        items = [t for t in TOOLS if t["cat"] == key][:6]
+        lis = "".join(f'<li><a href="/{t["slug"]}/">{esc(t["name"])}</a></li>' for t in items)
+        cols.append(f'<div><h4>{esc(CAT[key][1])}</h4><ul>{lis}</ul></div>')
+    return f"""<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="logo" href="/"><span class="logo-mark">🧰</span><span>Toolbox<b>ar</b></span></a>
+<p style="color:var(--muted);margin-top:10px">Free, fast online tools and calculators. Most tools run entirely in your browser, so your files and numbers never leave your device.</p>
+<ul><li><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a></li></ul></div>
+{''.join(cols)}
+</div>
+<div class="copy">© {datetime.date.today().year} Toolboxar.com — Free online tools. Results are for informational purposes only.</div>
+</div></footer>
+</body></html>"""
+
+def card(t):
+    c = CAT[t["cat"]]
+    kw = (t["name"] + " " + t["short"] + " " + " ".join(t.get("keywords", []))).lower()
+    return (f'<a class="card cat-{t["cat"]}" href="/{t["slug"]}/" data-tool="{esc(kw)}"><span class="ic">{t["icon"]}</span>'
+            f'<span><h3>{esc(t["name"])}</h3><p>{esc(t["short"])}</p></span></a>')
+
+def write(path, content):
+    full = os.path.join(DIST, path.strip("/"), "index.html") if not path.endswith(".html") else os.path.join(DIST, path.strip("/"))
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(content)
+
+def build_home():
+    groups = ""
+    for key, title, emoji, desc in CATS:
+        items = [t for t in TOOLS if t["cat"] == key]
+        if not items:
+            continue
+        groups += (f'<section data-group="{key}"><div class="section-title"><h2>{emoji} {esc(title)}</h2>'
+                   f'<a href="/category/{key}/">View all →</a></div><div class="grid">{"".join(card(t) for t in items)}</div></section>')
+    body = f"""<main class="wrap">
+<section class="hero">
+<h1>Free online tools that <span>just work</span></h1>
+<p>{len(TOOLS)}+ fast calculators, converters and file tools. No sign-up, no watermarks, and most tools process everything privately in your browser.</p>
+<div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search tools — e.g. mortgage, compress image, JSON…" autocomplete="off" aria-label="Search tools"></div>
+<div class="badges"><span>🔒 Private — files stay on your device</span><span>⚡ Instant results</span><span>💸 100% free</span></div>
+</section>
+{ad("home_top")}
+{groups}
+<section><div class="section-title"><h2>Browse by category</h2></div><div class="cat-tiles">
+{''.join(f'<a class="cat-tile" href="/category/{k}/"><span class="e">{e}</span><h3>{esc(n)}</h3><p>{esc(d)}</p></a>' for k,n,e,d in CATS if any(t["cat"]==k for t in TOOLS))}
+</div></section>
+<section class="content"><article>
+<h2>About Toolboxar</h2>
+<p>Toolboxar is a free collection of online calculators and utilities built for everyday tasks: working out a mortgage payment, checking how many days are left until a deadline, shrinking a photo so it fits an upload limit, merging PDFs, or formatting a block of JSON. Every tool is designed to load fast, work on phones and computers, and give you a clear answer without making you create an account.</p>
+<p>Where possible, tools run entirely inside your web browser. That means images, PDFs and the numbers you type are processed on your own device and are never uploaded to our servers. Each tool page also explains how the calculation works, shows a worked example and answers common questions, so you can understand and double-check the result.</p>
+</article></section>
+</main>"""
+    write("/", head(f"{NAME} — Free Online Tools, Calculators & Converters",
+                    f"{len(TOOLS)}+ free online tools: mortgage and loan calculators, image compressor, PDF merger, JSON formatter, QR code generator and more. Fast, private, no sign-up.", "/") + body + footer())
+
+def build_all():
+    lis = ""
+    for key, title, emoji, desc in CATS:
+        items = [t for t in TOOLS if t["cat"] == key]
+        if items:
+            lis += f'<h2>{emoji} {esc(title)}</h2><div class="grid">{"".join(card(t) for t in items)}</div>'
+    write("/all-tools/", head(f"All Free Online Tools | {NAME}", f"Browse all {len(TOOLS)} free tools on Toolboxar.", "/all-tools/") +
+          f'<main class="wrap"><div class="crumbs"><a href="/">Home</a> › All tools</div><div class="tool-head"><h1>All tools</h1><p>Every calculator, converter and utility on Toolboxar.</p></div>{lis}</main>' + footer())
+
+def build_categories():
+    for key, title, emoji, desc in CATS:
+        items = [t for t in TOOLS if t["cat"] == key]
+        if not items:
+            continue
+        path = f"/category/{key}/"
+        write(path, head(f"{title} — Free Online | {NAME}", f"{desc} {len(items)} free tools that work in your browser.", path) +
+              f'<main class="wrap"><div class="crumbs"><a href="/">Home</a> › {esc(title)}</div>'
+              f'<div class="tool-head"><h1>{emoji} {esc(title)}</h1><p>{esc(desc)}</p></div>{ad("cat_top")}'
+              f'<div class="grid">{"".join(card(t) for t in items)}</div></main>' + footer())
+
+def build_tool(t):
+    path = f"/{t['slug']}/"
+    c = CAT[t["cat"]]
+    related = [BY_SLUG[s] for s in t.get("related", []) if s in BY_SLUG]
+    if len(related) < 5:
+        related += [x for x in TOOLS if x["cat"] == t["cat"] and x is not t and x not in related][:6 - len(related)]
+    faq = t.get("faq", [])
+    ld = [{
+        "@context": "https://schema.org", "@type": "WebApplication", "name": t["name"], "url": SITE + path,
+        "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": t["meta"]
+    }, {
+        "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": c[1], "item": f"{SITE}/category/{c[0]}/"},
+            {"@type": "ListItem", "position": 3, "name": t["name"], "item": SITE + path}]
+    }]
+    if faq:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in faq]})
+    faq_html = "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{a}</p></details>' for q, a in faq)
+    libs = "".join(f'<script src="{u}"></script>' for u in t.get("libs", []))
+    rel_html = "".join(f'<li><a href="/{r["slug"]}/"><span>{r["icon"]}</span>{esc(r["name"])}</a></li>' for r in related[:6])
+    privacy = '<div class="privacy-note">🔒 Runs in your browser — nothing is uploaded.</div>' if t.get("private", True) else ""
+    body = f"""<main class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/category/{c[0]}/">{esc(c[1])}</a> › {esc(t['name'])}</div>
+<div class="tool-head"><h1>{esc(t['h1'])}</h1><p>{esc(t['sub'])}</p></div>
+<div class="layout">
+<div>
+<div class="panel" id="tool">{t['ui']}{privacy}</div>
+{ad("tool_below")}
+<section class="content"><article>
+{t['content']}
+{('<h2>Frequently asked questions</h2>' + faq_html) if faq else ''}
+<p class="note">Last updated {TODAY}. Results are estimates for informational purposes and are not professional financial, medical or legal advice.</p>
+</article></section>
+</div>
+<aside class="sidebar">
+<div class="panel"><h3>Related tools</h3><ul class="side-links">{rel_html}</ul></div>
+{ad("sidebar", "side")}
+<div class="panel" style="margin-top:16px"><h3>{c[2]} More {esc(c[1])}</h3><a href="/category/{c[0]}/">Browse all →</a></div>
+</aside>
+</div>
+</main>
+{libs}
+<script>{t['js']}</script>
+"""
+    write(path, head(t["title"], t["meta"], path, ld) + body + footer())
+
+PAGES = {}
+def build_pages():
+    import pages
+    for slug, (title, desc, content) in pages.PAGES.items():
+        path = f"/{slug}/"
+        write(path, head(f"{title} | {NAME}", desc, path) +
+              f'<main class="wrap page"><div class="crumbs"><a href="/">Home</a> › {esc(title)}</div><article><h1>{esc(title)}</h1>{content}</article></main>' + footer())
+    write("/404.html", head(f"Page not found | {NAME}", "Page not found", "/404.html", noindex=True) +
+          '<main class="wrap page"><article><h1>Page not found</h1><p>That page does not exist. Try the <a href="/all-tools/">full list of tools</a> or search from the <a href="/">home page</a>.</p></article></main>' + footer())
+
+def build_meta():
+    urls = ["/", "/all-tools/"] + [f"/category/{k}/" for k, *_ in CATS if any(t["cat"] == k for t in TOOLS)] + \
+           [f"/{t['slug']}/" for t in TOOLS] + ["/about/", "/contact/", "/privacy-policy/", "/terms/", "/disclaimer/"]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    for u in urls:
+        pr = "1.0" if u == "/" else ("0.9" if u.count("/") == 2 and not u.startswith("/category") else "0.6")
+        sm += f"<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n"
+    sm += "</urlset>\n"
+    open(os.path.join(DIST, "sitemap.xml"), "w").write(sm)
+    open(os.path.join(DIST, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    pub = CONFIG.get("adsense_client", "").replace("ca-", "")
+    open(os.path.join(DIST, "ads.txt"), "w").write(
+        f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n" if pub else "# ads.txt — AdSense publisher line will be added after approval\n")
+
+def main():
+    if os.path.exists(DIST):
+        shutil.rmtree(DIST)
+    shutil.copytree(os.path.join(ROOT, "static"), DIST)
+    slugs = set()
+    for t in TOOLS:
+        assert t["slug"] not in slugs, "duplicate slug " + t["slug"]
+        slugs.add(t["slug"])
+        build_tool(t)
+    build_home(); build_all(); build_categories(); build_pages(); build_meta()
+    print(f"Built {len(TOOLS)} tools into {DIST}")
+
+if __name__ == "__main__":
+    main()
