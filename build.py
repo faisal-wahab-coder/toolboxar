@@ -4,6 +4,7 @@ Usage: python3 build.py  -> writes the full site into ./dist
 Add a tool: append a dict to TOOLS in one of the tools_*.py files, then rebuild.
 """
 import json, os, shutil, html, datetime, importlib, glob
+from icons import logo, tool_icon, cat_icon
 
 SITE = "https://toolboxar.com"
 NAME = "Toolboxar"
@@ -56,6 +57,7 @@ def ad(slot_key, cls=""):
             f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>')
 
 def head(title, desc, path, extra_ld=None, noindex=False):
+    LOGO = logo(30)
     url = SITE + path
     ld = [{
         "@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/",
@@ -80,7 +82,9 @@ def head(title, desc, path, extra_ld=None, noindex=False):
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v={TODAY}">
 <script src="/assets/app.js?v={TODAY}"></script>
@@ -90,12 +94,12 @@ def head(title, desc, path, extra_ld=None, noindex=False):
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-<a class="logo" href="/"><span class="logo-mark">🧰</span><span>Toolbox<b>ar</b></span></a>
+<a class="logo" href="/" aria-label="Toolboxar home">{LOGO}<span>toolboxar</span></a>
 <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
 <nav class="nav" id="nav">
 <a href="/category/finance/">Finance</a><a href="/category/everyday/">Everyday</a><a href="/category/image/">Image</a>
 <a href="/category/pdf/">PDF</a><a href="/category/developer/">Developer</a><a href="/all-tools/">All tools</a>
-<button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">🌓</button>
+<button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
 </nav></div></header>
 """
 
@@ -107,7 +111,7 @@ def footer():
         cols.append(f'<div><h4>{esc(CAT[key][1])}</h4><ul>{lis}</ul></div>')
     return f"""<footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
-<div><a class="logo" href="/"><span class="logo-mark">🧰</span><span>Toolbox<b>ar</b></span></a>
+<div><a class="logo" href="/" aria-label="Toolboxar home">{logo(28)}<span>toolboxar</span></a>
 <p style="color:var(--muted);margin-top:10px">Free, fast online tools and calculators. Most tools run entirely in your browser, so your files and numbers never leave your device.</p>
 <ul><li><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a></li></ul></div>
 {''.join(cols)}
@@ -117,10 +121,9 @@ def footer():
 </body></html>"""
 
 def card(t):
-    c = CAT[t["cat"]]
     kw = (t["name"] + " " + t["short"] + " " + " ".join(t.get("keywords", []))).lower()
-    return (f'<a class="card cat-{t["cat"]}" href="/{t["slug"]}/" data-tool="{esc(kw)}"><span class="ic">{t["icon"]}</span>'
-            f'<span><h3>{esc(t["name"])}</h3><p>{esc(t["short"])}</p></span></a>')
+    return (f'<a class="card" href="/{t["slug"]}/" data-tool="{esc(kw)}"><span class="ic">{tool_icon(t["slug"], t["cat"])}</span>'
+            f'<h3>{esc(t["name"])}</h3><p>{esc(t["short"])}</p></a>')
 
 def write(path, content):
     full = os.path.join(DIST, path.strip("/"), "index.html") if not path.endswith(".html") else os.path.join(DIST, path.strip("/"))
@@ -134,20 +137,20 @@ def build_home():
         items = [t for t in TOOLS if t["cat"] == key]
         if not items:
             continue
-        groups += (f'<section data-group="{key}"><div class="section-title"><h2>{emoji} {esc(title)}</h2>'
+        groups += (f'<section data-group="{key}"><div class="section-title"><h2><span class="sec-ic">{cat_icon(key, 20)}</span>{esc(title)}</h2>'
                    f'<a href="/category/{key}/">View all →</a></div><div class="grid">{"".join(card(t) for t in items)}</div></section>')
     body = f"""<main class="wrap">
 <section class="hero">
-<h1>Free online tools that <span>just work</span></h1>
-<p>{len(TOOLS)}+ fast calculators, converters and file tools. No sign-up, no watermarks, and most tools process everything privately in your browser.</p>
+<h1>Every tool you need.</h1>
+<p>{len(TOOLS)} free calculators, converters and file tools. Instant, no sign-up — and your files never leave your device.</p>
 <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-<input id="q" type="search" placeholder="Search tools — e.g. mortgage, compress image, JSON…" autocomplete="off" aria-label="Search tools"></div>
-<div class="badges"><span>🔒 Private — files stay on your device</span><span>⚡ Instant results</span><span>💸 100% free</span></div>
+<input id="q" type="search" placeholder="Search tools — e.g. mortgage, compress image, JSON" autocomplete="off" aria-label="Search tools"></div>
+<div class="badges"><span>Private — files stay on your device</span><span>Instant results</span><span>100% free</span></div>
 </section>
 {ad("home_top")}
 {groups}
 <section><div class="section-title"><h2>Browse by category</h2></div><div class="cat-tiles">
-{''.join(f'<a class="cat-tile" href="/category/{k}/"><span class="e">{e}</span><h3>{esc(n)}</h3><p>{esc(d)}</p></a>' for k,n,e,d in CATS if any(t["cat"]==k for t in TOOLS))}
+{''.join(f'<a class="cat-tile" href="/category/{k}/"><span class="e">{cat_icon(k, 22)}</span><h3>{esc(n)}</h3><p>{esc(d)}</p></a>' for k,n,e,d in CATS if any(t["cat"]==k for t in TOOLS))}
 </div></section>
 <section class="content"><article>
 <h2>About Toolboxar</h2>
@@ -163,7 +166,7 @@ def build_all():
     for key, title, emoji, desc in CATS:
         items = [t for t in TOOLS if t["cat"] == key]
         if items:
-            lis += f'<h2>{emoji} {esc(title)}</h2><div class="grid">{"".join(card(t) for t in items)}</div>'
+            lis += f'<h2 class="cat-h"><span class="sec-ic">{cat_icon(key, 20)}</span>{esc(title)}</h2><div class="grid">{"".join(card(t) for t in items)}</div>'
     write("/all-tools/", head(f"All Free Online Tools | {NAME}", f"Browse all {len(TOOLS)} free tools on Toolboxar.", "/all-tools/") +
           f'<main class="wrap"><div class="crumbs"><a href="/">Home</a> › All tools</div><div class="tool-head"><h1>All tools</h1><p>Every calculator, converter and utility on Toolboxar.</p></div>{lis}</main>' + footer())
 
@@ -175,7 +178,7 @@ def build_categories():
         path = f"/category/{key}/"
         write(path, head(f"{title} — Free Online | {NAME}", f"{desc} {len(items)} free tools that work in your browser.", path) +
               f'<main class="wrap"><div class="crumbs"><a href="/">Home</a> › {esc(title)}</div>'
-              f'<div class="tool-head"><h1>{emoji} {esc(title)}</h1><p>{esc(desc)}</p></div>{ad("cat_top")}'
+              f'<div class="tool-head"><h1>{esc(title)}</h1><p>{esc(desc)}</p></div>{ad("cat_top")}'
               f'<div class="grid">{"".join(card(t) for t in items)}</div></main>' + footer())
 
 def build_tool(t):
@@ -200,11 +203,11 @@ def build_tool(t):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in faq]})
     faq_html = "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{a}</p></details>' for q, a in faq)
     libs = "".join(f'<script src="{u}"></script>' for u in t.get("libs", []))
-    rel_html = "".join(f'<li><a href="/{r["slug"]}/"><span>{r["icon"]}</span>{esc(r["name"])}</a></li>' for r in related[:6])
-    privacy = '<div class="privacy-note">🔒 Runs in your browser — nothing is uploaded.</div>' if t.get("private", True) else ""
+    rel_html = "".join(f'<li><a href="/{r["slug"]}/"><span class="mini-ic">{tool_icon(r["slug"], r["cat"], 16)}</span>{esc(r["name"])}</a></li>' for r in related[:6])
+    privacy = '<div class="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Runs in your browser — nothing is uploaded.</div>' if t.get("private", True) else ""
     body = f"""<main class="wrap">
 <div class="crumbs"><a href="/">Home</a> › <a href="/category/{c[0]}/">{esc(c[1])}</a> › {esc(t['name'])}</div>
-<div class="tool-head"><h1>{esc(t['h1'])}</h1><p>{esc(t['sub'])}</p></div>
+<div class="tool-head"><span class="tool-ic">{tool_icon(t['slug'], t['cat'], 26)}</span><h1>{esc(t['h1'])}</h1><p>{esc(t['sub'])}</p></div>
 <div class="layout">
 <div>
 <div class="panel" id="tool">{t['ui']}{privacy}</div>
@@ -218,7 +221,7 @@ def build_tool(t):
 <aside class="sidebar">
 <div class="panel"><h3>Related tools</h3><ul class="side-links">{rel_html}</ul></div>
 {ad("sidebar", "side")}
-<div class="panel" style="margin-top:16px"><h3>{c[2]} More {esc(c[1])}</h3><a href="/category/{c[0]}/">Browse all →</a></div>
+<div class="panel" style="margin-top:16px"><h3>More {esc(c[1])}</h3><a href="/category/{c[0]}/">Browse all →</a></div>
 </aside>
 </div>
 </main>
