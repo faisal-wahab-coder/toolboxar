@@ -1,0 +1,26 @@
+<div class="gt" id="rx">
+    <div class="gt-row">
+        <div class="gt-field grow"><label for="rx-pat">Pattern</label><input id="rx-pat" class="form-control gt-kbd" spellcheck="false" value="(?&lt;key&gt;\w+)=(?&lt;value&gt;[^&amp;\s]+)"></div>
+        <div class="gt-field"><label for="rx-flags">Flags</label><input id="rx-flags" class="form-control gt-kbd" spellcheck="false" value="g" style="max-width:110px"></div>
+    </div>
+    <div class="gt-row">
+        <label class="gt-check" title="Find all matches"><input type="checkbox" data-flag="g" checked> g global</label>
+        <label class="gt-check"><input type="checkbox" data-flag="i"> i ignore case</label>
+        <label class="gt-check"><input type="checkbox" data-flag="m"> m multiline</label>
+        <label class="gt-check"><input type="checkbox" data-flag="s"> s dot matches newline</label>
+        <label class="gt-check"><input type="checkbox" data-flag="u"> u Unicode</label>
+        <label class="gt-check"><input type="checkbox" data-flag="y"> y sticky</label>
+    </div>
+    <p class="gt-status" id="rx-status" role="status" hidden></p>
+    <div class="gt-cols">
+        <div><div class="gt-head"><label for="rx-text">Test text</label></div><textarea id="rx-text" class="gt-area small" spellcheck="false">https://api.example.com/search?q=smart+tv&amp;page=2&amp;sort=new
+token=abc123 user=faisal</textarea></div>
+        <div><div class="gt-head"><span class="gt-label">Matches highlighted</span></div><div class="gt-mirror" id="rx-hl" aria-live="off"></div></div>
+    </div>
+    <div class="gt-out" style="margin-top:14px"><table class="gt-kv" id="rx-groups"><tbody></tbody></table></div>
+    <div class="gt-row" style="margin-top:14px"><div class="gt-field grow"><label for="rx-rep">Replace with</label><input id="rx-rep" class="form-control gt-kbd" spellcheck="false" value="$&lt;key&gt;: $&lt;value&gt;"></div></div>
+    <div class="gt-head"><span class="gt-label">Result</span><button type="button" class="btn btn-outline-primary btn-sm" data-copy="#rx-out">Copy</button></div>
+    <pre class="gt-mirror" id="rx-out"></pre>
+    <div class="gt-head" style="margin-top:12px"><span class="gt-label">As JavaScript</span><button type="button" class="btn btn-outline-primary btn-sm" data-copy="#rx-js">Copy</button></div>
+    <pre class="article-code gt-pre"><code id="rx-js"></code></pre>
+</div>

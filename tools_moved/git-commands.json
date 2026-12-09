@@ -1,0 +1,404 @@
+{
+ "kind": "reference",
+ "copy": true,
+ "checked": "2026-12-04",
+ "columns": [
+  "Command",
+  "What it does"
+ ],
+ "placeholder": "Search commands, e.g. undo commit, rename branch, stash",
+ "search_label": "Search Git commands",
+ "sources": [
+  {
+   "title": "Git reference documentation",
+   "url": "https://git-scm.com/docs"
+  },
+  {
+   "title": "Pro Git book",
+   "url": "https://git-scm.com/book/en/v2"
+  }
+ ],
+ "groups": [
+  {
+   "id": "setup",
+   "title": "Set up",
+   "intro": "",
+   "rows": [
+    {
+     "key": "git config --global user.name \"Your Name\"",
+     "desc": "Set the name recorded on your commits."
+    },
+    {
+     "key": "git config --global user.email \"you@example.com\"",
+     "desc": "Set the email recorded on your commits."
+    },
+    {
+     "key": "git config --global init.defaultBranch main",
+     "desc": "Name the first branch of new repositories <code>main</code>."
+    },
+    {
+     "key": "git config --global pull.rebase true",
+     "desc": "Make <code>git pull</code> rebase your local commits instead of creating merge commits."
+    },
+    {
+     "key": "git config --list --show-origin",
+     "desc": "Show every setting and the file it comes from."
+    },
+    {
+     "key": "git init",
+     "desc": "Create a new repository in the current folder."
+    },
+    {
+     "key": "git clone <url>",
+     "desc": "Copy a remote repository, with its full history, into a new folder."
+    },
+    {
+     "key": "git clone --depth 1 <url>",
+     "desc": "Clone only the latest commit. Faster for large repositories and CI."
+    }
+   ]
+  },
+  {
+   "id": "everyday",
+   "title": "Everyday work",
+   "intro": "",
+   "rows": [
+    {
+     "key": "git status",
+     "desc": "Show changed, staged and untracked files."
+    },
+    {
+     "key": "git status -sb",
+     "desc": "Short status with the branch and how far ahead or behind it is."
+    },
+    {
+     "key": "git add <file>",
+     "desc": "Stage a file for the next commit."
+    },
+    {
+     "key": "git add -p",
+     "desc": "Stage changes hunk by hunk, so one commit holds one change."
+    },
+    {
+     "key": "git add -A",
+     "desc": "Stage every change, including deletions and new files."
+    },
+    {
+     "key": "git commit -m \"Message\"",
+     "desc": "Commit the staged changes."
+    },
+    {
+     "key": "git commit --amend",
+     "desc": "Change the last commit's message or add staged changes to it. Rewrites the commit.",
+     "tag": "rewrites history"
+    },
+    {
+     "key": "git diff",
+     "desc": "Show unstaged changes."
+    },
+    {
+     "key": "git diff --staged",
+     "desc": "Show what the next commit will contain."
+    },
+    {
+     "key": "git rm <file>",
+     "desc": "Delete a file and stage the deletion."
+    },
+    {
+     "key": "git rm --cached <file>",
+     "desc": "Stop tracking a file but keep it on disk, for example after adding it to .gitignore."
+    },
+    {
+     "key": "git mv <old> <new>",
+     "desc": "Rename or move a file and stage it."
+    }
+   ]
+  },
+  {
+   "id": "branches",
+   "title": "Branches",
+   "intro": "",
+   "rows": [
+    {
+     "key": "git branch",
+     "desc": "List local branches."
+    },
+    {
+     "key": "git branch -a",
+     "desc": "List local and remote-tracking branches."
+    },
+    {
+     "key": "git switch <branch>",
+     "desc": "Switch to an existing branch."
+    },
+    {
+     "key": "git switch -c <branch>",
+     "desc": "Create a branch and switch to it."
+    },
+    {
+     "key": "git branch -m <new-name>",
+     "desc": "Rename the current branch."
+    },
+    {
+     "key": "git branch -d <branch>",
+     "desc": "Delete a branch that has been merged."
+    },
+    {
+     "key": "git branch -D <branch>",
+     "desc": "Force-delete a branch, even with unmerged work.",
+     "tag": "danger"
+    },
+    {
+     "key": "git merge <branch>",
+     "desc": "Merge another branch into the current one."
+    },
+    {
+     "key": "git merge --no-ff <branch>",
+     "desc": "Merge and always create a merge commit, keeping the branch visible in history."
+    },
+    {
+     "key": "git merge --abort",
+     "desc": "Stop a merge with conflicts and go back to before it started."
+    },
+    {
+     "key": "git rebase <branch>",
+     "desc": "Replay your commits on top of another branch for a straight history.",
+     "tag": "rewrites history"
+    },
+    {
+     "key": "git rebase -i HEAD~3",
+     "desc": "Edit, reorder, squash or drop your last three commits.",
+     "tag": "rewrites history"
+    },
+    {
+     "key": "git rebase --continue",
+     "desc": "Continue a rebase after fixing conflicts."
+    },
+    {
+     "key": "git rebase --abort",
+     "desc": "Cancel a rebase and restore the branch."
+    },
+    {
+     "key": "git cherry-pick <commit>",
+     "desc": "Copy one commit from another branch onto the current one."
+    }
+   ]
+  },
+  {
+   "id": "remote",
+   "title": "Remotes",
+   "intro": "",
+   "rows": [
+    {
+     "key": "git remote -v",
+     "desc": "List remotes and their URLs."
+    },
+    {
+     "key": "git remote add origin <url>",
+     "desc": "Connect the repository to a remote called origin."
+    },
+    {
+     "key": "git remote set-url origin <url>",
+     "desc": "Change a remote's URL, for example from HTTPS to SSH."
+    },
+    {
+     "key": "git fetch",
+     "desc": "Download new commits and branches without changing your files."
+    },
+    {
+     "key": "git fetch --prune",
+     "desc": "Fetch and remove remote-tracking branches deleted on the remote."
+    },
+    {
+     "key": "git pull",
+     "desc": "Fetch and integrate the remote branch into yours."
+    },
+    {
+     "key": "git pull --rebase",
+     "desc": "Fetch and replay your local commits on top, avoiding a merge commit."
+    },
+    {
+     "key": "git push",
+     "desc": "Send your commits to the remote branch."
+    },
+    {
+     "key": "git push -u origin <branch>",
+     "desc": "Push a new branch and set it to track the remote one."
+    },
+    {
+     "key": "git push --force-with-lease",
+     "desc": "Force-push only if nobody else has pushed in the meantime. Use after a rebase on your own branch.",
+     "tag": "rewrites history"
+    },
+    {
+     "key": "git push --force",
+     "desc": "Overwrite the remote branch, discarding commits others pushed. Avoid on shared branches.",
+     "tag": "danger"
+    },
+    {
+     "key": "git push origin --delete <branch>",
+     "desc": "Delete a branch on the remote."
+    }
+   ]
+  },
+  {
+   "id": "undo",
+   "title": "Undo things",
+   "intro": "",
+   "rows": [
+    {
+     "key": "git restore <file>",
+     "desc": "Throw away unstaged changes to a file.",
+     "tag": "danger"
+    },
+    {
+     "key": "git restore --staged <file>",
+     "desc": "Unstage a file but keep its changes."
+    },
+    {
+     "key": "git reset --soft HEAD~1",
+     "desc": "Undo the last commit and keep its changes staged.",
+     "tag": "rewrites history"
+    },
+    {
+     "key": "git reset HEAD~1",
+     "desc": "Undo the last commit and keep its changes unstaged.",
+     "tag": "rewrites history"
+    },
+    {
+     "key": "git reset --hard HEAD~1",
+     "desc": "Delete the last commit and its changes from your working copy.",
+     "tag": "danger"
+    },
+    {
+     "key": "git reset --hard origin/main",
+     "desc": "Make your branch exactly match the remote, discarding local commits and changes.",
+     "tag": "danger"
+    },
+    {
+     "key": "git revert <commit>",
+     "desc": "Make a new commit that undoes an earlier one. Safe on shared branches."
+    },
+    {
+     "key": "git clean -n",
+     "desc": "List untracked files that <code>git clean -f</code> would delete."
+    },
+    {
+     "key": "git clean -fd",
+     "desc": "Delete untracked files and folders.",
+     "tag": "danger"
+    },
+    {
+     "key": "git reflog",
+     "desc": "List where HEAD has been. Use it to find and recover 'lost' commits after a bad reset or rebase."
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "title": "History",
+   "intro": "",
+   "rows": [
+    {
+     "key": "git log --oneline --graph --all",
+     "desc": "Compact graph of all branches."
+    },
+    {
+     "key": "git log -p <file>",
+     "desc": "Show a file's history with the changes in each commit."
+    },
+    {
+     "key": "git log --author=\"Name\" --since=\"2 weeks ago\"",
+     "desc": "Commits by one person in a time period."
+    },
+    {
+     "key": "git log -S \"text\"",
+     "desc": "Find commits that added or removed a piece of text."
+    },
+    {
+     "key": "git show <commit>",
+     "desc": "Show one commit's message and changes."
+    },
+    {
+     "key": "git blame <file>",
+     "desc": "Show who last changed each line, and in which commit."
+    },
+    {
+     "key": "git diff main...feature",
+     "desc": "Changes on <code>feature</code> since it branched from <code>main</code>."
+    },
+    {
+     "key": "git bisect start",
+     "desc": "Start a binary search through history to find the commit that introduced a bug."
+    }
+   ]
+  },
+  {
+   "id": "stash",
+   "title": "Stash",
+   "intro": "",
+   "rows": [
+    {
+     "key": "git stash",
+     "desc": "Put uncommitted changes aside and clean the working copy."
+    },
+    {
+     "key": "git stash -u",
+     "desc": "Stash including untracked files."
+    },
+    {
+     "key": "git stash push -m \"message\"",
+     "desc": "Stash with a description."
+    },
+    {
+     "key": "git stash list",
+     "desc": "List stashes."
+    },
+    {
+     "key": "git stash pop",
+     "desc": "Re-apply the latest stash and remove it from the list."
+    },
+    {
+     "key": "git stash apply stash@{1}",
+     "desc": "Re-apply a specific stash and keep it in the list."
+    },
+    {
+     "key": "git stash drop stash@{1}",
+     "desc": "Delete a stash.",
+     "tag": "danger"
+    }
+   ]
+  },
+  {
+   "id": "tags",
+   "title": "Tags and releases",
+   "intro": "",
+   "rows": [
+    {
+     "key": "git tag",
+     "desc": "List tags."
+    },
+    {
+     "key": "git tag -a v1.2.0 -m \"Release 1.2.0\"",
+     "desc": "Create an annotated tag on the current commit."
+    },
+    {
+     "key": "git push origin v1.2.0",
+     "desc": "Push one tag. Tags aren't pushed by plain <code>git push</code>."
+    },
+    {
+     "key": "git push --tags",
+     "desc": "Push all local tags."
+    },
+    {
+     "key": "git tag -d v1.2.0",
+     "desc": "Delete a local tag."
+    },
+    {
+     "key": "git describe --tags",
+     "desc": "Name the current commit relative to the latest tag, such as v1.2.0-5-gabc123."
+    }
+   ]
+  }
+ ]
+}

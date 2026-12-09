@@ -1,0 +1,444 @@
+{
+ "kind": "reference",
+ "checked": "2026-12-04",
+ "columns": [
+  "Code",
+  "Name",
+  "Meaning and when to use it"
+ ],
+ "placeholder": "Search by code or word, e.g. 404, conflict, rate limit",
+ "search_label": "Search status codes",
+ "sources": [
+  {
+   "title": "RFC 9110: HTTP Semantics (section 15)",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110#name-status-codes"
+  },
+  {
+   "title": "IANA HTTP Status Code Registry",
+   "url": "https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml"
+  },
+  {
+   "title": "MDN: HTTP response status codes",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+  }
+ ],
+ "groups": [
+  {
+   "id": "1xx",
+   "title": "1xx Informational",
+   "intro": "The request was received and is still being processed. Clients see these rarely; most HTTP libraries handle them for you.",
+   "rows": [
+    {
+     "key": "100",
+     "name": "Continue",
+     "desc": "The server has the request headers and the client can send the body. Used with <code>Expect: 100-continue</code> before large uploads.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "101",
+     "name": "Switching Protocols",
+     "desc": "The server is switching to the protocol the client asked for in <code>Upgrade</code>, most often WebSocket.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "102",
+     "name": "Processing",
+     "desc": "WebDAV: the server is still working on a long request. Obsolete in later WebDAV specs.",
+     "note": "RFC 2518"
+    },
+    {
+     "key": "103",
+     "name": "Early Hints",
+     "desc": "Sent before the final response with <code>Link</code> headers so the browser can start preloading CSS, fonts or scripts.",
+     "note": "RFC 8297"
+    }
+   ]
+  },
+  {
+   "id": "2xx",
+   "title": "2xx Success",
+   "intro": "The request worked.",
+   "rows": [
+    {
+     "key": "200",
+     "name": "OK",
+     "desc": "The request succeeded. The body holds the result: the resource for GET, the outcome for POST.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "201",
+     "name": "Created",
+     "desc": "A new resource was created. Include a <code>Location</code> header pointing to it; the usual reply to a successful POST that creates something.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "202",
+     "name": "Accepted",
+     "desc": "The request was accepted for processing that hasn't finished, such as a queued job. Give the client a way to check progress.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "203",
+     "name": "Non-Authoritative Information",
+     "desc": "The response was modified by a proxy, so it isn't exactly what the origin server sent.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "204",
+     "name": "No Content",
+     "desc": "Success with no body. Common for DELETE, and for PUT or PATCH when you don't return the updated resource.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "205",
+     "name": "Reset Content",
+     "desc": "Success; the client should reset the form or view that sent the request.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "206",
+     "name": "Partial Content",
+     "desc": "The body is the byte range the client asked for with <code>Range</code>. This is how video players seek and downloads resume.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "207",
+     "name": "Multi-Status",
+     "desc": "WebDAV: the body holds separate status codes for several resources.",
+     "note": "RFC 4918"
+    },
+    {
+     "key": "208",
+     "name": "Already Reported",
+     "desc": "WebDAV: members of a collection were already listed earlier in the same response.",
+     "note": "RFC 5842"
+    },
+    {
+     "key": "226",
+     "name": "IM Used",
+     "desc": "The response is the result of instance manipulations, such as a delta, applied to the resource.",
+     "note": "RFC 3229"
+    }
+   ]
+  },
+  {
+   "id": "3xx",
+   "title": "3xx Redirection",
+   "intro": "The client needs to go somewhere else, or can use its cached copy.",
+   "rows": [
+    {
+     "key": "300",
+     "name": "Multiple Choices",
+     "desc": "There are several representations to choose from. Rarely used.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "301",
+     "name": "Moved Permanently",
+     "desc": "The resource has a new permanent URL in <code>Location</code>. Search engines move ranking to the new URL. Clients may change POST to GET when following it; use 308 to keep the method.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "302",
+     "name": "Found",
+     "desc": "Temporary redirect. Clients may change POST to GET; use 307 to keep the method.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "303",
+     "name": "See Other",
+     "desc": "Go to <code>Location</code> with GET. Used after a form POST so refreshing the page doesn't resubmit it.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "304",
+     "name": "Not Modified",
+     "desc": "The client's cached copy is still valid (after <code>If-None-Match</code> or <code>If-Modified-Since</code>). No body is sent.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "305",
+     "name": "Use Proxy",
+     "desc": "Deprecated for security reasons; don't use.",
+     "note": "RFC 9110",
+     "tag": "deprecated"
+    },
+    {
+     "key": "306",
+     "name": "(Unused)",
+     "desc": "Reserved. It was used in an earlier draft and must not be used.",
+     "note": "RFC 9110",
+     "tag": "deprecated"
+    },
+    {
+     "key": "307",
+     "name": "Temporary Redirect",
+     "desc": "Temporary redirect that keeps the method and body: a POST stays a POST.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "308",
+     "name": "Permanent Redirect",
+     "desc": "Permanent redirect that keeps the method and body.",
+     "note": "RFC 9110"
+    }
+   ]
+  },
+  {
+   "id": "4xx",
+   "title": "4xx Client errors",
+   "intro": "Something is wrong with the request. Repeating it unchanged won't help.",
+   "rows": [
+    {
+     "key": "400",
+     "name": "Bad Request",
+     "desc": "The request is malformed: invalid JSON, a missing parameter or a value of the wrong type. Say what's wrong in the body.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "401",
+     "name": "Unauthorized",
+     "desc": "Authentication is missing or invalid, such as an expired token. Must include a <code>WWW-Authenticate</code> header. Despite the name, it's about authentication.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "402",
+     "name": "Payment Required",
+     "desc": "Reserved for future use. Some APIs use it for billing problems, but there is no standard meaning.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "403",
+     "name": "Forbidden",
+     "desc": "The server knows who the client is but won't allow this action. Signing in again won't help; use 401 when it would.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "404",
+     "name": "Not Found",
+     "desc": "No resource at this URL. Also used instead of 403 to avoid revealing that something exists.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "405",
+     "name": "Method Not Allowed",
+     "desc": "The URL exists but doesn't support this method, such as DELETE on a read-only resource. Include an <code>Allow</code> header.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "406",
+     "name": "Not Acceptable",
+     "desc": "The server can't produce a response in a format the client's <code>Accept</code> headers allow.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "407",
+     "name": "Proxy Authentication Required",
+     "desc": "Like 401, but the proxy between client and server needs the credentials.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "408",
+     "name": "Request Timeout",
+     "desc": "The client took too long to send the request. Clients may retry.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "409",
+     "name": "Conflict",
+     "desc": "The request conflicts with the resource's current state, such as an edit conflict or a duplicate unique value.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "410",
+     "name": "Gone",
+     "desc": "The resource existed and was removed on purpose, with no forwarding address. Search engines drop it faster than a 404.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "411",
+     "name": "Length Required",
+     "desc": "The server needs a <code>Content-Length</code> header.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "412",
+     "name": "Precondition Failed",
+     "desc": "A condition such as <code>If-Match</code> failed. Used for optimistic locking: someone else changed the resource first.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "413",
+     "name": "Content Too Large",
+     "desc": "The body is larger than the server accepts, such as an oversized upload.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "414",
+     "name": "URI Too Long",
+     "desc": "The URL is longer than the server will handle, often a GET carrying too much data in the query string.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "415",
+     "name": "Unsupported Media Type",
+     "desc": "The body's <code>Content-Type</code> isn't supported, such as XML sent to a JSON-only API.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "416",
+     "name": "Range Not Satisfiable",
+     "desc": "The <code>Range</code> asked for is outside the resource, such as bytes past the end of a file.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "417",
+     "name": "Expectation Failed",
+     "desc": "The server can't meet the <code>Expect</code> header.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "418",
+     "name": "(Unused)",
+     "desc": "Reserved because of the 1998 April Fools' \"I'm a teapot\" joke. Don't use it in real APIs.",
+     "note": "RFC 9110",
+     "tag": "deprecated"
+    },
+    {
+     "key": "421",
+     "name": "Misdirected Request",
+     "desc": "The request reached a server that can't answer for this host, which can happen with HTTP/2 connection reuse.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "422",
+     "name": "Unprocessable Content",
+     "desc": "The request is well-formed but its content fails validation, such as an invalid email in valid JSON. Widely used for form and API validation errors.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "423",
+     "name": "Locked",
+     "desc": "WebDAV: the resource is locked.",
+     "note": "RFC 4918"
+    },
+    {
+     "key": "424",
+     "name": "Failed Dependency",
+     "desc": "WebDAV: the request failed because a request it depended on failed.",
+     "note": "RFC 4918"
+    },
+    {
+     "key": "425",
+     "name": "Too Early",
+     "desc": "The server won't process a request that could be replayed, sent as TLS early data.",
+     "note": "RFC 8470"
+    },
+    {
+     "key": "426",
+     "name": "Upgrade Required",
+     "desc": "The client must switch to another protocol, given in the <code>Upgrade</code> header.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "428",
+     "name": "Precondition Required",
+     "desc": "The server requires a conditional request (such as <code>If-Match</code>) to prevent lost updates.",
+     "note": "RFC 6585"
+    },
+    {
+     "key": "429",
+     "name": "Too Many Requests",
+     "desc": "Rate limit reached. Add <code>Retry-After</code> so clients know when to try again.",
+     "note": "RFC 6585"
+    },
+    {
+     "key": "431",
+     "name": "Request Header Fields Too Large",
+     "desc": "The headers are too big, often because of large cookies.",
+     "note": "RFC 6585"
+    },
+    {
+     "key": "451",
+     "name": "Unavailable For Legal Reasons",
+     "desc": "Access is denied for legal reasons, such as a court order or geo-blocking required by law.",
+     "note": "RFC 7725"
+    }
+   ]
+  },
+  {
+   "id": "5xx",
+   "title": "5xx Server errors",
+   "intro": "The server failed on a request that may be valid. Retrying later can help.",
+   "rows": [
+    {
+     "key": "500",
+     "name": "Internal Server Error",
+     "desc": "Something failed on the server, such as an unhandled exception. Log the details; don't send stack traces to clients.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "501",
+     "name": "Not Implemented",
+     "desc": "The server doesn't support the functionality, such as an unknown method.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "502",
+     "name": "Bad Gateway",
+     "desc": "A gateway or proxy got an invalid response from the server behind it. Often means the app server is down or crashed.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "503",
+     "name": "Service Unavailable",
+     "desc": "The server can't handle requests right now: overload or maintenance. Add <code>Retry-After</code> if you know when it will be back.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "504",
+     "name": "Gateway Timeout",
+     "desc": "A gateway or proxy timed out waiting for the server behind it.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "505",
+     "name": "HTTP Version Not Supported",
+     "desc": "The server doesn't support the HTTP version used.",
+     "note": "RFC 9110"
+    },
+    {
+     "key": "506",
+     "name": "Variant Also Negotiates",
+     "desc": "Server configuration error in content negotiation.",
+     "note": "RFC 2295"
+    },
+    {
+     "key": "507",
+     "name": "Insufficient Storage",
+     "desc": "WebDAV: the server can't store what's needed to complete the request.",
+     "note": "RFC 4918"
+    },
+    {
+     "key": "508",
+     "name": "Loop Detected",
+     "desc": "WebDAV: the server found an infinite loop while processing the request.",
+     "note": "RFC 5842"
+    },
+    {
+     "key": "510",
+     "name": "Not Extended",
+     "desc": "Obsoleted; the extension framework it belongs to has historic status.",
+     "note": "RFC 2774",
+     "tag": "obsolete"
+    },
+    {
+     "key": "511",
+     "name": "Network Authentication Required",
+     "desc": "The client must sign in to the network first, as with hotel or airport Wi-Fi captive portals.",
+     "note": "RFC 6585"
+    }
+   ]
+  }
+ ]
+}

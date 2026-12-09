@@ -1,0 +1,13 @@
+<div class="gt jv" id="jv">
+    <div class="gt-row">
+        <div class="gt-field"><label for="jv-draft">Schema draft</label><select id="jv-draft" class="form-control"><option value="auto">From $schema (default 2020-12)</option><option value="2020-12">2020-12</option><option value="2019-09">2019-09</option><option value="7">Draft 7</option><option value="4">Draft 4</option></select></div>
+        <label class="gt-check"><input type="checkbox" id="jv-all" checked> Show every error (not just the first)</label>
+        <div class="gt-btns"><button type="button" class="btn btn-outline-primary" id="jv-sample">Sample</button><button type="button" class="btn btn-outline-primary" id="jv-infer">Make a schema from the JSON</button></div>
+    </div>
+    <div class="gt-cols">
+        <div><div class="gt-head"><label for="jv-schema">JSON Schema</label></div><textarea id="jv-schema" class="gt-area" spellcheck="false" placeholder='{ "type": "object", "required": ["id"] }'></textarea></div>
+        <div><div class="gt-head"><label for="jv-data">JSON to validate</label></div><textarea id="jv-data" class="gt-area" spellcheck="false" placeholder='{ "id": 1 }'></textarea></div>
+    </div>
+    <div id="jv-out" class="jv-out" aria-live="polite"></div>
+    <noscript><p>The validator needs JavaScript.</p></noscript>
+</div>

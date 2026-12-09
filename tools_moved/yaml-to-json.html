@@ -1,0 +1,24 @@
+<div class="gt" id="yj">
+    <div class="gt-row">
+        <div class="gt-tabs" role="group" aria-label="Direction">
+            <button type="button" class="gt-tab" data-dir="y2j" aria-pressed="true">YAML → JSON</button>
+            <button type="button" class="gt-tab" data-dir="j2y" aria-pressed="false">JSON → YAML</button>
+        </div>
+        <div class="gt-field">
+            <label for="yj-indent">Indent</label>
+            <select id="yj-indent" class="form-control"><option value="2">2 spaces</option><option value="4">4 spaces</option></select>
+        </div>
+        <button type="button" class="btn btn-outline-primary" id="yj-sample">Sample</button>
+    </div>
+    <div class="gt-cols">
+        <div>
+            <div class="gt-head"><label for="yj-in" id="yj-in-label">YAML</label></div>
+            <textarea id="yj-in" class="gt-area" spellcheck="false"></textarea>
+        </div>
+        <div>
+            <div class="gt-head"><label for="yj-out" id="yj-out-label">JSON</label><span class="gt-btns"><button type="button" class="btn btn-outline-primary btn-sm" data-copy="#yj-out">Copy</button><button type="button" class="btn btn-outline-primary btn-sm" id="yj-swap">Use as input</button></span></div>
+            <textarea id="yj-out" class="gt-area" spellcheck="false" readonly></textarea>
+        </div>
+    </div>
+    <p class="gt-status" id="yj-status" role="status" hidden></p>
+</div>

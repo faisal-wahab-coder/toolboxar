@@ -1,0 +1,26 @@
+<div class="gt gi" id="gi">
+    <div class="gt-cols">
+        <div>
+            <label for="gi-q" class="gi-label">Add languages, frameworks, editors and systems</label>
+            <input id="gi-q" class="form-control" autocomplete="off" spellcheck="false" placeholder="Type to search: Node, Android, Swift, Flutter, macOS, VisualStudioCode…" aria-controls="gi-res">
+            <ul class="gi-res" id="gi-res" role="listbox" aria-label="Templates"></ul>
+            <div class="gi-chips" id="gi-chips" aria-live="polite"></div>
+            <p class="gi-quick">Quick picks:
+                <button type="button" class="gi-q" data-gi="Node,macOS,Windows,VisualStudioCode">Web (Node)</button>
+                <button type="button" class="gi-q" data-gi="Android,Kotlin,Gradle,JetBrains,macOS">Android</button>
+                <button type="button" class="gi-q" data-gi="Swift,Xcode,macOS">iOS / tvOS</button>
+                <button type="button" class="gi-q" data-gi="Dart,Flutter,Android,Swift,macOS">Flutter</button>
+                <button type="button" class="gi-q" data-gi="Node,Expo,Android,Swift,Xcode,macOS">React Native</button>
+                <button type="button" class="gi-q" data-gi="Python,VirtualEnv,JupyterNotebooks,macOS">Python</button>
+            </p>
+            <div class="gt-field"><label for="gi-extra">Your own lines (added at the end)</label><textarea id="gi-extra" class="gt-area small" spellcheck="false" placeholder=".env.local&#10;/build-output/"></textarea></div>
+        </div>
+        <div>
+            <div class="gt-head"><label for="gi-out">.gitignore</label><span class="gt-btns"><button type="button" class="btn btn-outline-primary btn-sm" id="gi-copy">Copy</button><button type="button" class="btn btn-primary btn-sm" id="gi-dl">Download</button></span></div>
+            <textarea id="gi-out" class="gt-area gi-out" spellcheck="false" readonly></textarea>
+            <label class="gt-check"><input type="checkbox" id="gi-dedupe" checked> Remove lines repeated in more than one template</label>
+            <p class="gi-src" id="gi-src"></p>
+        </div>
+    </div>
+    <noscript><p>The generator needs JavaScript.</p></noscript>
+</div>

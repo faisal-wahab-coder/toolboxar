@@ -1,0 +1,40 @@
+<div class="gt" id="sq">
+    <div class="gt-row">
+        <div class="gt-field">
+            <label for="sq-lang">Dialect</label>
+            <select id="sq-lang" class="form-control">
+                <option value="sql">Standard SQL</option>
+                <option value="mysql">MySQL</option>
+                <option value="mariadb">MariaDB</option>
+                <option value="postgresql">PostgreSQL</option>
+                <option value="tsql">SQL Server (T-SQL)</option>
+                <option value="sqlite">SQLite</option>
+                <option value="plsql">Oracle PL/SQL</option>
+                <option value="bigquery">BigQuery</option>
+            </select>
+        </div>
+        <div class="gt-field">
+            <label for="sq-case">Keywords</label>
+            <select id="sq-case" class="form-control"><option value="upper">UPPER CASE</option><option value="lower">lower case</option><option value="preserve">As typed</option></select>
+        </div>
+        <div class="gt-field">
+            <label for="sq-indent">Indent</label>
+            <select id="sq-indent" class="form-control"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tabs</option></select>
+        </div>
+        <div class="gt-btns">
+            <button type="button" class="btn btn-primary" id="sq-format">Format</button>
+            <button type="button" class="btn btn-outline-primary" id="sq-sample">Sample</button>
+        </div>
+    </div>
+    <div class="gt-cols">
+        <div>
+            <div class="gt-head"><label for="sq-in">SQL</label></div>
+            <textarea id="sq-in" class="gt-area" spellcheck="false" placeholder="select * from users where id = 1"></textarea>
+        </div>
+        <div>
+            <div class="gt-head"><label for="sq-out">Formatted</label><span class="gt-btns"><button type="button" class="btn btn-outline-primary btn-sm" data-copy="#sq-out">Copy</button><button type="button" class="btn btn-outline-primary btn-sm" id="sq-dl">Download .sql</button></span></div>
+            <textarea id="sq-out" class="gt-area" spellcheck="false" readonly></textarea>
+        </div>
+    </div>
+    <p class="gt-status" id="sq-status" role="status" hidden></p>
+</div>

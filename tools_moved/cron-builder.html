@@ -1,0 +1,28 @@
+<div class="gt" id="cr">
+    <div class="gt-row">
+        <div class="gt-field grow"><label for="cr-expr">Cron expression</label><input id="cr-expr" class="form-control gt-kbd" style="font-size:20px" spellcheck="false" value="*/15 9-17 * * 1-5"></div>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-copy="#cr-expr">Copy</button>
+    </div>
+    <div class="gt-row" id="cr-fields">
+        <div class="gt-field"><label for="cr-f0">Minute</label><input id="cr-f0" class="form-control gt-kbd" spellcheck="false" style="max-width:110px"></div>
+        <div class="gt-field"><label for="cr-f1">Hour</label><input id="cr-f1" class="form-control gt-kbd" spellcheck="false" style="max-width:110px"></div>
+        <div class="gt-field"><label for="cr-f2">Day of month</label><input id="cr-f2" class="form-control gt-kbd" spellcheck="false" style="max-width:110px"></div>
+        <div class="gt-field"><label for="cr-f3">Month</label><input id="cr-f3" class="form-control gt-kbd" spellcheck="false" style="max-width:110px"></div>
+        <div class="gt-field"><label for="cr-f4">Day of week</label><input id="cr-f4" class="form-control gt-kbd" spellcheck="false" style="max-width:110px"></div>
+    </div>
+    <div class="gt-btns" style="margin-bottom:14px">
+        <button type="button" class="btn btn-outline-primary btn-sm" data-cron="* * * * *">Every minute</button>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-cron="*/5 * * * *">Every 5 minutes</button>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-cron="0 * * * *">Hourly</button>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-cron="0 0 * * *">Daily at midnight</button>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-cron="30 9 * * 1-5">Weekdays 09:30</button>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-cron="0 3 * * 0">Sundays 03:00</button>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-cron="0 0 1 * *">1st of the month</button>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-cron="0 0 1 1 *">Yearly</button>
+    </div>
+    <p class="gt-status" id="cr-status" role="status" hidden></p>
+    <div class="gt-row">
+        <div class="gt-field"><label for="cr-tz">Show run times in</label><select id="cr-tz" class="form-control"><option value="local">Your time zone</option><option value="utc">UTC</option></select></div>
+    </div>
+    <div class="gt-out"><span class="gt-label">Next runs</span><ol id="cr-next" class="gt-kbd" style="margin:8px 0 0;font-size:14px"></ol></div>
+</div>

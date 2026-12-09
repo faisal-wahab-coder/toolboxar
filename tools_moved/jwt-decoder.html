@@ -1,0 +1,27 @@
+<div class="gt" id="jw">
+    <div class="gt-field grow">
+        <div class="gt-head"><label for="jw-in">JSON Web Token</label><span class="gt-btns"><button type="button" class="btn btn-outline-primary btn-sm" id="jw-sample">Sample</button><button type="button" class="btn btn-outline-primary btn-sm" id="jw-clear">Clear</button></span></div>
+        <textarea id="jw-in" class="gt-area small" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+    </div>
+    <p class="gt-status" id="jw-status" role="status" hidden></p>
+    <div class="gt-cols" style="margin-top:14px">
+        <div>
+            <div class="gt-head"><span class="gt-label">Header</span><button type="button" class="btn btn-outline-primary btn-sm" data-copy="#jw-head">Copy</button></div>
+            <pre class="article-code gt-pre"><code id="jw-head"></code></pre>
+        </div>
+        <div>
+            <div class="gt-head"><span class="gt-label">Payload</span><button type="button" class="btn btn-outline-primary btn-sm" data-copy="#jw-body">Copy</button></div>
+            <pre class="article-code gt-pre"><code id="jw-body"></code></pre>
+        </div>
+    </div>
+    <div class="gt-out" id="jw-claims" hidden style="margin-top:14px"></div>
+    <fieldset style="margin-top:16px">
+        <legend>Verify an HMAC signature (optional)</legend>
+        <div class="gt-row">
+            <div class="gt-field grow"><label for="jw-secret">Secret</label><input id="jw-secret" type="password" class="form-control" autocomplete="off" spellcheck="false"></div>
+            <label class="gt-check"><input type="checkbox" id="jw-b64"> Secret is Base64</label>
+            <button type="button" class="btn btn-primary" id="jw-verify">Verify</button>
+        </div>
+        <p class="gt-status" id="jw-vstatus" role="status" hidden></p>
+    </fieldset>
+</div>

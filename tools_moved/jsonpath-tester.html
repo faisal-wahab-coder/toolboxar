@@ -1,0 +1,20 @@
+<div class="gt jp" id="jp">
+    <div class="gt-row">
+        <div class="gt-field grow"><label for="jp-q">JSONPath expression</label><input id="jp-q" class="form-control jp-q" spellcheck="false" autocomplete="off" value="$.store.book[?(@.price < 10)].title"></div>
+        <div class="gt-field"><label for="jp-res">Result as</label><select id="jp-res" class="form-control"><option value="value">Values</option><option value="path">Paths</option><option value="pointer">JSON Pointers</option></select></div>
+    </div>
+    <p class="jp-ex">Try:
+        <button type="button" class="gi-q" data-q="$.store.book[*].author">all authors</button>
+        <button type="button" class="gi-q" data-q="$..price">every price</button>
+        <button type="button" class="gi-q" data-q="$.store.book[-1:]">last book</button>
+        <button type="button" class="gi-q" data-q="$.store.book[?(@.isbn)]">books with an ISBN</button>
+        <button type="button" class="gi-q" data-q="$..book[0,1].title">first two titles</button>
+        <button type="button" class="gi-q" data-q="$.store.*~">keys of store</button>
+    </p>
+    <div class="gt-cols">
+        <div><div class="gt-head"><label for="jp-json">JSON</label><span class="gt-btns"><button type="button" class="btn btn-outline-primary btn-sm" id="jp-sample">Sample</button></span></div><textarea id="jp-json" class="gt-area" spellcheck="false"></textarea></div>
+        <div><div class="gt-head"><label for="jp-out">Result <span class="cj-info" id="jp-n"></span></label><span class="gt-btns"><button type="button" class="btn btn-outline-primary btn-sm" id="jp-copy">Copy</button></span></div><textarea id="jp-out" class="gt-area" spellcheck="false" readonly></textarea></div>
+    </div>
+    <p class="gt-status" id="jp-status" role="status" hidden></p>
+    <noscript><p>The tester needs JavaScript.</p></noscript>
+</div>

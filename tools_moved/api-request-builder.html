@@ -1,0 +1,32 @@
+<div class="gt" id="ab">
+    <div class="gt-row">
+        <div class="gt-field"><label for="ab-method">Method</label>
+            <select id="ab-method" class="form-control"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select></div>
+        <div class="gt-field grow"><label for="ab-url">URL</label><input id="ab-url" class="form-control gt-kbd" spellcheck="false" value="https://api.example.com/v1/channels"></div>
+    </div>
+    <fieldset class="gt-row" style="display:block">
+        <legend>Query parameters</legend>
+        <div class="gt-pairs" id="ab-query"></div>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-add="ab-query">+ Add parameter</button>
+    </fieldset>
+    <fieldset class="gt-row" style="display:block">
+        <legend>Headers</legend>
+        <div class="gt-pairs" id="ab-headers"></div>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-add="ab-headers">+ Add header</button>
+    </fieldset>
+    <div class="gt-row">
+        <div class="gt-field"><label for="ab-auth">Auth</label>
+            <select id="ab-auth" class="form-control"><option value="none">None</option><option value="bearer">Bearer token</option><option value="basic">Basic (user and password)</option><option value="apikey">API key header</option></select></div>
+        <div class="gt-field grow" id="ab-auth-a" hidden><label for="ab-auth-1" id="ab-auth-1-label">Token</label><input id="ab-auth-1" class="form-control gt-kbd" spellcheck="false" autocomplete="off"></div>
+        <div class="gt-field grow" id="ab-auth-b" hidden><label for="ab-auth-2" id="ab-auth-2-label">Password</label><input id="ab-auth-2" class="form-control gt-kbd" spellcheck="false" autocomplete="off"></div>
+    </div>
+    <div class="gt-row" id="ab-body-row">
+        <div class="gt-field"><label for="ab-btype">Body</label>
+            <select id="ab-btype" class="form-control"><option value="none">None</option><option value="json">JSON</option><option value="form">Form (urlencoded)</option><option value="raw">Raw text</option></select></div>
+        <div class="gt-field grow" id="ab-body-f" hidden><label for="ab-body">Body content</label><textarea id="ab-body" class="gt-area small" spellcheck="false"></textarea></div>
+    </div>
+    <p class="gt-status" id="ab-status" role="status" hidden></p>
+    <div class="gt-tabs" role="tablist" aria-label="Output language" id="ab-langs"></div>
+    <div class="gt-head"><span class="gt-label" id="ab-lang-label">cURL</span><button type="button" class="btn btn-outline-primary btn-sm" data-copy="#ab-code">Copy</button></div>
+    <pre class="article-code gt-pre"><code id="ab-code"></code></pre>
+</div>

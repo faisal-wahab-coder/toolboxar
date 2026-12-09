@@ -1,6 +1,17 @@
 """Stroke icons (24x24, Lucide-style paths) for tools and categories."""
 
 P = {
+ "braces": '<path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/>',
+ "tags": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+ "database": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ "server": '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+ "send": '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+ "terminal": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>',
+ "badge": '<path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+ "regex": '<path d="M17 3v10M12.7 5.5l8.6 5M12.7 10.5l8.6-5"/><rect x="3" y="15" width="6" height="6" rx="1"/>',
+ "branch": '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11.5 7.5"/>',
+ "list": '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
  "palette": '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 22 9.7C22 6 17.5 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>',
  "gradient": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15 15 3M3 21 21 3M9 21 21 9"/>',
  "diff": '<path d="M6 3v12M3 9h6M15 6h6M18 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 21a3 3 0 1 0 0-6"/>',
@@ -57,7 +68,7 @@ TOOL = {
  "image-compressor": "shrink", "image-resizer": "resize", "image-converter": "swap", "heic-to-jpg": "phone",
  "jpg-to-pdf": "image", "merge-pdf": "merge", "compress-pdf": "fileDown", "json-formatter": "code",
  "base64-encoder-decoder": "hash", "qr-code-generator": "qr", "password-generator": "lock",
- "uuid-generator": "hash", "hash-generator": "hash", "color-converter": "palette", "css-gradient-generator": "gradient", "lorem-ipsum-generator": "quote", "markdown-preview": "markdown", "unix-timestamp-converter": "clock", "url-encoder-decoder": "link", "diff-checker": "diff", "qr-code-scanner": "scan", "favicon-generator": "star", "csv-to-json-converter": "table", "link-preview-checker": "share", "word-counter": "text", "case-converter": "type", "unit-converter": "ruler",
+ "uuid-generator": "hash", "hash-generator": "hash", "xml-formatter": "tags", "yaml-to-json": "swap", "json-to-typescript": "braces", "json-schema-validator": "badge", "jsonpath-tester": "search", "sql-formatter": "database", "http-status-codes": "server", "api-request-builder": "send", "curl-to-code": "terminal", "jwt-decoder": "key", "html-entity-encoder-decoder": "code", "html-formatter": "tags", "cron-expression-builder": "clock", "regex-tester": "regex", "regex-patterns": "list", "git-commands": "branch", "gitignore-generator": "file", "color-converter": "palette", "css-gradient-generator": "gradient", "lorem-ipsum-generator": "quote", "markdown-preview": "markdown", "unix-timestamp-converter": "clock", "url-encoder-decoder": "link", "diff-checker": "diff", "qr-code-scanner": "scan", "favicon-generator": "star", "csv-to-json-converter": "table", "link-preview-checker": "share", "word-counter": "text", "case-converter": "type", "unit-converter": "ruler",
 }
 CAT = {"finance": "coins", "everyday": "calendar", "health": "heart", "image": "image", "pdf": "file",
        "developer": "code", "text": "text", "generators": "qr", "converters": "ruler"}

@@ -1,0 +1,23 @@
+<div class="gt" id="ts">
+    <div class="gt-row">
+        <div class="gt-field"><label for="ts-root">Root name</label><input id="ts-root" class="form-control" value="Root" spellcheck="false"></div>
+        <div class="gt-field">
+            <label for="ts-kind">Declare as</label>
+            <select id="ts-kind" class="form-control"><option value="interface">interface</option><option value="type">type</option></select>
+        </div>
+        <label class="gt-check"><input type="checkbox" id="ts-export" checked> export</label>
+        <label class="gt-check"><input type="checkbox" id="ts-readonly"> readonly</label>
+        <button type="button" class="btn btn-outline-primary" id="ts-sample">Sample</button>
+    </div>
+    <div class="gt-cols">
+        <div>
+            <div class="gt-head"><label for="ts-in">JSON</label></div>
+            <textarea id="ts-in" class="gt-area" spellcheck="false" placeholder='{"id": 1, "name": "..."}'></textarea>
+        </div>
+        <div>
+            <div class="gt-head"><label for="ts-out">TypeScript</label><button type="button" class="btn btn-outline-primary btn-sm" data-copy="#ts-out">Copy</button></div>
+            <textarea id="ts-out" class="gt-area" spellcheck="false" readonly></textarea>
+        </div>
+    </div>
+    <p class="gt-status" id="ts-status" role="status" hidden></p>
+</div>

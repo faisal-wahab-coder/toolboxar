@@ -215,7 +215,7 @@ add("csv-json-sql", ["common.js", "csv-json-sql.js"],
 <li>Text is escaped (<code>'</code> becomes <code>''</code>, and backslashes are doubled for MySQL) and written as <code>N'…'</code> for SQL Server, so Arabic and other non-Latin text is stored correctly.</li>
 <li><code>CREATE TABLE</code> types are worked out from the values: <code>INTEGER</code>, <code>BIGINT</code>, floating point, <code>BOOLEAN</code> (or <code>BIT</code>/<code>INTEGER</code> where there's no boolean type) and text. Check them before you run the script, and add keys and constraints yourself.</li>
 <li>Rows are grouped into multi-row <code>INSERT</code> statements, 100 per statement by default. SQL Server allows at most 1,000 rows in one <code>VALUES</code> list.</li></ul>
-<p>To tidy or validate JSON, use the <a href="/json-formatter/">JSON formatter</a>.</p>
+<p>To tidy the generated SQL, use the <a href="/sql-formatter/">SQL formatter</a>. To tidy or validate JSON, use the <a href="/json-formatter/">JSON formatter</a>.</p>
 """,
     faq=[("How do I convert CSV to JSON?", "Paste the CSV (or open the file), choose JSON (objects) as the output and copy or download the result. Each row becomes an object and each header becomes a key."),
          ("My IDs lost their leading zeros. How do I keep them?", "Untick &ldquo;Turn numbers, true/false and empty cells into numbers, booleans and null&rdquo; in the options so every value is kept as text. Then <code>0501234567</code> stays exactly as it is."),
