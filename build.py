@@ -44,11 +44,10 @@ def ga_snippet():
     gid = CONFIG.get("ga4_id", "").strip()
     if not gid:
         return ""
+    # Tool inputs kept in the URL (u, q, c, cron, t, p) are removed by the GA4
+    # stream's "Redact data" setting; history-change page views are off there too.
     return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>'
-            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());"
-            # Send only the page path plus campaign tags, never tool inputs kept in the query string
-            "(function(){var k=[],p=new URLSearchParams(location.search);p.forEach(function(v,n){if(/^(utm_[a-z]+|gclid)$/.test(n))k.push(n+'='+encodeURIComponent(v))});"
-            f"gtag('config','{gid}',{{page_location:location.origin+location.pathname+(k.length?'?'+k.join('&'):'')}})}})();</script>")
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{gid}');</script>")
 
 def adsense_head():
     pub = CONFIG.get("adsense_client", "").strip()
