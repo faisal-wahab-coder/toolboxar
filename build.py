@@ -45,7 +45,10 @@ def ga_snippet():
     if not gid:
         return ""
     return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>'
-            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{gid}');</script>")
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());"
+            # Send only the page path plus campaign tags, never tool inputs kept in the query string
+            "(function(){var k=[],p=new URLSearchParams(location.search);p.forEach(function(v,n){if(/^(utm_[a-z]+|gclid)$/.test(n))k.push(n+'='+encodeURIComponent(v))});"
+            f"gtag('config','{gid}',{{page_location:location.origin+location.pathname+(k.length?'?'+k.join('&'):'')}})}})();</script>")
 
 def adsense_head():
     pub = CONFIG.get("adsense_client", "").strip()
