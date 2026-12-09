@@ -101,7 +101,7 @@ def head(title, desc, path, extra_ld=None, noindex=False):
 <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
 <nav class="nav" id="nav">
 <a href="/category/finance/">Finance</a><a href="/category/everyday/">Everyday</a><a href="/category/image/">Image</a>
-<a href="/category/pdf/">PDF</a><a href="/category/developer/">Developer</a><a href="/all-tools/">All tools</a>
+<a href="/category/pdf/">PDF</a><a href="/category/developer/">Developer</a><a href="/holidays/">Holidays 2027</a><a href="/all-tools/">All tools</a>
 <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
 </nav></div></header>
 """
@@ -116,7 +116,7 @@ def footer():
 <div class="foot-grid">
 <div><a class="logo" href="/" aria-label="Toolboxar home">{logo(28)}<span>toolboxar</span></a>
 <p style="color:var(--muted);margin-top:10px">Free, fast online tools and calculators. Most tools run entirely in your browser, so your files and numbers never leave your device.</p>
-<ul><li><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a></li></ul></div>
+<ul><li><a href="/holidays/">Public holidays 2027</a></li><li><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a></li></ul></div>
 {''.join(cols)}
 </div>
 <div class="copy">© {datetime.date.today().year} Toolboxar.com — Free online tools. Results are for informational purposes only.</div>
@@ -135,6 +135,12 @@ def write(path, content):
         f.write(content)
 
 def build_home():
+    import holidays_pages as hp
+    top = [c for c in hp.COUNTRIES if c[0] in ("SA","AE","PK","IN","US","GB","EG","PH")]
+    HOL_HOME = ('<section><div class="section-title"><h2><span class="sec-ic">' + cat_icon("everyday", 20) + '</span>Public holidays 2027</h2>'
+                '<a href="/holidays/">All 44 countries →</a></div><div class="grid">' +
+                "".join(f'<a class="card" href="{hp.country_url(c[1], 2027)}" data-tool="{esc(c[2].lower())} public holidays 2027"><span class="ic" style="font-size:26px">{hp.flag(c[0])}</span>'
+                        f'<h3>{esc(c[2])} holidays 2027</h3><p>Dates, long weekends and countdown.</p></a>' for c in top) + '</div></section>')
     groups = ""
     for key, title, emoji, desc in CATS:
         items = [t for t in TOOLS if t["cat"] == key]
@@ -152,6 +158,7 @@ def build_home():
 </section>
 {ad("home_top")}
 {groups}
+{HOL_HOME}
 <section><div class="section-title"><h2>Browse by category</h2></div><div class="cat-tiles">
 {''.join(f'<a class="cat-tile" href="/category/{k}/"><span class="e">{cat_icon(k, 22)}</span><h3>{esc(n)}</h3><p>{esc(d)}</p></a>' for k,n,e,d in CATS if any(t["cat"]==k for t in TOOLS))}
 </div></section>
@@ -243,8 +250,8 @@ def build_pages():
     write("/404.html", head(f"Page not found | {NAME}", "Page not found", "/404.html", noindex=True) +
           '<main class="wrap page"><article><h1>Page not found</h1><p>That page does not exist. Try the <a href="/all-tools/">full list of tools</a> or search from the <a href="/">home page</a>.</p></article></main>' + footer())
 
-def build_meta():
-    urls = ["/", "/all-tools/"] + [f"/category/{k}/" for k, *_ in CATS if any(t["cat"] == k for t in TOOLS)] + \
+def build_meta(extra=()):
+    urls = list(extra) + ["/", "/all-tools/"] + [f"/category/{k}/" for k, *_ in CATS if any(t["cat"] == k for t in TOOLS)] + \
            [f"/{t['slug']}/" for t in TOOLS] + ["/about/", "/contact/", "/privacy-policy/", "/terms/", "/disclaimer/"]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u in urls:
@@ -266,7 +273,10 @@ def main():
         assert t["slug"] not in slugs, "duplicate slug " + t["slug"]
         slugs.add(t["slug"])
         build_tool(t)
-    build_home(); build_all(); build_categories(); build_pages(); build_meta()
+    import sys, holidays_pages
+    hol_urls = holidays_pages.build(sys.modules[__name__])
+    build_home(); build_all(); build_categories(); build_pages(); build_meta(hol_urls)
+    print(f"Built {len(hol_urls)} holiday pages")
     print(f"Built {len(TOOLS)} tools into {DIST}")
 
 if __name__ == "__main__":
