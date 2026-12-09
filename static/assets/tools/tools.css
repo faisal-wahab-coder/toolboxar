@@ -412,3 +412,12 @@ input[type=checkbox],input[type=radio]{accent-color:var(--moss)}
 .table-scroll{overflow-x:auto;max-width:100%}
 .ref-key{white-space:nowrap}
 .content code{overflow-wrap:anywhere}
+/* Brand accents (the portfolio used red for these; errors stay red) */
+.gt .btn-outline-primary,.td .btn-outline-primary{border:1px solid var(--line)!important;color:var(--text)!important;background:var(--surface-2)!important;box-shadow:none!important}
+.gt .btn-outline-primary:hover,.gt .btn-outline-primary:focus-visible,.td .btn-outline-primary:hover{background:var(--lime-soft)!important;color:var(--text)!important;border-color:var(--text)!important}
+.gt .btn-outline-primary:focus:not(:focus-visible),.gt .btn-outline-primary:active{background:var(--surface-2)!important;color:var(--text)!important}
+.gt-kv code{color:var(--link)}
+.gt .gt-x:hover,.ref-copy:hover{color:var(--text);border-color:var(--text)}
+.td-icon{background:var(--lime-soft)}
+.td-open,.td-card .td-link:hover,.td-card:hover .td-link,.td-card:focus-within .td-link{color:var(--link)}
+.rp-n .rp-mark{background:var(--lime-soft);color:var(--text)}
