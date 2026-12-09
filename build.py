@@ -12,6 +12,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 CONFIG = json.load(open(os.path.join(ROOT, "config.json")))
 TODAY = datetime.date.today().isoformat()
+import hashlib
+def _h(f): return hashlib.md5(open(os.path.join(ROOT, "static", "assets", f), "rb").read()).hexdigest()[:8]
+CSS_V, JS_V = _h("style.css"), _h("app.js")
 
 CATS = [
     ("finance", "Finance Calculators", "💰", "Mortgage, loan, interest, debt and salary calculators."),
@@ -86,8 +89,8 @@ def head(title, desc, path, extra_ld=None, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v={TODAY}">
-<script src="/assets/app.js?v={TODAY}"></script>
+<link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
+<script src="/assets/app.js?v={JS_V}"></script>
 {ga_snippet()}
 {adsense_head()}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
