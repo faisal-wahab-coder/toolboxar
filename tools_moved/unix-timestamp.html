@@ -1,0 +1,22 @@
+<div class="gt" id="ux">
+    <div class="gt-row">
+        <div class="gt-field"><span class="gt-label">Current Unix time</span><code id="ux-now" style="font-size:20px">0</code></div>
+        <div class="gt-btns"><button type="button" class="btn btn-outline-primary btn-sm" id="ux-copy-s">Copy seconds</button><button type="button" class="btn btn-outline-primary btn-sm" id="ux-copy-ms">Copy milliseconds</button><button type="button" class="btn btn-outline-primary btn-sm" id="ux-pause">Pause</button></div>
+    </div>
+    <div class="gt-row">
+        <div class="gt-field"><label for="ux-tz">Time zone</label><select id="ux-tz" class="form-control"></select></div>
+    </div>
+    <h3 class="fs-h5 mt-3">Timestamp to date</h3>
+    <div class="gt-row">
+        <div class="gt-field grow"><label for="ux-ts">Unix timestamp</label><input id="ux-ts" class="form-control gt-kbd" inputmode="numeric" spellcheck="false" placeholder="1764835200"></div>
+        <div class="gt-field"><label for="ux-unit">Unit</label><select id="ux-unit" class="form-control"><option value="auto">Detect</option><option value="s">Seconds</option><option value="ms">Milliseconds</option><option value="us">Microseconds</option><option value="ns">Nanoseconds</option></select></div>
+    </div>
+    <div class="gt-out" id="ux-date-out" hidden></div>
+    <h3 class="fs-h5 mt-4">Date to timestamp</h3>
+    <div class="gt-row">
+        <div class="gt-field"><label for="ux-date">Date and time</label><input id="ux-date" type="datetime-local" step="1" class="form-control"></div>
+        <button type="button" class="btn btn-outline-primary btn-sm" id="ux-now-btn">Now</button>
+    </div>
+    <p class="gt-note">Interpreted in the time zone selected above.</p>
+    <div class="gt-out" id="ux-ts-out" hidden></div>
+</div>

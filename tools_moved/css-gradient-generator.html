@@ -1,0 +1,18 @@
+<div class="gt" id="gr">
+    <div id="gr-preview" style="height:200px;border-radius:12px;border:1px solid #dee2e6;margin-bottom:16px" role="img" aria-label="Gradient preview"></div>
+    <div class="gt-row">
+        <div class="gt-field"><label for="gr-type">Type</label><select id="gr-type" class="form-control"><option value="linear">Linear</option><option value="radial">Radial</option><option value="conic">Conic</option></select></div>
+        <div class="gt-field" id="gr-angle-f"><label for="gr-angle">Angle: <span id="gr-angle-v">135</span>°</label><input type="range" id="gr-angle" min="0" max="360" value="135"></div>
+        <div class="gt-field" id="gr-shape-f" hidden><label for="gr-shape">Shape</label><select id="gr-shape" class="form-control"><option value="circle">Circle</option><option value="ellipse">Ellipse</option></select></div>
+        <div class="gt-field" id="gr-pos-f" hidden><label for="gr-pos">Centre</label><select id="gr-pos" class="form-control"><option value="center">Centre</option><option value="top">Top</option><option value="top left">Top left</option><option value="top right">Top right</option><option value="bottom">Bottom</option><option value="left">Left</option><option value="right">Right</option></select></div>
+        <div class="gt-field"><label for="gr-space">Blend</label><select id="gr-space" class="form-control"><option value="">Standard (sRGB)</option><option value="oklch">in oklch</option><option value="oklab">in oklab</option></select></div>
+        <label class="gt-check"><input type="checkbox" id="gr-repeat"> Repeating</label>
+    </div>
+    <fieldset>
+        <legend>Colour stops</legend>
+        <div id="gr-stops"></div>
+        <div class="gt-btns"><button type="button" class="btn btn-outline-primary btn-sm" id="gr-add">+ Add stop</button><button type="button" class="btn btn-outline-primary btn-sm" id="gr-random">Random</button></div>
+    </fieldset>
+    <div class="gt-head" style="margin-top:14px"><span class="gt-label">CSS</span><button type="button" class="btn btn-outline-primary btn-sm" data-copy="#gr-css">Copy</button></div>
+    <pre class="article-code gt-pre"><code id="gr-css"></code></pre>
+</div>

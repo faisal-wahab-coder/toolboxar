@@ -1,0 +1,14 @@
+<div class="gt al og" id="og">
+    <form class="gt-row al-form" id="og-form" novalidate>
+        <div class="gt-field grow"><label for="og-url">Page address</label><input id="og-url" class="form-control" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/your-page"></div>
+        <div class="gt-btns"><button type="submit" class="btn btn-primary" id="og-go">Preview</button></div>
+    </form>
+    <details class="al-paste">
+        <summary>Or paste the page's HTML (for a page that isn't public yet)</summary>
+        <textarea id="og-html" class="gt-area small" spellcheck="false" placeholder="&lt;head&gt; … &lt;meta property=&quot;og:title&quot; …&gt; … &lt;/head&gt;" aria-label="Page HTML"></textarea>
+        <div class="gt-btns mt-2"><button type="button" class="btn btn-outline-primary" id="og-pgo">Preview pasted HTML</button></div>
+    </details>
+    <p class="gt-status" id="og-status" role="status" hidden></p>
+    <div id="og-out" class="al-out" aria-live="polite"></div>
+    <noscript><p>The previewer needs JavaScript.</p></noscript>
+</div>

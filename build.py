@@ -15,6 +15,9 @@ TODAY = datetime.date.today().isoformat()
 import hashlib
 def _h(f): return hashlib.md5(open(os.path.join(ROOT, "static", "assets", f), "rb").read()).hexdigest()[:8]
 CSS_V, JS_V = _h("style.css"), _h("app.js")
+def asset(rel):
+    """URL for a file under static/assets with a content-hash version."""
+    return f"/assets/{rel}?v={_h(rel)}"
 
 CATS = [
     ("finance", "Finance Calculators", "💰", "Mortgage, loan, interest, debt and salary calculators."),
@@ -59,7 +62,7 @@ def ad(slot_key, cls=""):
             f'data-ad-slot="{slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
             f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>')
 
-def head(title, desc, path, extra_ld=None, noindex=False):
+def head(title, desc, path, extra_ld=None, noindex=False, extra_head=""):
     LOGO = logo(30)
     url = SITE + path
     ld = [{
@@ -90,6 +93,7 @@ def head(title, desc, path, extra_ld=None, noindex=False):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
+{extra_head}
 <script src="/assets/app.js?v={JS_V}"></script>
 {ga_snippet()}
 {adsense_head()}
@@ -119,7 +123,7 @@ def footer():
 <ul><li><a href="/holidays/">Public holidays 2027</a></li><li><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a></li></ul></div>
 {''.join(cols)}
 </div>
-<div class="copy">© {datetime.date.today().year} Toolboxar.com — Free online tools. Results are for informational purposes only.</div>
+<div class="copy">© {datetime.date.today().year} Toolboxar.com — Free online tools. Results are for informational purposes only. · Built by <a href="https://www.faisalwahab.com/">Faisal Wahab</a></div>
 </div></footer>
 </body></html>"""
 
@@ -133,6 +137,10 @@ def write(path, content):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(content)
+
+ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "name": "Toolboxar", "url": "https://toolboxar.com/",
+          "logo": "https://toolboxar.com/assets/logo.svg",
+          "founder": {"@type": "Person", "name": "Faisal Wahab", "url": "https://www.faisalwahab.com/"}}
 
 def build_home():
     import holidays_pages as hp
@@ -169,7 +177,7 @@ def build_home():
 </article></section>
 </main>"""
     write("/", head(f"{NAME} — Free Online Tools, Calculators & Converters",
-                    f"{len(TOOLS)}+ free online tools: mortgage and loan calculators, image compressor, PDF merger, JSON formatter, QR code generator and more. Fast, private, no sign-up.", "/") + body + footer())
+                    f"{len(TOOLS)}+ free online tools: mortgage and loan calculators, image compressor, PDF merger, JSON formatter, QR code generator and more. Fast, private, no sign-up.", "/", [ORG_LD]) + body + footer())
 
 def build_all():
     lis = ""
@@ -180,6 +188,11 @@ def build_all():
     write("/all-tools/", head(f"All Free Online Tools | {NAME}", f"Browse all {len(TOOLS)} free tools on Toolboxar.", "/all-tools/") +
           f'<main class="wrap"><div class="crumbs"><a href="/">Home</a> › All tools</div><div class="tool-head"><h1>All tools</h1><p>Every calculator, converter and utility on Toolboxar.</p></div>{lis}</main>' + footer())
 
+CAT_NOTE = {
+    "developer": '<p class="note" style="margin-top:24px">Building for Smart TVs or streaming apps? Faisal Wahab, who builds Toolboxar, keeps '
+                 '<a href="https://www.faisalwahab.com/tools/">tools for TV and streaming developers</a> on his own site.</p>',
+}
+
 def build_categories():
     for key, title, emoji, desc in CATS:
         items = [t for t in TOOLS if t["cat"] == key]
@@ -189,7 +202,8 @@ def build_categories():
         write(path, head(f"{title} — Free Online | {NAME}", f"{desc} {len(items)} free tools that work in your browser.", path) +
               f'<main class="wrap"><div class="crumbs"><a href="/">Home</a> › {esc(title)}</div>'
               f'<div class="tool-head"><h1>{esc(title)}</h1><p>{esc(desc)}</p></div>{ad("cat_top")}'
-              f'<div class="grid">{"".join(card(t) for t in items)}</div></main>' + footer())
+              f'<div class="grid">{"".join(card(t) for t in items)}</div>'
+              + (CAT_NOTE.get(key, "")) + '</main>' + footer())
 
 def build_tool(t):
     path = f"/{t['slug']}/"
@@ -212,7 +226,8 @@ def build_tool(t):
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in faq]})
     faq_html = "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{a}</p></details>' for q, a in faq)
-    libs = "".join(f'<script src="{u}"></script>' for u in t.get("libs", []))
+    libs = "".join(f'<script src="{asset(u[8:]) if u.startswith("/assets/") else u}"></script>' for u in t.get("libs", []))
+    css = "".join(f'<link rel="stylesheet" href="{asset(u[8:]) if u.startswith("/assets/") else u}">' for u in t.get("css", []))
     rel_html = "".join(f'<li><a href="/{r["slug"]}/"><span class="mini-ic">{tool_icon(r["slug"], r["cat"], 16)}</span>{esc(r["name"])}</a></li>' for r in related[:6])
     privacy = '<div class="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Runs in your browser — nothing is uploaded.</div>' if t.get("private", True) else ""
     body = f"""<main class="wrap">
@@ -225,7 +240,7 @@ def build_tool(t):
 <section class="content"><article>
 {t['content']}
 {('<h2>Frequently asked questions</h2>' + faq_html) if faq else ''}
-<p class="note">Last updated {TODAY}. Results are estimates for informational purposes and are not professional financial, medical or legal advice.</p>
+<p class="note">{t.get("note") or f"Last updated {TODAY}. Results are estimates for informational purposes and are not professional financial, medical or legal advice."}</p>
 </article></section>
 </div>
 <aside class="sidebar">
@@ -236,9 +251,9 @@ def build_tool(t):
 </div>
 </main>
 {libs}
-<script>{t['js']}</script>
+{('<script>' + t['js'] + '</script>') if t.get('js') else ''}
 """
-    write(path, head(t["title"], t["meta"], path, ld) + body + footer())
+    write(path, head(t["title"], t["meta"], path, ld, extra_head=css) + body + footer())
 
 PAGES = {}
 def build_pages():

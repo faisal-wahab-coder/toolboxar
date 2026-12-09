@@ -1,0 +1,41 @@
+<div class="gt df" id="df">
+    <div class="gt-row">
+        <div class="gt-field">
+            <label for="df-mode">Compare as</label>
+            <select id="df-mode" class="form-control">
+                <option value="text">Text</option>
+                <option value="json">JSON (keys sorted, formatted)</option>
+            </select>
+        </div>
+        <div class="gt-field">
+            <label for="df-view">View</label>
+            <select id="df-view" class="form-control">
+                <option value="split">Side by side</option>
+                <option value="unified">Unified</option>
+            </select>
+        </div>
+        <label class="gt-check"><input type="checkbox" id="df-ws"> Ignore whitespace</label>
+        <label class="gt-check"><input type="checkbox" id="df-case"> Ignore case</label>
+        <div class="gt-btns">
+            <button type="button" class="btn btn-outline-primary" id="df-swap">Swap</button>
+            <button type="button" class="btn btn-outline-primary" id="df-sample">Sample</button>
+        </div>
+    </div>
+    <div class="gt-cols">
+        <div>
+            <div class="gt-head"><label for="df-a">Original</label><span class="gt-btns"><label class="btn btn-outline-primary btn-sm df-file">Open file<input type="file" id="df-fa" class="visually-hidden"></label><button type="button" class="btn btn-outline-primary btn-sm" data-df-clear="df-a">Clear</button></span></div>
+            <textarea id="df-a" class="gt-area" spellcheck="false" placeholder="Paste the original text"></textarea>
+        </div>
+        <div>
+            <div class="gt-head"><label for="df-b">Changed</label><span class="gt-btns"><label class="btn btn-outline-primary btn-sm df-file">Open file<input type="file" id="df-fb" class="visually-hidden"></label><button type="button" class="btn btn-outline-primary btn-sm" data-df-clear="df-b">Clear</button></span></div>
+            <textarea id="df-b" class="gt-area" spellcheck="false" placeholder="Paste the changed text"></textarea>
+        </div>
+    </div>
+    <p class="gt-status" id="df-status" role="status" hidden></p>
+    <div class="gt-head df-head">
+        <h3 class="fs-h6 m-0">Differences <span class="df-stats" id="df-stats"></span></h3>
+        <span class="gt-btns"><button type="button" class="btn btn-outline-primary btn-sm" id="df-patch" disabled>Download .patch</button><button type="button" class="btn btn-outline-primary btn-sm" id="df-copy" disabled>Copy unified diff</button></span>
+    </div>
+    <div class="df-out" id="df-out" aria-live="polite"><p class="df-empty">Paste text in both boxes to see the differences.</p></div>
+    <noscript><p>The diff checker needs JavaScript.</p></noscript>
+</div>

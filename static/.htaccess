@@ -18,3 +18,10 @@ ExpiresByType text/html "access plus 10 minutes"
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
+AddType application/wasm .wasm
+<IfModule mod_headers.c>
+Header set Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresByType application/wasm "access plus 1 month"
+</IfModule>

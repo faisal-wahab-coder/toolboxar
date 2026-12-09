@@ -1,0 +1,18 @@
+<div class="gt" id="hg">
+    <div class="gt-field grow">
+        <div class="gt-head"><label for="hg-in">Text</label>
+            <span class="gt-btns"><label class="btn btn-outline-primary btn-sm" for="hg-file">Hash a file…</label><input type="file" id="hg-file" class="visually-hidden"></span></div>
+        <textarea id="hg-in" class="gt-area small" spellcheck="false" placeholder="Type or paste text to hash"></textarea>
+    </div>
+    <div class="gt-row" style="margin-top:12px">
+        <div class="gt-field"><label for="hg-fmt">Output</label><select id="hg-fmt" class="form-control"><option value="hex">Hex (lower case)</option><option value="HEX">Hex (UPPER CASE)</option><option value="b64">Base64</option></select></div>
+        <label class="gt-check"><input type="checkbox" id="hg-trim"> Trim spaces and line breaks</label>
+        <div class="gt-field grow"><label for="hg-key">HMAC key (optional)</label><input id="hg-key" type="password" class="form-control" autocomplete="off" spellcheck="false" placeholder="Leave empty for a plain hash"></div>
+    </div>
+    <p class="gt-status" id="hg-status" role="status" hidden></p>
+    <div class="gt-out"><table class="gt-kv" id="hg-table"><tbody></tbody></table></div>
+    <div class="gt-row" style="margin-top:12px">
+        <div class="gt-field grow"><label for="hg-cmp">Compare with a known hash</label><input id="hg-cmp" class="form-control gt-kbd" spellcheck="false" placeholder="Paste a checksum to check it"></div>
+    </div>
+    <p class="gt-status" id="hg-cstatus" role="status" hidden></p>
+</div>

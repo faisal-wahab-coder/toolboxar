@@ -1,0 +1,47 @@
+<div class="gt cj" id="cj">
+    <div class="gt-row">
+        <div class="gt-field"><label for="cj-from">From</label><select id="cj-from" class="form-control"><option value="auto">Detect</option><option value="csv">CSV / TSV</option><option value="json">JSON</option></select></div>
+        <div class="gt-field"><label for="cj-delim">CSV delimiter</label><select id="cj-delim" class="form-control"><option value="auto">Detect</option><option value=",">Comma ,</option><option value=";">Semicolon ;</option><option value="&#9;">Tab</option><option value="|">Pipe |</option></select></div>
+        <label class="gt-check"><input type="checkbox" id="cj-header" checked> First row is the header</label>
+        <label class="btn btn-outline-primary cj-file">Open file<input type="file" id="cj-file" accept=".csv,.tsv,.txt,.json,text/csv,application/json" class="visually-hidden"></label>
+        <button type="button" class="btn btn-outline-primary" id="cj-sample">Sample</button>
+    </div>
+    <div class="gt-cols">
+        <div>
+            <div class="gt-head"><label for="cj-in">Input <span class="cj-info" id="cj-info"></span></label></div>
+            <textarea id="cj-in" class="gt-area" spellcheck="false" placeholder="Paste CSV, TSV or JSON"></textarea>
+        </div>
+        <div>
+            <div class="gt-head">
+                <label for="cj-out">Output</label>
+                <span class="gt-btns">
+                    <select id="cj-to" class="form-control form-control-sm sc-to" aria-label="Output format">
+                        <option value="json">JSON (objects)</option>
+                        <option value="jsonarr">JSON (arrays)</option>
+                        <option value="ndjson">JSON Lines</option>
+                        <option value="sql">SQL INSERT</option>
+                        <option value="csv">CSV</option>
+                        <option value="md">Markdown table</option>
+                    </select>
+                    <button type="button" class="btn btn-outline-primary btn-sm" id="cj-copy">Copy</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="cj-dl">Download</button>
+                </span>
+            </div>
+            <textarea id="cj-out" class="gt-area" spellcheck="false" readonly></textarea>
+        </div>
+    </div>
+    <fieldset class="sc-time cj-sql" id="cj-sqlopts">
+        <legend>Options</legend>
+        <div class="gt-row">
+            <div class="gt-field"><label for="cj-table">Table name</label><input id="cj-table" class="form-control" value="items"></div>
+            <div class="gt-field"><label for="cj-dialect">SQL dialect</label><select id="cj-dialect" class="form-control"><option value="pg">PostgreSQL</option><option value="mysql">MySQL / MariaDB</option><option value="sqlite">SQLite</option><option value="mssql">SQL Server</option></select></div>
+            <div class="gt-field"><label for="cj-batch">Rows per INSERT</label><input id="cj-batch" type="number" min="1" max="1000" value="100" class="form-control"></div>
+            <div class="gt-field"><label for="cj-odelim">CSV output delimiter</label><select id="cj-odelim" class="form-control"><option value=",">Comma</option><option value=";">Semicolon</option><option value="&#9;">Tab</option></select></div>
+        </div>
+        <label class="gt-check"><input type="checkbox" id="cj-create" checked> Add CREATE TABLE with types worked out from the data</label>
+        <label class="gt-check"><input type="checkbox" id="cj-types" checked> Turn numbers, true/false and empty cells into numbers, booleans and null</label>
+    </fieldset>
+    <p class="gt-status" id="cj-status" role="status" hidden></p>
+    <div class="table-scroll cj-prev" id="cj-prev"></div>
+    <noscript><p>The converter needs JavaScript.</p></noscript>
+</div>

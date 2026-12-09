@@ -1,0 +1,21 @@
+<div class="gt" id="ue">
+    <div class="gt-row">
+        <div class="gt-tabs" role="group" aria-label="Mode">
+            <button type="button" class="gt-tab" data-mode="enc" aria-pressed="true">Encode</button>
+            <button type="button" class="gt-tab" data-mode="dec" aria-pressed="false">Decode</button>
+        </div>
+        <div class="gt-field" id="ue-scope-f">
+            <label for="ue-scope">Encode as</label>
+            <select id="ue-scope" class="form-control"><option value="component">Component (query value, path segment)</option><option value="uri">Whole URL</option></select>
+        </div>
+        <label class="gt-check"><input type="checkbox" id="ue-plus"> Spaces as + (form encoding)</label>
+    </div>
+    <div class="gt-cols">
+        <div><div class="gt-head"><label for="ue-in" id="ue-in-label">Text</label></div><textarea id="ue-in" class="gt-area small" spellcheck="false"></textarea></div>
+        <div><div class="gt-head"><label for="ue-out" id="ue-out-label">Encoded</label><button type="button" class="btn btn-outline-primary btn-sm" data-copy="#ue-out">Copy</button></div><textarea id="ue-out" class="gt-area small" spellcheck="false" readonly></textarea></div>
+    </div>
+    <p class="gt-status" id="ue-status" role="status" hidden></p>
+    <h3 class="fs-h5 mt-4">URL parser</h3>
+    <div class="gt-row"><div class="gt-field grow"><label for="ue-url">Full URL</label><input id="ue-url" class="form-control gt-kbd" spellcheck="false" placeholder="https://example.com/search?q=smart%20tv&amp;page=2#results"></div></div>
+    <div class="gt-out" id="ue-parts" hidden></div>
+</div>

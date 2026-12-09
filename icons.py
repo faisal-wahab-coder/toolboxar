@@ -1,6 +1,16 @@
 """Stroke icons (24x24, Lucide-style paths) for tools and categories."""
 
 P = {
+ "palette": '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 22 9.7C22 6 17.5 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+ "gradient": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15 15 3M3 21 21 3M9 21 21 9"/>',
+ "diff": '<path d="M6 3v12M3 9h6M15 6h6M18 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 21a3 3 0 1 0 0-6"/>',
+ "scan": '<path d="M3 7V4a1 1 0 0 1 1-1h3M17 3h3a1 1 0 0 1 1 1v3M21 17v3a1 1 0 0 1-1 1h-3M7 21H4a1 1 0 0 1-1-1v-3M7 12h10"/>',
+ "link": '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+ "markdown": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 15V9l3 3 3-3v6M16 9v6M14 13l2 2 2-2"/>',
+ "star": '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ "table": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/>',
+ "share": '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+ "quote": '<path d="M4 6h16M4 10h16M4 14h10M4 18h7"/>',
  "home": '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
  "coins": '<circle cx="9" cy="9" r="6"/><path d="M15.5 9.5a6 6 0 1 1-6 6"/>',
  "car": '<path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-5l2-5h14l2 5v5"/>',
@@ -47,7 +57,7 @@ TOOL = {
  "image-compressor": "shrink", "image-resizer": "resize", "image-converter": "swap", "heic-to-jpg": "phone",
  "jpg-to-pdf": "image", "merge-pdf": "merge", "compress-pdf": "fileDown", "json-formatter": "code",
  "base64-encoder-decoder": "hash", "qr-code-generator": "qr", "password-generator": "lock",
- "uuid-generator": "hash", "word-counter": "text", "case-converter": "type", "unit-converter": "ruler",
+ "uuid-generator": "hash", "hash-generator": "hash", "color-converter": "palette", "css-gradient-generator": "gradient", "lorem-ipsum-generator": "quote", "markdown-preview": "markdown", "unix-timestamp-converter": "clock", "url-encoder-decoder": "link", "diff-checker": "diff", "qr-code-scanner": "scan", "favicon-generator": "star", "csv-to-json-converter": "table", "link-preview-checker": "share", "word-counter": "text", "case-converter": "type", "unit-converter": "ruler",
 }
 CAT = {"finance": "coins", "everyday": "calendar", "health": "heart", "image": "image", "pdf": "file",
        "developer": "code", "text": "text", "generators": "qr", "converters": "ruler"}

@@ -1,0 +1,46 @@
+<div class="gt fv" id="fv">
+    <div class="fv-modes" role="tablist" aria-label="Start from">
+        <button type="button" role="tab" class="td-chip is-on" id="fv-m-img" aria-selected="true" aria-controls="fv-p-img">From an image</button>
+        <button type="button" role="tab" class="td-chip" id="fv-m-txt" aria-selected="false" aria-controls="fv-p-txt">From text or emoji</button>
+    </div>
+    <div class="gt-cols">
+        <div>
+            <div id="fv-p-img" role="tabpanel" aria-labelledby="fv-m-img">
+                <div class="ig-drop" id="fv-drop">
+                    <input type="file" id="fv-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="visually-hidden">
+                    <label for="fv-file" class="ig-drop-label"><b>Choose your logo</b><span>or drop it here. SVG or a square PNG of 512 px or more works best.</span></label>
+                </div>
+            </div>
+            <div id="fv-p-txt" role="tabpanel" aria-labelledby="fv-m-txt" hidden>
+                <div class="gt-row">
+                    <div class="gt-field grow"><label for="fv-text">Text (1–3 characters or an emoji)</label><input id="fv-text" class="form-control" maxlength="8" value="FW"></div>
+                    <div class="gt-field"><label for="fv-tc">Text colour</label><input type="color" id="fv-tc" value="#ffffff" class="form-control ig-color"></div>
+                </div>
+                <div class="gt-row">
+                    <div class="gt-field"><label for="fv-shape">Shape</label><select id="fv-shape" class="form-control"><option value="round">Rounded square</option><option value="circle">Circle</option><option value="square">Square</option></select></div>
+                    <div class="gt-field"><label for="fv-weight">Weight</label><select id="fv-weight" class="form-control"><option value="800">Bold</option><option value="500">Regular</option></select></div>
+                </div>
+            </div>
+            <p class="gt-status" id="fv-status" role="status" hidden></p>
+            <div class="gt-row">
+                <div class="gt-field"><label for="fv-bg">Background colour</label><input type="color" id="fv-bg" value="#3f6212" class="form-control ig-color"></div>
+                <div class="gt-field grow"><label for="fv-pad">Padding: <span id="fv-pad-v">8</span>%</label><input type="range" id="fv-pad" min="0" max="25" value="8" class="form-range"></div>
+            </div>
+            <label class="gt-check"><input type="checkbox" id="fv-transparent" checked> Transparent background for the browser tab icons (the Apple and maskable icons always get the colour)</label>
+            <div class="gt-row">
+                <div class="gt-field grow"><label for="fv-name">App name (for the web app manifest)</label><input id="fv-name" class="form-control" maxlength="45" placeholder="My site"></div>
+                <div class="gt-field"><label for="fv-theme">Theme colour</label><input type="color" id="fv-theme" value="#ffffff" class="form-control ig-color"></div>
+            </div>
+            <div class="gt-btns"><button type="button" class="btn btn-primary" id="fv-zip" disabled>Download ZIP</button></div>
+        </div>
+        <div>
+            <h3 class="fs-h6">Preview</h3>
+            <div class="fv-preview" id="fv-preview"><p class="ig-empty">Choose an image or switch to text.</p></div>
+            <div class="fv-tab" aria-hidden="true"><span class="fv-tab-ic" id="fv-tabic"></span><span class="fv-tab-t" id="fv-tabt">My site</span></div>
+        </div>
+    </div>
+    <h3 class="fs-h6 mt-3">Add to your page's &lt;head&gt;</h3>
+    <div class="gt-head"><span></span><span class="gt-btns"><button type="button" class="btn btn-outline-primary btn-sm" id="fv-copy">Copy</button></span></div>
+    <pre class="fv-code" id="fv-code"></pre>
+    <noscript><p>The generator needs JavaScript.</p></noscript>
+</div>

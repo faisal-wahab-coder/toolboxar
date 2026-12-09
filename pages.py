@@ -13,6 +13,10 @@ PAGES = {
 <li><b>Transparent math.</b> Every calculator page explains the formula it uses, walks through a worked example and lists its limitations, so you can check the result yourself.</li>
 <li><b>Fast on any device.</b> Pages are lightweight and work on phones, tablets and desktops.</li>
 </ul>
+<h2>Who builds Toolboxar</h2>
+<p>Toolboxar is built and run by Faisal Wahab, a Senior Software Engineer and Tech Lead who builds mobile and Smart TV apps. His portfolio and his tools for TV and streaming developers are at <a href="https://www.faisalwahab.com/">www.faisalwahab.com</a>.</p>
+<h2>Open-source software</h2>
+<p>Some developer tools use open-source libraries: jsdiff (diff checker), marked and DOMPurify (Markdown previewer) and zxing-cpp through zxing-wasm (QR code scanner). Their licences are listed in full in <a href="/assets/tools/vendor/LICENSES.txt">LICENSES.txt</a>.</p>
 <h2>How we keep it free</h2>
 <p>Toolboxar is supported by advertising. Ads never block a tool from working, and we reserve space for them so the page does not jump around while you use it.</p>
 <h2>Accuracy</h2>
@@ -29,7 +33,7 @@ PAGES = {
 <p><i>Last updated: {UPDATED}</i></p>
 <p>This Privacy Policy explains how Toolboxar ("we", "us"), operating toolboxar.com, collects, uses and protects information when you use our website.</p>
 <h2>1. Data you enter into tools</h2>
-<p>Most Toolboxar tools run entirely in your browser using JavaScript. Numbers you type into calculators, text you paste into text tools and files you add to image or PDF tools are processed locally on your device and <b>are not sent to or stored on our servers</b>. Some tools may remember your last inputs in your browser's local storage for convenience; you can clear this at any time in your browser settings.</p>
+<p>Most Toolboxar tools run entirely in your browser using JavaScript. Numbers you type into calculators, text you paste into text tools and files you add to image or PDF tools are processed locally on your device and <b>are not sent to or stored on our servers</b>. Some tools may remember your last inputs in your browser's local storage for convenience; you can clear this at any time in your browser settings. The one exception is the <a href="/link-preview-checker/">link preview checker</a>: browsers can't read other websites directly, so when you enter a web address there, our server fetches that public page's HTML and its share image's size and sends the result back to your browser. We don't log the addresses or results; to prevent abuse we keep a count of requests per visitor, under an anonymised (hashed) IP address, for five minutes. If you paste HTML instead of an address, nothing is sent.</p>
 <h2>2. Information collected automatically</h2>
 <p>Like most websites, our hosting provider and analytics tools may automatically collect standard technical information such as your IP address, browser type, device type, referring pages, pages visited and the date and time of your visit. We use Google Analytics to understand how visitors use the site so we can improve it. Google Analytics uses cookies; you can learn more at <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">How Google uses data when you use our partners' sites or apps</a>.</p>
 <h2>3. Cookies and advertising</h2>

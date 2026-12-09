@@ -1,0 +1,12 @@
+<div class="gt" id="li">
+    <div class="gt-row">
+        <div class="gt-field"><label for="li-n">Amount</label><input type="number" id="li-n" class="form-control" min="1" max="100" value="3"></div>
+        <div class="gt-field"><label for="li-unit">Of</label><select id="li-unit" class="form-control"><option value="p">Paragraphs</option><option value="s">Sentences</option><option value="w">Words</option></select></div>
+        <label class="gt-check"><input type="checkbox" id="li-classic" checked> Start with "Lorem ipsum dolor sit amet…"</label>
+        <label class="gt-check"><input type="checkbox" id="li-html"> Wrap in &lt;p&gt; tags</label>
+        <button type="button" class="btn btn-primary" id="li-gen">Generate</button>
+    </div>
+    <div class="gt-head"><label for="li-out">Text</label><button type="button" class="btn btn-outline-primary btn-sm" data-copy="#li-out">Copy</button></div>
+    <textarea id="li-out" class="gt-area" readonly></textarea>
+    <p class="gt-note" id="li-count"></p>
+</div>

@@ -1,0 +1,30 @@
+<div class="gt qs" id="qs">
+    <div class="qs-modes" role="group" aria-label="How to scan">
+        <button type="button" class="btn btn-primary qs-mode" id="qs-cam-btn">Scan with camera</button>
+        <label class="btn btn-outline-primary qs-mode qs-file-label" for="qs-file">Scan an image</label>
+        <input type="file" id="qs-file" accept="image/*" class="visually-hidden">
+        <span class="qs-or">or drop an image here, or paste one with <kbd>Ctrl</kbd>+<kbd>V</kbd></span>
+    </div>
+    <div class="gt-row qs-opts">
+        <label class="gt-check"><input type="checkbox" id="qs-all"> Also read barcodes (EAN, UPC, Code 128, Data Matrix, PDF417, Aztec and more)</label>
+        <label class="gt-check"><input type="checkbox" id="qs-keep"> Keep scanning after a code is found</label>
+    </div>
+    <div class="qs-stage" id="qs-stage" hidden>
+        <div class="qs-view">
+            <video id="qs-video" class="qs-video" playsinline muted aria-label="Camera view"></video>
+            <canvas id="qs-image" class="qs-imagecv" hidden role="img" aria-label="The scanned image with found codes outlined"></canvas>
+            <canvas id="qs-overlay" class="qs-overlay" aria-hidden="true"></canvas>
+            <div class="qs-aim" id="qs-aim" aria-hidden="true"></div>
+        </div>
+        <div class="gt-row qs-camctl" id="qs-camctl" hidden>
+            <div class="gt-field grow"><label for="qs-cams">Camera</label><select id="qs-cams" class="form-control"></select></div>
+            <div class="gt-btns">
+                <button type="button" class="btn btn-outline-primary" id="qs-torch" hidden aria-pressed="false">Torch</button>
+                <button type="button" class="btn btn-outline-primary" id="qs-stop">Stop camera</button>
+            </div>
+        </div>
+    </div>
+    <p class="gt-status" id="qs-status" role="status" hidden></p>
+    <div class="qs-results" id="qs-results" aria-live="polite"></div>
+    <noscript><p>The scanner needs JavaScript.</p></noscript>
+</div>
