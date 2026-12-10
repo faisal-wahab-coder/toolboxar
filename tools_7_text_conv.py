@@ -99,7 +99,7 @@ title="Unit Converter — Length, Weight, Temperature, Volume & More | Toolboxar
 meta="Convert cm to inches, kg to lbs, Celsius to Fahrenheit, liters to gallons, square feet to square meters and more. Instant results with full conversion tables.",
 h1="Unit Converter",
 sub="Convert between metric and US/imperial units — with a quick-reference table.",
-related=["bmi-calculator", "calorie-calculator", "percentage-calculator", "salary-to-hourly-calculator"],
+related=["bmi-calculator", "calorie-calculator", "percentage-calculator", "salary-to-hourly-calculator", "currency-converter"],
 ui=fields(select("cat", "Category", [(k, k.title()) for k in UNITS], "length"), field("v", "Value", "1"), select("from", "From", [], None), select("to", "To", [], None)) +
    '<div class="result" id="out"></div><div class="scroll"><table class="tbl" id="tb"></table></div>',
 js="var U=" + _json.dumps(UNITS) + """;

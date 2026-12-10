@@ -151,6 +151,12 @@ def build_home():
                 '<a href="/holidays/">All 44 countries →</a></div><div class="grid">' +
                 "".join(f'<a class="card" href="{hp.country_url(c[1], 2027)}" data-tool="{esc(c[2].lower())} public holidays 2027"><span class="ic" style="font-size:26px">{hp.flag(c[0])}</span>'
                         f'<h3>{esc(c[2])} holidays 2027</h3><p>Dates, long weekends and countdown.</p></a>' for c in top) + '</div></section>')
+    import currency_pages as cp
+    fx_pairs = [("sar","pkr"),("aed","inr"),("usd","pkr"),("usd","inr"),("aed","pkr"),("sar","inr"),("gbp","pkr"),("usd","eur")]
+    FX_HOME = ('<section><div class="section-title"><h2><span class="sec-ic">' + tool_icon("currency-converter", "finance", 20) + '</span>Exchange rates</h2>'
+               '<a href="/currency-converter/">All 149 currencies →</a></div><div class="grid">' +
+               "".join(f'<a class="card" href="{cp.pair_url(a, b)}" data-tool="{a} to {b} {esc(cp.CUR[a]["name"].lower())} {esc(cp.CUR[b]["name"].lower())} exchange rate currency"><span class="ic">{tool_icon("currency-converter", "finance")}</span>'
+                       f'<h3>{a.upper()} to {b.upper()}</h3><p>{esc(cp.CUR[a]["name"])} to {esc(cp.CUR[b]["name"])}: today\'s rate and 30-day chart.</p></a>' for a, b in fx_pairs) + '</div></section>')
     groups = ""
     for key, title, emoji, desc in CATS:
         items = [t for t in TOOLS if t["cat"] == key]
@@ -169,6 +175,7 @@ def build_home():
 {ad("home_top")}
 {groups}
 {HOL_HOME}
+{FX_HOME}
 <section><div class="section-title"><h2>Browse by category</h2></div><div class="cat-tiles">
 {''.join(f'<a class="cat-tile" href="/category/{k}/"><span class="e">{cat_icon(k, 22)}</span><h3>{esc(n)}</h3><p>{esc(d)}</p></a>' for k,n,e,d in CATS if any(t["cat"]==k for t in TOOLS))}
 </div></section>
@@ -290,10 +297,11 @@ def main():
         assert t["slug"] not in slugs, "duplicate slug " + t["slug"]
         slugs.add(t["slug"])
         build_tool(t)
-    import sys, holidays_pages
+    import sys, holidays_pages, currency_pages
     hol_urls = holidays_pages.build(sys.modules[__name__])
-    build_home(); build_all(); build_categories(); build_pages(); build_meta(hol_urls)
-    print(f"Built {len(hol_urls)} holiday pages")
+    fx_urls = currency_pages.build(sys.modules[__name__])
+    build_home(); build_all(); build_categories(); build_pages(); build_meta(hol_urls + fx_urls)
+    print(f"Built {len(hol_urls)} holiday pages and {len(fx_urls)} currency pair pages")
     print(f"Built {len(TOOLS)} tools into {DIST}")
 
 if __name__ == "__main__":

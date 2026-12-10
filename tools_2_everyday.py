@@ -11,7 +11,7 @@ title="Percentage Calculator — % of a Number, % Change & More | Toolboxar",
 meta="Free percentage calculator: find X% of Y, what percent X is of Y, percentage increase or decrease, and the price after a discount. Instant results with formulas.",
 h1="Percentage Calculator",
 sub="Four calculators in one — results update as you type.",
-related=["salary-to-hourly-calculator", "grade-calculator", "gpa-calculator", "compound-interest-calculator"],
+related=["salary-to-hourly-calculator", "grade-calculator", "gpa-calculator", "compound-interest-calculator", "currency-converter"],
 ui="""
 <h3 style="margin-top:0">What is X% of Y?</h3>
 <div class="row">What is <input id="a1" type="number" value="15" style="width:110px"> % of <input id="b1" type="number" value="200" style="width:140px"> = <b id="r1" class="pill"></b></div>

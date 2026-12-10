@@ -55,6 +55,7 @@ P = {
  "type": '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
  "text": '<path d="M4 6h16M4 12h16M4 18h10"/>',
  "ruler": '<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
+ "exchange": '<circle cx="12" cy="12" r="9"/><path d="M8 10h8l-2.5-2.5M16 14H8l2.5 2.5"/>',
  "grid": '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
 }
 
@@ -68,7 +69,7 @@ TOOL = {
  "image-compressor": "shrink", "image-resizer": "resize", "image-converter": "swap", "heic-to-jpg": "phone",
  "jpg-to-pdf": "image", "merge-pdf": "merge", "compress-pdf": "fileDown", "json-formatter": "code",
  "base64-encoder-decoder": "hash", "qr-code-generator": "qr", "password-generator": "lock",
- "uuid-generator": "hash", "hash-generator": "hash", "xml-formatter": "tags", "yaml-to-json": "swap", "json-to-typescript": "braces", "json-schema-validator": "badge", "jsonpath-tester": "search", "sql-formatter": "database", "http-status-codes": "server", "api-request-builder": "send", "curl-to-code": "terminal", "jwt-decoder": "key", "html-entity-encoder-decoder": "code", "html-formatter": "tags", "cron-expression-builder": "clock", "regex-tester": "regex", "regex-patterns": "list", "git-commands": "branch", "gitignore-generator": "file", "color-converter": "palette", "css-gradient-generator": "gradient", "lorem-ipsum-generator": "quote", "markdown-preview": "markdown", "unix-timestamp-converter": "clock", "url-encoder-decoder": "link", "diff-checker": "diff", "qr-code-scanner": "scan", "favicon-generator": "star", "csv-to-json-converter": "table", "link-preview-checker": "share", "word-counter": "text", "case-converter": "type", "unit-converter": "ruler",
+ "uuid-generator": "hash", "hash-generator": "hash", "xml-formatter": "tags", "yaml-to-json": "swap", "json-to-typescript": "braces", "json-schema-validator": "badge", "jsonpath-tester": "search", "sql-formatter": "database", "http-status-codes": "server", "api-request-builder": "send", "curl-to-code": "terminal", "jwt-decoder": "key", "html-entity-encoder-decoder": "code", "html-formatter": "tags", "cron-expression-builder": "clock", "regex-tester": "regex", "regex-patterns": "list", "git-commands": "branch", "gitignore-generator": "file", "color-converter": "palette", "css-gradient-generator": "gradient", "lorem-ipsum-generator": "quote", "markdown-preview": "markdown", "unix-timestamp-converter": "clock", "url-encoder-decoder": "link", "diff-checker": "diff", "qr-code-scanner": "scan", "favicon-generator": "star", "csv-to-json-converter": "table", "link-preview-checker": "share", "word-counter": "text", "case-converter": "type", "unit-converter": "ruler", "currency-converter": "exchange",
 }
 CAT = {"finance": "coins", "everyday": "calendar", "health": "heart", "image": "image", "pdf": "file",
        "developer": "code", "text": "text", "generators": "qr", "converters": "ruler"}
