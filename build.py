@@ -146,7 +146,12 @@ def write(path, content):
 
 ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "name": "Toolboxar", "url": "https://toolboxar.com/",
           "logo": "https://toolboxar.com/assets/logo.svg",
-          "founder": {"@type": "Person", "name": "Faisal Wahab", "url": "https://www.faisalwahab.com/"}}
+          "founder": {"@type": "Person", "name": "Faisal Wahab", "url": "https://www.faisalwahab.com/"},
+          "email": "contact@toolboxar.com",
+          "contactPoint": [
+              {"@type": "ContactPoint", "contactType": "customer support", "email": "techsupport@toolboxar.com"},
+              {"@type": "ContactPoint", "contactType": "partnerships", "email": "partnerships@toolboxar.com"},
+              {"@type": "ContactPoint", "contactType": "privacy", "email": "privacy@toolboxar.com"}]}
 
 def build_home():
     import holidays_pages as hp

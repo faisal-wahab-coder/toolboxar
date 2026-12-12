@@ -24,7 +24,14 @@ PAGES = {
 """),
 "contact": ("Contact Us", "Get in touch with the Toolboxar team.", f"""
 <p>We'd love to hear from you — whether you found a bug, want to suggest a new tool, or have a question about how a calculator works.</p>
-<p><b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p>Write to the address that fits your message, so it reaches the right person quickly:</p>
+<ul>
+<li><b>General questions and tool suggestions:</b> <a href="mailto:contact@toolboxar.com">contact@toolboxar.com</a></li>
+<li><b>A tool isn't working or gives a wrong result:</b> <a href="mailto:techsupport@toolboxar.com">techsupport@toolboxar.com</a></li>
+<li><b>Partnerships, press and using our data:</b> <a href="mailto:partnerships@toolboxar.com">partnerships@toolboxar.com</a></li>
+<li><b>Privacy and data requests:</b> <a href="mailto:privacy@toolboxar.com">privacy@toolboxar.com</a></li>
+<li><b>Information about Toolboxar:</b> <a href="mailto:info@toolboxar.com">info@toolboxar.com</a></li>
+</ul>
 <p>We usually reply within two business days. When reporting a problem with a tool, please include the page address, the values you entered and the browser you were using.</p>
 <h2>Suggest a tool</h2>
 <p>Many of our tools started as reader suggestions. Send us the task you are trying to do and we'll consider building it.</p>
@@ -44,13 +51,13 @@ PAGES = {
 <h2>5. Sharing</h2>
 <p>We do not sell your personal information. We share limited technical data only with service providers that help us run the site (hosting, analytics and advertising partners), under their own privacy policies.</p>
 <h2>6. Your rights</h2>
-<p>Depending on where you live (for example under the GDPR or the CCPA/CPRA), you may have the right to access, correct or delete personal data, and to object to or restrict certain processing. To make a request, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>Depending on where you live (for example under the GDPR or the CCPA/CPRA), you may have the right to access, correct or delete personal data, and to object to or restrict certain processing. To make a request, email <a href="mailto:privacy@toolboxar.com">privacy@toolboxar.com</a>.</p>
 <h2>7. Children</h2>
 <p>Toolboxar is not directed at children under 13, and we do not knowingly collect personal information from children.</p>
 <h2>8. Changes</h2>
 <p>We may update this policy from time to time. The "last updated" date at the top shows when it was last changed.</p>
 <h2>9. Contact</h2>
-<p>Questions about this policy: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>Questions about this policy: <a href="mailto:privacy@toolboxar.com">privacy@toolboxar.com</a>.</p>
 """),
 "terms": ("Terms of Use", "Terms and conditions for using Toolboxar.", f"""
 <p><i>Last updated: {UPDATED}</i></p>
