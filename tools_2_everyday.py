@@ -62,7 +62,7 @@ TOOLS.append(dict(
 slug="age-calculator", cat="everyday", icon="🎂", name="Age Calculator",
 short="Exact age in years, months and days, plus your next birthday.",
 keywords=["birthday", "how old am i", "date of birth"],
-title="Age Calculator — How Old Am I? Exact Age in Years, Months, Days | Toolboxar",
+title="Age Calculator: How Old Am I in Years, Months & Days",
 meta="Calculate your exact age in years, months, weeks, days and hours from your date of birth, and find how many days until your next birthday.",
 h1="Age Calculator",
 sub="Find your exact age — or anyone's age on any date.",

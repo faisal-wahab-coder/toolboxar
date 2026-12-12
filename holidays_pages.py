@@ -223,7 +223,10 @@ def build_country(b, code, slug, name, region, note, y, data):
     }, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
 
-    title = f"{name} Public Holidays {y} — Full List, Long Weekends & Dates"
+    # Titles use the searcher's own words and stay within 60 characters (SEO playbook)
+    sname = {"uae": "UAE", "uk": "UK", "usa": "US"}.get(slug, name)
+    kind = {"uk": "Bank Holidays", "usa": "Federal Holidays"}.get(slug, "Public Holidays")
+    title = f"{sname} {kind} {y}: Dates & Long Weekends"
     meta = (f"All {len(groups)} public holidays in {name} for {y} with dates and days of the week, "
             f"long weekends, bridge days and a countdown to the next holiday. Add them to your calendar free.")
     body = f"""<main class="wrap">
@@ -236,10 +239,10 @@ def build_country(b, code, slug, name, region, note, y, data):
 <div class="scroll" style="margin-top:16px"><table class="tbl hol"><thead><tr><th>Holiday</th><th>Date ({y})</th><th>Days off</th><th>Countdown</th></tr></thead><tbody id="rows">{rows}</tbody></table></div>
 <div class="btns" style="margin-top:16px"><button class="btn" id="ics">Add all to my calendar (.ics)</button><button class="btn ghost" id="print">Print list</button></div>
 </div>
+<div class="qa"><p class="qa-q">How many public holidays does {esc(name)} have in {y}?</p><p>{intro}</p><p class="qa-d">Dates checked {datetime.date.today().strftime("%-d %B %Y")}.</p></div>
 {b.ad("tool_below")}
 <section class="content"><article>
 <h2>{esc(name)} holidays {y} at a glance</h2>
-<p>{intro}</p>
 {notes_html}
 <h2>Long weekends and breaks in {y}</h2>
 <ul>{runs_li}</ul>
@@ -305,7 +308,7 @@ def build_hub(b, pages):
                       f'<p>{len(groups)} public holidays in {y}<span class="nx"></span></p></a>')
         sections += f'<section data-group="{esc(r)}"><div class="section-title"><h2>{esc(r)}</h2></div><div class="grid">{cards}</div></section>'
     path = "/holidays/"
-    title = f"Public Holidays {y} by Country — Dates, Long Weekends & Countdown"
+    title = f"Public Holidays {y} by Country: Dates & Long Weekends"
     meta = f"Public holidays for {y} in {len(COUNTRIES)} countries including Saudi Arabia, UAE, Pakistan, India, the US and UK. See dates, long weekends and bridge days."
     body = f"""<main class="wrap">
 <div class="crumbs"><a href="/">Home</a> › Public holidays</div>

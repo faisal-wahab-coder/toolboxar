@@ -170,3 +170,9 @@ details.faq p{margin:10px 0 2px}
 .fx-tables{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fx-tables .tbl{margin-top:0}
 @media (max-width:640px){.fx-tables{grid-template-columns:1fr}}
+
+/* Quick-answer box (SEO playbook): the page's main question answered in 40-60 words */
+.qa{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:12px;background:var(--surface)}
+.qa p{margin:0;line-height:1.55}
+.qa .qa-q{font-weight:700;margin-bottom:6px}
+.qa .qa-d{margin-top:8px;font-size:.85rem;color:var(--muted)}

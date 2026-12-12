@@ -52,3 +52,19 @@ var TBX={
     return {payment:pay,rows:rows,total:pay*months,interest:pay*months-P};
   }
 };
+
+/* GA4 key event "tool_use": sent once per page view, the first time a visitor
+   actually uses the tool (a button, a file, or typing into it). Only the page
+   path is sent, never what the visitor typed or uploaded. */
+(function(){ function init(){
+  var panel=document.getElementById('tool'); if(!panel) return;
+  var sent=false;
+  function fire(how){
+    if(sent||typeof window.gtag!=='function') return; sent=true;
+    window.gtag('event','tool_use',{tool_path:location.pathname,interaction:how});
+  }
+  panel.addEventListener('click',function(e){ if(e.target.closest('button,.btn,[role=button],a[download]')) fire('click'); },true);
+  panel.addEventListener('change',function(e){ if(e.target.type==='file') fire('file'); else fire('change'); },true);
+  var typed=0; panel.addEventListener('input',function(){ if(++typed===3) fire('typing'); },true);
+  document.addEventListener('drop',function(){ fire('file'); },true);
+} if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init(); })();

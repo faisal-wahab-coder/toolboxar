@@ -86,7 +86,7 @@ TOOLS.append(dict(
 slug="qr-code-generator", cat="generators", icon="🔳", name="QR Code Generator",
 short="Free QR codes for links, Wi-Fi, text, email and phone — no expiry.",
 keywords=["qr code", "wifi qr code", "qr generator", "free qr code no expiry"],
-title="Free QR Code Generator — Wi-Fi, URL, Text (No Expiry, No Sign-Up) | Toolboxar",
+title="Free QR Code Generator: Wi-Fi, URL, Text, No Expiry",
 meta="Create free QR codes for websites, Wi-Fi networks, text, email, phone and SMS. Download as PNG or SVG. Static codes that never expire — no sign-up.",
 h1="Free QR Code Generator",
 sub="Static QR codes that never expire — for links, Wi-Fi, text and more. Download PNG or SVG.",

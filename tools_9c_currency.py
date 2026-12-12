@@ -36,7 +36,7 @@ TOOLS = [{
     "name": "Currency Converter",
     "short": "Convert between 149 currencies at the daily mid-market rate.",
     "keywords": ["exchange rate", "forex", "money converter", "usd to eur", "sar to pkr", "aed to inr", "fx"],
-    "title": "Currency Converter — 149 Currencies at Today's Mid-Market Rate | Toolboxar",
+    "title": "Currency Converter: 149 Currencies at Today's Rate",
     "meta": f"Free currency converter for 149 currencies, including USD, EUR, GBP, SAR, AED, PKR and INR. Daily mid-market rates ({DAY}), an amount table and no sign-up.",
     "h1": "Currency Converter",
     "sub": "Convert any amount between 149 world currencies at the daily mid-market reference rate.",

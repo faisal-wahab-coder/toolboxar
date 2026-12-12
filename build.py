@@ -5,6 +5,7 @@ Add a tool: append a dict to TOOLS in one of the tools_*.py files, then rebuild.
 """
 import json, os, shutil, html, datetime, importlib, glob
 from icons import logo, tool_icon, cat_icon
+from quick_answers import QA
 
 SITE = "https://toolboxar.com"
 NAME = "Toolboxar"
@@ -65,6 +66,9 @@ def ad(slot_key, cls=""):
             f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>')
 
 def head(title, desc, path, extra_ld=None, noindex=False, extra_head=""):
+    # SEO playbook: titles of 60 characters or fewer, so drop the brand when it would overflow
+    if title.endswith(" | " + NAME) and len(title) > 60:
+        title = title[: -len(" | " + NAME)]
     LOGO = logo(30)
     url = SITE + path
     ld = [{
@@ -231,9 +235,12 @@ def build_tool(t):
             {"@type": "ListItem", "position": 2, "name": c[1], "item": f"{SITE}/category/{c[0]}/"},
             {"@type": "ListItem", "position": 3, "name": t["name"], "item": SITE + path}]
     }]
-    if faq:
+    qa = QA.get(t["slug"])
+    qa_html = (f'<div class="qa"><p class="qa-q">{esc(qa[0])}</p><p>{esc(qa[1])}</p></div>') if qa else ""
+    faq_ld = ([qa] if qa else []) + [(q, a) for q, a in faq]
+    if faq_ld:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in faq]})
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in faq_ld]})
     faq_html = "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{a}</p></details>' for q, a in faq)
     libs = "".join(f'<script src="{asset(u[8:]) if u.startswith("/assets/") else u}"></script>' for u in t.get("libs", []))
     css = "".join(f'<link rel="stylesheet" href="{asset(u[8:]) if u.startswith("/assets/") else u}">' for u in t.get("css", []))
@@ -245,6 +252,7 @@ def build_tool(t):
 <div class="layout">
 <div>
 <div class="panel" id="tool">{t['ui']}{privacy}</div>
+{qa_html}
 {ad("tool_below")}
 <section class="content"><article>
 {t['content']}
