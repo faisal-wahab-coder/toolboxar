@@ -80,6 +80,8 @@ def head(title, desc, path, extra_ld=None, noindex=False, extra_head=""):
     meta_verify = ""
     if CONFIG.get("google_site_verification"):
         meta_verify = f'<meta name="google-site-verification" content="{esc(CONFIG["google_site_verification"])}">'
+    if CONFIG.get("bing_site_verification") and path == "/":
+        meta_verify += f'<meta name="msvalidate.01" content="{esc(CONFIG["bing_site_verification"])}">'
     return f"""<!doctype html>
 <html lang="en">
 <head>
