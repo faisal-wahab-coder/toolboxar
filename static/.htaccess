@@ -6,6 +6,11 @@ RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# Previous owner's pages on this domain (copied stock-media library and a print-on-demand shop).
+# They are gone for good: answer 410 so search engines drop them faster. None of these overlap Toolboxar URLs.
+ErrorDocument 410 /404.html
+RewriteRule ^(stock\-video|learn|curated\-collections|3d|sound\-effects|web\-templates|audio|presentation\-templates|graphics|wordpress|add\-ons|c|cms\-templates|pins|shorts|t\-shirts|hoodie|long\-sleeve\-t\-shirt|stores|shipping|tank\-top|mug|posters\-and\-art|featured\-designers|social\-responsibility|crewneck\-sweatshirt|mypage|phone\-case)(/.*)?$ - [G,L]
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresByType text/css "access plus 1 month"
