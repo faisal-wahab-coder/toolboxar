@@ -7,7 +7,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = []
 CSS = ["/assets/tools/tools.css"]
-NOTE = "Last updated 2026-12-09. Originally built by Faisal Wahab for <a href=\"https://www.faisalwahab.com/\">faisalwahab.com</a>."
+NOTE = "Last updated @@LASTMOD@@. Originally built by Faisal Wahab for <a href=\"https://www.faisalwahab.com/\" rel=\"nofollow\">faisalwahab.com</a>."
 LIC = '<p>Open-source licences for the libraries used here are in <a href="/assets/tools/vendor/LICENSES.txt">LICENSES.txt</a>.</p>'
 
 
@@ -368,7 +368,7 @@ add("favicon-generator", ["common.js", "zip.js", "favicon-generator.js"],
 <h2>Tips</h2>
 <ul><li><b>Simplify for 16 px.</b> Detailed logos turn into a blur at tab size. A single letter, or the logo's symbol without the wordmark, usually reads better; the text mode is made for that.</li>
 <li><b>Keep the files at the root</b> (<code>/favicon.ico</code>), because some browsers and tools request that path even without a <code>&lt;link&gt;</code> tag.</li></ul>
-<p>Need a different size of your logo? Use the <a href="/image-resizer/">image resizer</a>. For app store icons and TV banners, Faisal Wahab's <a href="https://www.faisalwahab.com/tools/">tools for app and TV developers</a> have a dedicated generator.</p>
+<p>Need a different size of your logo? Use the <a href="/image-resizer/">image resizer</a>. For app store icons and TV banners, the tools for app and TV developers on <a href="https://www.faisalwahab.com/tools/" rel="nofollow">Faisal Wahab's site</a> include a dedicated generator.</p>
 """,
     faq=[("What size should a favicon be?", "Include a <code>favicon.ico</code> with 16, 32 and 48 px images, an SVG if you have one, a 180 × 180 Apple touch icon and 192 and 512 px PNGs for Android. This generator makes all of them."),
          ("Where do I put the favicon files?", "In your website's root folder, so <code>favicon.ico</code> is at <code>/favicon.ico</code>. Then paste the generated HTML into the <code>&lt;head&gt;</code> of your pages."),

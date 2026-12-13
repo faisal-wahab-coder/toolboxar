@@ -8,7 +8,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = []
 CSS = ["/assets/tools/tools.css"]
-NOTE = "Last updated 2026-12-09. Originally built by Faisal Wahab for <a href=\"https://www.faisalwahab.com/\">faisalwahab.com</a>."
+NOTE = "Last updated @@LASTMOD@@. Originally built by Faisal Wahab for <a href=\"https://www.faisalwahab.com/\" rel=\"nofollow\">faisalwahab.com</a>."
 LIC = '<p>Open-source licences for the libraries used here are in <a href="/assets/tools/vendor/LICENSES.txt">LICENSES.txt</a>.</p>'
 
 

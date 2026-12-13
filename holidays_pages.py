@@ -127,6 +127,45 @@ def weekend_text(weekend):
     w = sorted(weekend)
     return " and ".join(DAYN[i] for i in w) if w else "none"
 
+def subdiv_name(cls, code):
+    al = cls.get_subdivision_aliases().get(code, []) if hasattr(cls, "get_subdivision_aliases") else []
+    names = [a for a in al if not (a.isupper() and len(a) <= 4)]
+    return names[0] if names else code
+
+def regional(code, y, kw, national_off):
+    """Extra holidays by state/region (python-holidays subdivisions). Returns [(names, [(date, holiday)])] or []."""
+    if kw.get("subdiv"):
+        return []
+    cls = pyhol.country_holidays(code, years=y)
+    subs = getattr(cls, "subdivisions", ())
+    nat = {(d, base_name(n)) for d, names in pyhol.country_holidays(code, years=y, language="en_US").items() for n in names.split("; ")}
+    groups = {}
+    for sd in subs:
+        try:
+            h = pyhol.country_holidays(code, years=y, subdiv=sd, language="en_US")
+        except Exception:
+            continue
+        extra = {}
+        for d, names in h.items():
+            for n in names.split("; "):
+                bn = base_name(n)
+                if (d, bn) not in nat and bn not in extra:
+                    extra[bn] = d
+        key = tuple(sorted((d, n) for n, d in extra.items()))
+        if key:
+            groups.setdefault(key, []).append(subdiv_name(cls, sd))
+    if not groups or len(groups) > 30:
+        return []
+    return sorted(((sorted(v), list(k)) for k, v in groups.items()), key=lambda x: x[0][0])
+
+def compare_prev(code, y, kw):
+    """Same counts as the page intro, for the year before, so the two years can be compared."""
+    h, weekend, days, groups, off = get_data(code, y - 1, kw)
+    runs, _ = breaks(y - 1, weekend, off)
+    wd = sum(1 for d in off if d.weekday() not in weekend)
+    return {"holidays": len(groups), "days": len(off), "weekday": wd, "runs": len(runs),
+            "groups": {g["base"]: g for g in groups}}
+
 def build(b):
     """b = the build module (gives head, footer, write, ad, SITE, NAME). Returns list of URLs."""
     urls = ["/holidays/"]
@@ -136,14 +175,15 @@ def build(b):
             pages[(code, y)] = get_data(code, y, kw)
     for code, slug, name, region, kw, note in COUNTRIES:
         for y in YEARS:
-            urls.append(build_country(b, code, slug, name, region, note, y, pages[(code, y)]))
+            urls.append(build_country(b, code, slug, name, region, note, y, pages[(code, y)], kw))
     build_hub(b, pages)
     return urls
 
 def country_url(slug, y):
     return f"/holidays/{slug}-{y}/"
 
-def build_country(b, code, slug, name, region, note, y, data):
+def build_country(b, code, slug, name, region, note, y, data, h_kw=None):
+    h_kw = h_kw or {}
     h, weekend, days, groups, off_dates = data
     runs, bridges = breaks(y, weekend, off_dates)
     path = country_url(slug, y)
@@ -195,6 +235,30 @@ def build_country(b, code, slug, name, region, note, y, data):
         notes.append(note)
     notes_html = "".join(f"<p>{esc(n)}</p>" for n in notes)
 
+    # ---- year-on-year comparison (unique to each country) ----
+    prev = compare_prev(code, y, h_kw)
+    def diff(a, b_, unit):
+        return "the same as" if a == b_ else (f"{abs(a - b_)} {unit} more than" if a > b_ else f"{abs(a - b_)} {unit} fewer than")
+    cmp_li = (f"<li><b>Days off on working days:</b> {weekday_days} in {y}, {diff(weekday_days, prev['weekday'], 'day' if abs(weekday_days - prev['weekday']) == 1 else 'days')} in {y - 1} ({prev['weekday']}).</li>"
+              f"<li><b>Public holidays:</b> {len(groups)} in {y} and {prev['holidays']} in {y - 1}.</li>"
+              f"<li><b>Breaks of 3 days or more:</b> {len(runs)} in {y} and {prev['runs']} in {y - 1}.</li>")
+    moved = []
+    for g in groups:
+        pg = prev["groups"].get(g["base"])
+        if not pg or g["n"] != 1 or pg["n"] != 1:
+            continue
+        was_we, is_we = pg["start"].weekday() in weekend, g["start"].weekday() in weekend
+        if was_we and not is_we:
+            moved.append(f"{g['base']} falls on a {DAYN[g['start'].weekday()]} in {y} (a {DAYN[pg['start'].weekday()]} in {y - 1}), so it is a day off work this time.")
+        elif is_we and not was_we:
+            moved.append(f"{g['base']} falls on a {DAYN[g['start'].weekday()]} in {y} (a {DAYN[pg['start'].weekday()]} in {y - 1}), so it lands on the weekend this time.")
+    cmp_li += "".join(f"<li>{esc(m)}</li>" for m in moved[:6])
+    reg = regional(code, y, h_kw, off_dates)
+    reg_html = ""
+    if reg:
+        lis = "".join(f'<li><b>{esc(", ".join(names))}:</b> ' + ", ".join(f'{esc(n)} ({d.strftime("%a %-d %b")})' for d, n in hs) + "</li>" for names, hs in reg)
+        reg_html = (f"<h2>Extra regional holidays in {y}</h2><p>The table above lists national holidays. These states or regions add their own days on top:</p><ul>{lis}</ul>")
+
     first = groups[0] if groups else None
     faq = [
         (f"How many public holidays does {name} have in {y}?",
@@ -239,7 +303,7 @@ def build_country(b, code, slug, name, region, note, y, data):
 <div class="scroll" style="margin-top:16px"><table class="tbl hol"><thead><tr><th>Holiday</th><th>Date ({y})</th><th>Days off</th><th>Countdown</th></tr></thead><tbody id="rows">{rows}</tbody></table></div>
 <div class="btns" style="margin-top:16px"><button class="btn" id="ics">Add all to my calendar (.ics)</button><button class="btn ghost" id="print">Print list</button></div>
 </div>
-<div class="qa"><p class="qa-q">How many public holidays does {esc(name)} have in {y}?</p><p>{intro}</p><p class="qa-d">Dates checked {datetime.date.today().strftime("%-d %B %Y")}.</p></div>
+<div class="qa"><p class="qa-q">How many public holidays does {esc(name)} have in {y}?</p><p>{intro}</p><p class="qa-d">Dates checked {b.LASTMOD_LONG}.</p></div>
 {b.ad("tool_below")}
 <section class="content"><article>
 <h2>{esc(name)} holidays {y} at a glance</h2>
@@ -247,11 +311,15 @@ def build_country(b, code, slug, name, region, note, y, data):
 <h2>Long weekends and breaks in {y}</h2>
 <ul>{runs_li}</ul>
 {('<h2>Bridge days: turn 1 day of leave into a long break</h2><ul>' + bridge_li + '</ul>') if bridge_li else ''}
+<h2>{y} compared with {y - 1}</h2>
+<ul>{cmp_li}</ul>
+{'<p>Some countries and employers give a replacement day when a holiday falls on a weekend; check your contract or the official announcement.</p>' if moved else ''}
+{reg_html}
 <h2>Holidays by month</h2>
 <ul>{month_li}</ul>
 <h2>Frequently asked questions</h2>
 {faq_html}
-<p class="note">Last updated {b.TODAY}. Dates come from official government calendars as compiled by the open-source <a href="https://github.com/vacanza/holidays" rel="nofollow noopener">python-holidays</a> project. Always confirm with your employer or the official government announcement before booking travel.</p>
+<p class="note">Last updated {b.LASTMOD}. Dates come from official government calendars as compiled by the open-source <a href="https://github.com/vacanza/holidays" rel="nofollow noopener">python-holidays</a> project. Always confirm with your employer or the official government announcement before booking travel.</p>
 </article></section>
 </div>
 <aside class="sidebar">

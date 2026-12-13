@@ -42,7 +42,7 @@ TOOLS = [{
     "sub": "Convert any amount between 149 world currencies at the daily mid-market reference rate.",
     "related": ["percentage-calculator", "salary-to-hourly-calculator", "compound-interest-calculator", "loan-calculator", "unit-converter"],
     "private": True,
-    "note": f"Rates for {DAY} from the open-source exchange-api project. Last updated {datetime.date.today().isoformat()}. Rates are for information only and are not an offer to buy or sell currency; your bank or provider will quote its own rate. This is not financial advice.",
+    "note": f"Rates for {DAY} from the open-source exchange-api project. Last updated @@LASTMOD@@. Rates are for information only and are not an offer to buy or sell currency; your bank or provider will quote its own rate. This is not financial advice.",
     "ui": f"""<div class="fields"><div class="field"><label for="amt">Amount</label><input id="amt" type="number" value="100" min="0" step="any" inputmode="decimal"></div>
 <div class="field"><label for="from">From</label><select id="from">{_opts("usd")}</select></div>
 <div class="field"><label for="to">To</label><select id="to">{_opts("eur")}</select></div></div>

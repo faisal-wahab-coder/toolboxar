@@ -13,7 +13,34 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 CONFIG = json.load(open(os.path.join(ROOT, "config.json")))
 TODAY = datetime.date.today().isoformat()
-import hashlib
+import hashlib, re
+
+# ---- Real "last updated" dates -------------------------------------------------------------
+# Pages put LASTMOD (ISO) or LASTMOD_LONG ("12 December 2026") where a date is shown. write() hashes the
+# page's <main> content and keeps the stored date while that content is unchanged, so rebuilding the site
+# never moves a page's "Last updated" date or its sitemap lastmod. Stored in data/page_dates.json (in git).
+LASTMOD, LASTMOD_LONG = "@@LASTMOD@@", "@@LASTMOD_LONG@@"
+DATES_FILE = os.path.join(ROOT, "data", "page_dates.json")
+PAGE_DATES = json.load(open(DATES_FILE)) if os.path.exists(DATES_FILE) else {}
+SEED_DATE = os.environ.get("SEED_DATE")  # only for the first run: date to give pages that have no entry yet
+
+def long_date(iso):
+    return datetime.date.fromisoformat(iso).strftime("%-d %B %Y")
+
+def page_lastmod(path, content):
+    m = re.search(r"<main[\s\S]*</main>", content)
+    key = re.sub(r"\?v=[0-9a-f]{8}", "", m.group(0) if m else content)
+    h = hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+    e = PAGE_DATES.get(path)
+    if not (e and e["h"] == h):
+        e = {"h": h, "d": TODAY if e or not SEED_DATE else SEED_DATE}
+        PAGE_DATES[path] = e
+    return e["d"]
+
+def save_page_dates():
+    with open(DATES_FILE, "w") as f:
+        json.dump(dict(sorted(PAGE_DATES.items())), f, indent=0, sort_keys=True)
+        f.write("\n")
 def _h(f): return hashlib.md5(open(os.path.join(ROOT, "static", "assets", f), "rb").read()).hexdigest()[:8]
 CSS_V, JS_V = _h("style.css"), _h("app.js")
 def asset(rel):
@@ -131,7 +158,7 @@ def footer():
 <ul><li><a href="/holidays/">Public holidays 2027</a></li><li><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/disclaimer/">Disclaimer</a></li></ul></div>
 {''.join(cols)}
 </div>
-<div class="copy">© {datetime.date.today().year} Toolboxar.com — Free online tools. Results are for informational purposes only. · Built by <a href="https://www.faisalwahab.com/">Faisal Wahab</a></div>
+<div class="copy">© {datetime.date.today().year} Toolboxar.com — Free online tools. Results are for informational purposes only. · Built by <a href="https://www.faisalwahab.com/" rel="nofollow">Faisal Wahab</a></div>
 </div></footer>
 </body></html>"""
 
@@ -141,6 +168,8 @@ def card(t):
             f'<h3>{esc(t["name"])}</h3><p>{esc(t["short"])}</p></a>')
 
 def write(path, content):
+    d = page_lastmod(path, content)
+    content = content.replace(LASTMOD_LONG, long_date(d)).replace(LASTMOD, d)
     full = os.path.join(DIST, path.strip("/"), "index.html") if not path.endswith(".html") else os.path.join(DIST, path.strip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
@@ -210,7 +239,7 @@ def build_all():
 
 CAT_NOTE = {
     "developer": '<p class="note" style="margin-top:24px">Building for Smart TVs or streaming apps? Faisal Wahab, who builds Toolboxar, keeps '
-                 '<a href="https://www.faisalwahab.com/tools/">tools for TV and streaming developers</a> on his own site.</p>',
+                 'tools for TV and streaming developers on <a href="https://www.faisalwahab.com/tools/" rel="nofollow">his own site</a>.</p>',
 }
 
 def build_categories():
@@ -264,7 +293,7 @@ def build_tool(t):
 <section class="content"><article>
 {t['content']}
 {('<h2>Frequently asked questions</h2>' + faq_html) if faq else ''}
-<p class="note">{t.get("note") or f"Last updated {TODAY}. Results are estimates for informational purposes and are not professional financial, medical or legal advice."}</p>
+<p class="note">{t.get("note") or f"Last updated {LASTMOD}. Results are estimates for informational purposes and are not professional financial, medical or legal advice."}</p>
 </article></section>
 </div>
 <aside class="sidebar">
@@ -295,7 +324,7 @@ def build_meta(extra=()):
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u in urls:
         pr = "1.0" if u == "/" else ("0.9" if u.count("/") == 2 and not u.startswith("/category") else "0.6")
-        sm += f"<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n"
+        sm += f"<url><loc>{SITE}{u}</loc><lastmod>{PAGE_DATES[u]["d"] if u in PAGE_DATES else TODAY}</lastmod><priority>{pr}</priority></url>\n"
     sm += "</urlset>\n"
     open(os.path.join(DIST, "sitemap.xml"), "w").write(sm)
     open(os.path.join(DIST, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
@@ -316,6 +345,7 @@ def main():
     hol_urls = holidays_pages.build(sys.modules[__name__])
     fx_urls = currency_pages.build(sys.modules[__name__])
     build_home(); build_all(); build_categories(); build_pages(); build_meta(hol_urls + fx_urls)
+    save_page_dates()
     print(f"Built {len(hol_urls)} holiday pages and {len(fx_urls)} currency pair pages")
     print(f"Built {len(TOOLS)} tools into {DIST}")
 

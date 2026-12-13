@@ -137,12 +137,14 @@ def build(b):
     rates, day = latest["rates"], latest["date"]
     dayd = datetime.date.fromisoformat(day)
     day_h = dayd.strftime("%-d %B %Y")
+    cd.refresh_long(dayd)
+    longs = cd.load_long(dayd)
     urls = []
     for a, c in PAIRS:
-        urls.append(build_pair(b, a, c, rates, history, day_h))
+        urls.append(build_pair(b, a, c, rates, history, day_h, longs))
     return urls
 
-def build_pair(b, a, c, rates, history, day_h):
+def build_pair(b, a, c, rates, history, day_h, longs=None):
     A, B = a.upper(), c.upper()
     fa, fc = CUR[a], CUR[c]
     r = cd.cross(rates, a, c)
@@ -184,6 +186,28 @@ def build_pair(b, a, c, rates, history, day_h):
     prov_out = (ex_amt - fee) * prov_rate
     lost = mid_out - prov_out
     lost_pct = lost / mid_out * 100
+
+    # ---- the past year (unique to each pair) ----
+    year_html = ""
+    rows_y = []
+    for ago in sorted((longs or {}), reverse=True):
+        sn = longs[ago]
+        if a in sn["rates"] and c in sn["rates"]:
+            ry = cd.cross(sn["rates"], a, c)
+            rows_y.append((datetime.date.fromisoformat(sn["date"]), ry, (r / ry - 1) * 100))
+    if rows_y:
+        trs = "".join(f"<tr><td>{dd.strftime('%-d %b %Y')}</td><td>{fmt_rate(ry)} {B}</td><td>{amt_ch:+.2f}%</td></tr>" for dd, ry, amt_ch in rows_y)
+        trs += f"<tr><td><b>{day_h}</b></td><td><b>{fmt_rate(r)} {B}</b></td><td>–</td></tr>"
+        d0, r0, p0 = rows_y[0]
+        if fixed or abs(p0) < 0.05:
+            yr_txt = f"Over the past year the rate barely moved: 1 {A} was {fmt_rate(r0)} {B} on {d0.strftime('%-d %B %Y')} and is {fmt_rate(r)} {B} now."
+        else:
+            more = "more" if p0 > 0 else "fewer"
+            yr_txt = (f"Since {d0.strftime('%-d %B %Y')}, when 1 {A} was {fmt_rate(r0)} {B}, the {fa['name']} has "
+                      f"{'gained' if p0 > 0 else 'lost'} {abs(p0):.2f}% against the {fc['name']}. "
+                      f"{fmt_amt(amt).replace('.00', '')} {A} now buys {fmt_amt(abs(amt * r - amt * r0))} {more} {fc['plural']} than it did then.")
+        year_html = (f"<h2>{A} to {B} over the past year</h2><p>{yr_txt}</p>"
+                     f'<table class="tbl"><thead><tr><th>Date</th><th>1 {A} =</th><th>Change to today</th></tr></thead><tbody>{trs}</tbody></table>')
 
     grp = (fa["group"], fc["group"])
     who = WHO[grp].format(A=A, B=B, fp=fa["plural"], tp=fc["plural"], fc=COUNTRY[a], tc=COUNTRY[c])
@@ -264,6 +288,7 @@ def build_pair(b, a, c, rates, history, day_h):
 <h2>{A} to {B} today</h2>
 <p>On {day_h}, <b>1 {fa['name']} = {fmt_rate(r)} {fc['plural']}</b>, and 1 {fc['name']} = {fmt_rate(inv)} {fa['plural']}. The rate {trend}. {range_txt}</p>
 {('<p>' + peg + '</p>') if peg else ''}
+{year_html}
 <h2>{fa['name']} to {fc['name']} conversion table</h2>
 <div class="fx-tables"><div class="scroll" style="max-height:none">{table(a, c, r)}</div><div class="scroll" style="max-height:none">{table(c, a, inv)}</div></div>
 <h2>Who converts {A} to {B}</h2>
