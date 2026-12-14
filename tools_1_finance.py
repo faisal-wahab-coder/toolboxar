@@ -11,7 +11,7 @@ title="Mortgage Calculator with Taxes, PMI & Amortization Schedule | Toolboxar",
 meta="Free mortgage calculator: estimate your monthly payment including property tax, home insurance, PMI and HOA, plus a full amortization schedule you can download as CSV.",
 h1="Mortgage Calculator",
 sub="Estimate your full monthly house payment (PITI) and see how every payment splits between principal and interest.",
-related=["loan-calculator", "debt-to-income-calculator", "rent-vs-buy-calculator", "compound-interest-calculator"],
+related=["loan-calculator", "refinance-break-even-calculator", "debt-to-income-calculator", "rent-vs-buy-calculator", "compound-interest-calculator"],
 ui=fields(
     field("price", "Home price ($)", "400000"),
     field("down", "Down payment ($)", "80000"),
@@ -85,7 +85,7 @@ title="Loan Calculator — Monthly Payment & Total Interest | Toolboxar",
 meta="Calculate the monthly payment, total interest and full amortization schedule for any personal, business or student loan. Free and instant.",
 h1="Loan Calculator",
 sub="Find your monthly payment and total cost for any fixed-rate personal, business or student loan.",
-related=["auto-loan-calculator", "mortgage-calculator", "credit-card-payoff-calculator", "debt-payoff-calculator", "currency-converter"],
+related=["auto-loan-calculator", "mortgage-calculator", "refinance-break-even-calculator", "car-lease-calculator", "credit-card-payoff-calculator", "debt-payoff-calculator", "currency-converter"],
 ui=fields(
     field("amt", "Loan amount ($)", "20000"),
     field("rate", "Interest rate (APR %)", "9"),
@@ -142,7 +142,7 @@ title="Auto Loan Calculator — Car Payment with Trade-In & Tax | Toolboxar",
 meta="Estimate your monthly car payment including sales tax, fees, down payment and trade-in value. See total interest and the full cost of the vehicle.",
 h1="Auto Loan Calculator",
 sub="Work out your monthly car payment including sales tax, dealer fees, your trade-in and down payment.",
-related=["loan-calculator", "debt-to-income-calculator", "salary-to-hourly-calculator", "credit-card-payoff-calculator"],
+related=["car-lease-calculator", "loan-calculator", "sales-tax-calculator", "debt-to-income-calculator", "salary-to-hourly-calculator", "credit-card-payoff-calculator"],
 ui=fields(
     field("price", "Vehicle price ($)", "35000"),
     field("down", "Down payment ($)", "5000"),
@@ -369,7 +369,7 @@ title="Debt-to-Income Ratio Calculator (DTI) for Mortgages | Toolboxar",
 meta="Calculate your debt-to-income ratio, see front-end and back-end DTI, and understand what lenders look for when approving a mortgage or loan.",
 h1="Debt-to-Income Ratio Calculator",
 sub="Lenders use DTI to decide how much you can borrow. Find yours in seconds.",
-related=["mortgage-calculator", "rent-vs-buy-calculator", "loan-calculator", "salary-to-hourly-calculator"],
+related=["mortgage-calculator", "refinance-break-even-calculator", "rent-vs-buy-calculator", "loan-calculator", "salary-to-hourly-calculator", "car-lease-calculator"],
 ui=fields(
     field("inc", "Gross monthly income ($)", "7000", hint="Before taxes."),
     field("house", "Rent or mortgage payment ($)", "1800"),
@@ -419,7 +419,7 @@ title="Rent vs Buy Calculator — Is It Better to Rent or Buy? | Toolboxar",
 meta="Compare the true cost of renting versus buying a home over time, including appreciation, mortgage interest, taxes, maintenance and investment returns.",
 h1="Rent vs Buy Calculator",
 sub="Compare your net worth after renting versus buying over the number of years you plan to stay.",
-related=["mortgage-calculator", "debt-to-income-calculator", "compound-interest-calculator", "retirement-calculator"],
+related=["mortgage-calculator", "refinance-break-even-calculator", "debt-to-income-calculator", "compound-interest-calculator", "retirement-calculator"],
 ui=fields(
     field("price", "Home price ($)", "400000"), field("down", "Down payment (%)", "20"), field("rate", "Mortgage rate (%)", "6.5"),
     field("years", "Years you'll stay", "7"), field("app", "Home appreciation (%/yr)", "3"), field("tax", "Property tax (%/yr)", "1.1"),
@@ -472,7 +472,7 @@ title="Salary to Hourly Calculator — Hourly to Salary Converter | Toolboxar",
 meta="Convert an annual salary to an hourly wage, or an hourly rate to yearly, monthly, biweekly and weekly pay. Adjust hours per week and paid weeks per year.",
 h1="Salary to Hourly Calculator",
 sub="Convert between hourly, daily, weekly, biweekly, monthly and annual pay.",
-related=["time-card-calculator", "debt-to-income-calculator", "percentage-calculator", "compound-interest-calculator", "currency-converter"],
+related=["time-card-calculator", "debt-to-income-calculator", "sales-tax-calculator", "percentage-calculator", "compound-interest-calculator", "currency-converter"],
 ui=fields(
     field("amt", "Pay amount ($)", "60000"),
     select("per", "Per", [("hour", "Hour"), ("day", "Day"), ("week", "Week"), ("biweek", "2 weeks"), ("month", "Month"), ("year", "Year")], "year"),
@@ -553,4 +553,290 @@ faq=[
 ("How much do I need to retire?", "A common rule of thumb is 25 times your expected annual spending in retirement (the inverse of the 4% rule)."),
 ("What return should I assume?", "Many planners use 5%–7% for a diversified stock-heavy portfolio before inflation, and lower figures closer to retirement."),
 ("Does this include Social Security?", "No. Social Security benefits would add to the income shown. You can estimate yours at ssa.gov."),
+]))
+
+# ---------------------------------------------------------------- Refinance break-even
+TOOLS.append(dict(
+slug="refinance-break-even-calculator", cat="finance", icon="🔁", name="Refinance Break-Even Calculator",
+short="How many months until a lower mortgage rate pays back the closing costs.",
+keywords=["refinance", "refi", "mortgage refinance", "closing costs", "break even"],
+title="Refinance Break-Even Calculator: Is It Worth It? | Toolboxar",
+meta="Find out how many months it takes for a mortgage refinance to pay back its closing costs, your new monthly payment, and the lifetime savings or extra cost.",
+h1="Refinance Break-Even Calculator",
+sub="Compare your current mortgage with a new loan and see when the monthly savings cover the cost of refinancing.",
+related=["mortgage-calculator", "loan-calculator", "rent-vs-buy-calculator", "debt-to-income-calculator", "compound-interest-calculator"],
+ui=fields(
+    field("bal", "Current loan balance ($)", "300000"),
+    field("cur", "Current interest rate (%)", "7.25"),
+    field("left", "Years left on current loan", "27"),
+    field("new", "New interest rate (%)", "6"),
+    select("term", "New loan term", [("30", "30 years"), ("25", "25 years"), ("20", "20 years"), ("15", "15 years"), ("10", "10 years")], "30"),
+    field("cc", "Closing costs and points ($)", "6000"),
+    select("roll", "How you pay closing costs", [("0", "Pay upfront in cash"), ("1", "Add them to the new loan")], "0"),
+) + buttons(btn("go", "Calculate")) + RESULT,
+js="""
+function calc(){
+ var B=TBX.num('bal'),cur=TBX.num('cur'),left=Math.round(TBX.num('left')*12),nw=TBX.num('new'),n=+TBX.$('term').value*12,cc=TBX.num('cc'),roll=TBX.$('roll').value==='1';
+ if(!B||!left){TBX.$('out').innerHTML='<span class="err">Enter your loan balance and the years left on it.</span>';return}
+ var a=TBX.amort(B,cur,left),b=TBX.amort(B+(roll?cc:0),nw,n);
+ var save=a.payment-b.payment,curTotal=a.payment*left,newTotal=b.payment*n+(roll?0:cc),net=curTotal-newTotal;
+ var big,label;
+ if(save<=0){label='Break-even point';big='Never';}
+ else{var m=cc/save;label='Break-even point';big=cc?(m<1?'Under 1 month':TBX.fmt(m,1)+' months'):'Immediate';}
+ var yrs=save>0&&cc?Math.floor(Math.ceil(cc/save)/12):0,mo=save>0&&cc?Math.ceil(cc/save)%12:0;
+ var ext=(n-left)/12;
+ TBX.$('out').innerHTML='<div>'+label+'</div><div class="big">'+big+'</div>'+
+ (save>0&&cc?'<div class="note" style="margin-top:6px">You recover the closing costs in month '+Math.ceil(cc/save)+(yrs?' (about '+yrs+' yr '+mo+' mo)':'')+'. Stay in the home longer than that and the refinance pays off monthly.</div>':'')+
+ (save<=0?'<div class="note" style="margin-top:6px">The new payment is not lower than your current one, so the closing costs are never paid back through monthly savings.</div>':'')+
+ '<div class="stats"><div class="stat"><b>'+TBX.money(a.payment)+'</b><span>Current monthly payment</span></div>'+
+ '<div class="stat"><b>'+TBX.money(b.payment)+'</b><span>New monthly payment</span></div>'+
+ '<div class="stat"><b>'+TBX.money(save)+'</b><span>Monthly '+(save>=0?'savings':'increase')+'</span></div>'+
+ '<div class="stat"><b>'+TBX.money(curTotal-B,0)+'</b><span>Interest left on current loan</span></div>'+
+ '<div class="stat"><b>'+TBX.money(b.interest+(roll?cc:0),0)+'</b><span>Interest on new loan'+(roll?' (incl. financed costs)':'')+'</span></div>'+
+ '<div class="stat"><b>'+TBX.money(Math.abs(net),0)+'</b><span>Lifetime '+(net>=0?'savings':'extra cost')+' if kept to payoff</span></div></div>'+
+ (ext>0?'<div class="note">The new loan runs '+TBX.fmt(ext,1)+' years longer than your current one. Part of the lower payment comes from stretching the term, not only from the lower rate.</div>':'');
+}
+TBX.$('go').onclick=calc;calc();
+""",
+content="""
+<h2>How to use the refinance break-even calculator</h2>
+<ol>
+<li>Enter your <b>current loan balance</b>, your <b>current interest rate</b> and the <b>years left</b> on the mortgage. You'll find all three on your latest mortgage statement.</li>
+<li>Enter the <b>new rate</b> and <b>term</b> from a lender's quote (the Loan Estimate form lists both).</li>
+<li>Add the <b>closing costs</b>: lender fees, appraisal, title insurance, recording fees and any discount points. Leave out prepaid items such as escrow deposits, which you would pay with either loan.</li>
+<li>Choose whether you will <b>pay the costs in cash</b> or <b>add them to the new loan</b>, then press <b>Calculate</b>.</li>
+</ol>
+<p>The big number is the break-even point: how many months of lower payments it takes to earn back what the refinance cost. Below it you'll see both monthly payments, the interest still to come on each loan and the lifetime difference if you kept the new loan until it was paid off.</p>
+
+<h2>The break-even formula</h2>
+<span class="formula">Break-even (months) = closing costs ÷ (current payment − new payment)</span>
+<p>Both payments are principal and interest only, worked out with the standard amortization formula, Payment = P × r / (1 − (1 + r)<sup>−n</sup>), where P is the balance, r the monthly rate and n the number of months left. Your current payment is calculated from the balance and years left, which gives the same figure as your statement if your rate has not changed. Property tax and insurance are left out because they stay the same after a refinance.</p>
+<p>If you add the closing costs to the new loan, the new payment is calculated on the larger balance, so the monthly savings shrink a little. The calculator still divides the closing costs by those smaller savings, because you are paying the costs either way, just spread out with interest.</p>
+
+<h2>Worked example</h2>
+<p>You owe <b>$300,000</b> at <b>7.25%</b> with <b>27 years</b> left. Your principal-and-interest payment is <b>$2,112.58</b>. A lender offers <b>6%</b> on a new 30-year loan with <b>$6,000</b> in closing costs, paid in cash.</p>
+<ul>
+<li>New payment: <b>$1,798.65</b> a month.</li>
+<li>Monthly savings: $2,112.58 − $1,798.65 = <b>$313.93</b>.</li>
+<li>Break-even: $6,000 ÷ $313.93 = <b>19.1 months</b>, so the refinance has paid for itself in month 20.</li>
+<li>Kept to payoff, you'd pay $684,477 in total on the current loan against $647,515 plus $6,000 of costs on the new one: about <b>$30,962</b> less overall.</li>
+</ul>
+<p>Notice the new loan runs three years longer than the old one. If you choose a 25-year term instead, the payment is higher but the lifetime savings are larger, because you are not paying interest for those extra years. Try both terms in the calculator to see the trade-off.</p>
+<p>If you add the $6,000 to the loan instead, the new payment is $1,834.62, the savings fall to $277.96 a month and the break-even moves out to about 21.6 months.</p>
+
+<h2>When refinancing usually makes sense</h2>
+<ul>
+<li><b>You'll stay past the break-even point.</b> If you might sell or move in two years and the break-even is three, the refinance loses money even at a lower rate.</li>
+<li><b>The rate drop is meaningful.</b> A cut of 0.5 to 1 percentage point or more is often needed before fixed closing costs are worth paying, but a large balance can justify a smaller drop. Let the break-even number decide, not a rule of thumb.</li>
+<li><b>You don't reset the clock more than you need to.</b> Taking a fresh 30-year loan when you have 22 years left lowers the payment but can raise total interest. Matching the new term to your remaining years, or paying a little extra each month, keeps you on track.</li>
+<li><b>Your credit and equity are strong.</b> The best quotes go to borrowers with good scores and at least 20% equity. Below 20% equity, a new loan may carry mortgage insurance, which you should add to the new payment yourself.</li>
+</ul>
+
+<h2>Tips before you refinance</h2>
+<ul>
+<li><b>Get at least three Loan Estimates</b> on the same day. Fees vary a lot between lenders even when the rate is the same.</li>
+<li><b>Check what points buy.</b> One point costs 1% of the loan. Enter the points in closing costs and see whether the lower rate pays back faster than a no-points offer.</li>
+<li><b>Be careful with "no-closing-cost" offers.</b> The costs are usually paid through a higher rate. Compare them by entering $0 costs and the higher rate.</li>
+<li><b>Ask about prepayment penalties</b> on your current loan. They are rare on US home loans today, but a penalty would add to your costs.</li>
+</ul>
+
+<h2>Limitations</h2>
+<p>This is a fixed-rate comparison. It does not model cash-out refinances, adjustable rates, mortgage insurance, tax effects or what you could earn by investing the closing costs instead. Use the results to compare offers, then confirm the figures with your lender's Loan Estimate and Closing Disclosure.</p>
+""",
+faq=[
+("What is a good break-even point for a refinance?", "There is no fixed number. What matters is that the break-even point comes well before you expect to sell, move or refinance again. Many homeowners look for two to three years or less, because plans can change."),
+("Should I include discount points in closing costs?", "Yes. Points are an upfront cost you pay to get the lower rate, so they belong in the closing costs. Leave out escrow deposits and prepaid interest, which you would pay with either loan."),
+("Does a longer new term make the break-even look better than it is?", "It can. Stretching the term lowers the monthly payment, which shortens the break-even, but you may pay more interest overall. Check the lifetime figure and the note about the longer term before deciding."),
+("Is it better to pay closing costs upfront or add them to the loan?", "Paying in cash keeps the balance and monthly payment lower. Adding the costs to the loan saves cash today but you pay interest on them for the life of the loan. The calculator shows both."),
+("Can I use this for a cash-out refinance?", "Not directly. A cash-out refinance raises the balance, so the payment comparison mixes the new cash with the rate change. Use the mortgage calculator for the new loan instead."),
+]))
+
+# ---------------------------------------------------------------- Car lease
+TOOLS.append(dict(
+slug="car-lease-calculator", cat="finance", icon="🚙", name="Car Lease Calculator",
+short="Monthly lease payment from price, residual value and money factor.",
+keywords=["lease payment", "money factor", "residual value", "auto lease", "lease vs buy"],
+title="Car Lease Calculator: Monthly Payment & Money Factor",
+meta="Work out a car lease payment from the price, residual value, money factor and sales tax. See the depreciation and rent charges and the total cost of the lease.",
+h1="Car Lease Calculator",
+sub="Calculate a monthly lease payment the way dealers do: depreciation plus rent charge plus tax.",
+related=["auto-loan-calculator", "loan-calculator", "sales-tax-calculator", "debt-to-income-calculator", "salary-to-hourly-calculator"],
+ui=fields(
+    field("msrp", "MSRP / sticker price ($)", "40000", hint="The residual is a percentage of MSRP."),
+    field("price", "Negotiated price ($)", "38000"),
+    field("fees", "Acquisition and dealer fees ($)", "995", hint="Fees added to the lease, not paid at signing."),
+    field("down", "Down payment / cap cost reduction ($)", "2000"),
+    field("trade", "Trade-in equity ($)", "0"),
+    field("res", "Residual value (% of MSRP)", "58"),
+    field("mf", "Money factor", "0.0025", hint="Or enter an APR below and leave this at 0."),
+    field("apr", "APR (%) if you don't know the money factor", "0"),
+    select("n", "Lease term", [("24", "24 months"), ("36", "36 months"), ("39", "39 months"), ("42", "42 months"), ("48", "48 months")], "36"),
+    field("tax", "Sales tax on payment (%)", "7"),
+) + buttons(btn("go", "Calculate")) + RESULT,
+js="""
+function calc(){
+ var msrp=TBX.num('msrp'),price=TBX.num('price'),fees=TBX.num('fees'),down=TBX.num('down'),trade=TBX.num('trade'),res=TBX.num('res')/100,mf=TBX.num('mf'),apr=TBX.num('apr'),n=+TBX.$('n').value,tax=TBX.num('tax')/100;
+ if(!mf&&apr)mf=apr/2400;
+ if(!msrp||!price){TBX.$('out').innerHTML='<span class="err">Enter the MSRP and the negotiated price.</span>';return}
+ var cap=price+fees-down-trade,rv=msrp*res;
+ if(cap<=rv){TBX.$('out').innerHTML='<span class="err">The adjusted cap cost ('+TBX.money(cap)+') is not above the residual value ('+TBX.money(rv)+'). Check the price, down payment and residual.</span>';return}
+ var dep=(cap-rv)/n,rent=(cap+rv)*mf,base=dep+rent,t=base*tax,pay=base+t;
+ TBX.$('out').innerHTML='<div>Monthly lease payment</div><div class="big">'+TBX.money(pay)+'</div><div class="stats">'+
+ '<div class="stat"><b>'+TBX.money(dep)+'</b><span>Depreciation per month</span></div>'+
+ '<div class="stat"><b>'+TBX.money(rent)+'</b><span>Rent charge (interest) per month</span></div>'+
+ '<div class="stat"><b>'+TBX.money(t)+'</b><span>Sales tax per month</span></div>'+
+ '<div class="stat"><b>'+TBX.money(cap)+'</b><span>Adjusted cap cost</span></div>'+
+ '<div class="stat"><b>'+TBX.money(rv)+'</b><span>Residual (buyout) value</span></div>'+
+ '<div class="stat"><b>'+TBX.fmt(mf*2400,2)+'%</b><span>Equivalent APR (money factor × 2,400)</span></div>'+
+ '<div class="stat"><b>'+TBX.money(pay*n+down+trade)+'</b><span>Total lease cost ('+n+' payments + down + trade)</span></div></div>'+
+ '<div class="note">Excludes the first-month payment timing, registration, and the disposition fee or excess-mileage charges at the end of the lease.</div>';
+}
+TBX.$('go').onclick=calc;calc();
+""",
+content="""
+<h2>How to use the car lease calculator</h2>
+<ol>
+<li>Enter the car's <b>MSRP</b> (sticker price) and the <b>price you negotiated</b>. Leases are priced from the negotiated price, so haggling works just as it does when buying.</li>
+<li>Add any <b>acquisition or dealer fees</b> that will be rolled into the lease.</li>
+<li>Enter your <b>down payment</b> (dealers call it a cap cost reduction) and any <b>trade-in equity</b>.</li>
+<li>Enter the <b>residual value</b> as a percentage of MSRP and the <b>money factor</b>. Ask the dealer for both; they come from the leasing company. If you only have an APR, put it in the APR box and leave the money factor at 0.</li>
+<li>Choose the <b>term</b> and your <b>sales tax rate</b>, then press <b>Calculate</b>.</li>
+</ol>
+
+<h2>How a lease payment is calculated</h2>
+<p>A lease payment has two parts. You pay for the value the car loses while you drive it (depreciation), and you pay a finance charge on the money tied up in the car (the rent charge).</p>
+<span class="formula">Adjusted cap cost = negotiated price + fees − down payment − trade-in</span>
+<span class="formula">Depreciation = (adjusted cap cost − residual value) ÷ months</span>
+<span class="formula">Rent charge = (adjusted cap cost + residual value) × money factor</span>
+<span class="formula">Monthly payment = (depreciation + rent charge) × (1 + sales tax rate)</span>
+<p>The rent charge adds the cap cost and the residual because, averaged over the lease, the amount you are financing sits halfway between them. Multiplying by the money factor is the same as multiplying the average balance by the monthly interest rate. That is why <b>money factor × 2,400 ≈ APR</b>: a money factor of 0.0025 is about 6% APR.</p>
+
+<h2>Worked example</h2>
+<p>A car has an MSRP of <b>$40,000</b> and you negotiate <b>$38,000</b>. There's a <b>$995</b> acquisition fee, you put <b>$2,000</b> down, and the 36-month lease has a <b>58%</b> residual and a money factor of <b>0.0025</b>. Sales tax is 7%.</p>
+<ul>
+<li>Adjusted cap cost: $38,000 + $995 − $2,000 = <b>$36,995</b></li>
+<li>Residual value: 58% × $40,000 = <b>$23,200</b></li>
+<li>Depreciation: ($36,995 − $23,200) ÷ 36 = <b>$383.19</b> a month</li>
+<li>Rent charge: ($36,995 + $23,200) × 0.0025 = <b>$150.49</b> a month</li>
+<li>Before tax: $533.68; tax at 7%: $37.36; <b>monthly payment $571.04</b></li>
+</ul>
+<p>Over 36 months you'd pay $20,557.43 in payments plus the $2,000 down, a total of about <b>$22,557</b> to drive the car for three years. At the end you can return it or buy it for the $23,200 residual (plus any purchase fee).</p>
+
+<h2>What makes a lease cheaper</h2>
+<ul>
+<li><b>A lower negotiated price.</b> Every $1,000 off the price cuts the depreciation by about $28 a month on a 36-month lease, plus a little rent charge.</li>
+<li><b>A higher residual.</b> Cars that hold their value have higher residuals, so you pay for less depreciation. This is why two cars with the same price can lease for very different payments.</li>
+<li><b>A lower money factor.</b> Ask for the "buy rate" money factor. Dealers are sometimes allowed to mark it up, and a good credit score should get the base rate.</li>
+<li><b>Promotional leases.</b> Manufacturers often subsidise the residual or money factor on certain models. Enter the advertised figures to check the deal.</li>
+</ul>
+
+<h2>Should you put money down on a lease?</h2>
+<p>A down payment lowers the monthly payment, but it doesn't change the total much: it simply prepays depreciation. If the car is stolen or written off early, the insurer (and GAP coverage, which most leases include) pays the leasing company, and a large down payment is usually lost. Many people prefer to keep the amount due at signing small for that reason. Compare a $0 down and a $2,000 down result in the calculator to see the difference in the monthly figure.</p>
+
+<h2>Sales tax on a lease</h2>
+<p>In most US states, sales tax is charged on each monthly payment, which is how this calculator works. Some states instead tax the full price or the total of payments upfront, and some also tax the down payment. Check your state's rule, or ask the dealer how tax is applied, and adjust the rate or your down payment to match.</p>
+
+<h2>Limitations</h2>
+<p>This calculator gives the standard monthly payment. It doesn't include the amount due at signing (first payment, registration, title), the disposition fee when you return the car, or charges for going over your mileage limit or for excess wear. Check the lease contract for those, and compare the total cost with buying using the <a href="/auto-loan-calculator/">auto loan calculator</a>.</p>
+""",
+faq=[
+("How do I convert a money factor to an interest rate?", "Multiply the money factor by 2,400 to get an approximate APR. A money factor of 0.0025 is about 6% APR, and 0.00125 is about 3%. To go the other way, divide the APR by 2,400."),
+("What is a good residual value?", "It depends on the car and the term. A higher residual is better for a lease because you pay for less depreciation. Residuals are set by the leasing company, so compare them between models rather than negotiating them."),
+("Can I negotiate a car lease?", "Yes. The price of the car (the capitalized cost) is negotiable, and so are some dealer fees and add-ons. You can also ask for the base money factor. The residual is usually fixed."),
+("Is leasing cheaper than buying?", "Leasing usually has lower monthly payments, but you own nothing at the end. Buying costs more each month but you keep the car's value after the loan is paid. Over many years, buying and keeping a car is usually cheaper."),
+("Why is my dealer's payment different from this result?", "Dealers may include a different tax method, a marked-up money factor, add-ons, or round the figures. Ask for the cap cost, residual, money factor and fees in writing, enter them here and compare."),
+]))
+
+# ---------------------------------------------------------------- Sales tax
+TOOLS.append(dict(
+slug="sales-tax-calculator", cat="finance", icon="🧾", name="Sales Tax Calculator",
+short="Add sales tax to a price, remove it from a total, or find the tax rate.",
+keywords=["sales tax", "tax on price", "reverse sales tax", "vat", "price before tax"],
+title="Sales Tax Calculator: Add or Remove Tax from a Price",
+meta="Add sales tax to a price, work out the price before tax from a total (reverse sales tax), or find the tax rate from a receipt. Combines state and local rates.",
+h1="Sales Tax Calculator",
+sub="Add tax to a price, take it back out of a total, or work out the rate from a receipt.",
+related=["percentage-calculator", "auto-loan-calculator", "car-lease-calculator", "salary-to-hourly-calculator", "currency-converter"],
+ui=fields(
+    select("mode", "What do you want to do?", [("add", "Add tax to a price"), ("remove", "Remove tax from a total (reverse)"), ("rate", "Find the tax rate from a receipt")], "add"),
+    field("amt", "Price before tax ($)", "250"),
+    field("total", "Total paid, including tax ($)", "270.63"),
+    field("st", "State tax rate (%)", "6.25"),
+    field("loc", "Local tax rate (%)", "2", hint="County, city and district rates combined. Use 0 if none."),
+) + buttons(btn("go", "Calculate")) + RESULT,
+js="""
+function show(){
+ var m=TBX.$('mode').value;
+ TBX.$('amt').closest('.field').classList.toggle('hidden',m==='remove');
+ TBX.$('total').closest('.field').classList.toggle('hidden',m==='add');
+ TBX.$('st').closest('.field').classList.toggle('hidden',m==='rate');
+ TBX.$('loc').closest('.field').classList.toggle('hidden',m==='rate');
+}
+function calc(){
+ var m=TBX.$('mode').value,amt=TBX.num('amt'),tot=TBX.num('total'),rate=TBX.num('st')+TBX.num('loc'),r=rate/100,o;
+ if(m==='add'){
+  if(!amt){TBX.$('out').innerHTML='<span class="err">Enter the price before tax.</span>';return}
+  var tax=Math.round(amt*r*100)/100;
+  o='<div>Total with tax</div><div class="big">'+TBX.money(amt+tax)+'</div><div class="stats"><div class="stat"><b>'+TBX.money(tax)+'</b><span>Sales tax</span></div><div class="stat"><b>'+TBX.money(amt)+'</b><span>Price before tax</span></div><div class="stat"><b>'+TBX.fmt(rate,3)+'%</b><span>Combined tax rate</span></div></div>';
+ }else if(m==='remove'){
+  if(!tot){TBX.$('out').innerHTML='<span class="err">Enter the total including tax.</span>';return}
+  var pre=Math.round(tot/(1+r)*100)/100;
+  o='<div>Price before tax</div><div class="big">'+TBX.money(pre)+'</div><div class="stats"><div class="stat"><b>'+TBX.money(tot-pre)+'</b><span>Sales tax included</span></div><div class="stat"><b>'+TBX.money(tot)+'</b><span>Total paid</span></div><div class="stat"><b>'+TBX.fmt(rate,3)+'%</b><span>Combined tax rate</span></div></div>';
+ }else{
+  if(!amt||!tot){TBX.$('out').innerHTML='<span class="err">Enter the price before tax and the total paid.</span>';return}
+  var tx=tot-amt;
+  o='<div>Sales tax rate</div><div class="big">'+TBX.fmt(tx/amt*100,2)+'%</div><div class="stats"><div class="stat"><b>'+TBX.money(tx)+'</b><span>Tax paid</span></div><div class="stat"><b>'+TBX.money(amt)+'</b><span>Price before tax</span></div><div class="stat"><b>'+TBX.money(tot)+'</b><span>Total paid</span></div></div><div class="note">Receipts round tax to the cent, so the rate can be off by a few thousandths of a percent.</div>';
+ }
+ TBX.$('out').innerHTML=o;
+}
+TBX.$('mode').onchange=function(){show();calc()};
+TBX.$('go').onclick=calc;show();calc();
+""",
+content="""
+<h2>How to use the sales tax calculator</h2>
+<p>Pick what you want to do from the first menu:</p>
+<ul>
+<li><b>Add tax to a price</b>: enter the price before tax and your state and local rates. You get the tax and the total you'll pay at the register.</li>
+<li><b>Remove tax from a total</b>: enter the total you paid (tax included) and the rates. You get the original price and how much of the total was tax. This is often called a reverse sales tax calculation.</li>
+<li><b>Find the tax rate from a receipt</b>: enter the price before tax and the total paid, and the calculator works out the rate that was charged.</li>
+</ul>
+<p>In the US, the rate you pay is usually the state rate plus one or more local rates (county, city or special district). Enter the state rate in the first box and the local rates combined in the second. If you already know the combined rate, put it all in the state box and set local to 0.</p>
+
+<h2>Sales tax formulas</h2>
+<span class="formula">Sales tax = price × rate ÷ 100</span>
+<span class="formula">Total = price × (1 + rate ÷ 100)</span>
+<span class="formula">Price before tax = total ÷ (1 + rate ÷ 100)</span>
+<span class="formula">Tax rate = (total − price) ÷ price × 100</span>
+<p>Tax is rounded to the nearest cent, the way most cash registers do it.</p>
+
+<h2>Worked examples</h2>
+<p><b>Adding tax.</b> A $250 item where the state rate is 6.25% and local taxes add 2% has a combined rate of 8.25%. The tax is $250 × 8.25% = $20.625, which rounds to <b>$20.63</b>, so the total is <b>$270.63</b>.</p>
+<p><b>Removing tax.</b> You paid $270.63 at the same 8.25% rate. The price before tax is $270.63 ÷ 1.0825 = <b>$250.00</b> and the tax included is $20.63.</p>
+<p>A common mistake is to take 8.25% of the total and subtract it: $270.63 × 8.25% = $22.33, which gives $248.30. That is wrong because the tax was charged on the price, not on the total. Always divide by 1 plus the rate.</p>
+<p><b>Finding the rate.</b> A receipt shows $80.00 before tax and $86.60 in total. The tax is $6.60, and $6.60 ÷ $80.00 = <b>8.25%</b>.</p>
+
+<h2>How US sales tax works</h2>
+<p>There is no national sales tax in the United States. Each state sets its own rate, and counties, cities and special districts can add their own on top. That's why two shops a few miles apart can charge different totals for the same item. Texas, for example, has a 6.25% state rate and lets local governments add up to 2% more, for a combined rate of up to 8.25%. California's statewide base rate is 7.25%, and many areas add district taxes.</p>
+<p>Five states have no statewide sales tax: Alaska, Delaware, Montana, New Hampshire and Oregon. Alaska still allows local sales taxes, so some towns there do charge one.</p>
+<p>Many states tax some goods at a lower rate or not at all, often groceries, prescription medicine and some clothing. If your receipt doesn't match the calculator, the item may be taxed at a reduced rate. Check your state revenue department's website for the exact rate at your address.</p>
+
+<h2>Using it for VAT and GST</h2>
+<p>The same maths works for value added tax (VAT) and goods and services tax (GST). Enter the VAT rate in the state box and 0 for local. For example, the standard VAT rate is 5% in the UAE and 15% in Saudi Arabia. Prices in those countries are usually shown with VAT included, so the <b>remove tax</b> mode tells you the price before VAT.</p>
+
+<h2>Tips</h2>
+<ul>
+<li><b>Budgeting for a big purchase?</b> Add the tax before you compare your savings with the price. On a $1,500 laptop at 8.25%, tax adds $123.75.</li>
+<li><b>Running a business?</b> Use the remove-tax mode to split tax-inclusive takings into sales and tax owed, then check the result against your point-of-sale report.</li>
+<li><b>Buying a car?</b> Sales tax is usually charged on the price minus your trade-in. The <a href="/auto-loan-calculator/">auto loan calculator</a> and <a href="/car-lease-calculator/">car lease calculator</a> handle that for you.</li>
+</ul>
+
+<h2>Limitations</h2>
+<p>The calculator doesn't look up rates for you, because local rates change and depend on your exact address. Enter the rates that apply where the sale happens. Results are for estimating and checking receipts, not for filing tax returns.</p>
+""",
+faq=[
+("How do I calculate the price before tax?", "Divide the total by 1 plus the tax rate as a decimal. At 8.25%, divide by 1.0825. For example, $270.63 ÷ 1.0825 = $250.00. Don't subtract the rate from the total; that gives a slightly wrong answer."),
+("How do I find my local sales tax rate?", "Your state's department of revenue publishes rates, and many have a lookup by address. Receipts from local shops also show the rate, or you can work it out with the find-the-rate mode."),
+("Which states have no sales tax?", "Alaska, Delaware, Montana, New Hampshire and Oregon have no statewide sales tax. Alaska allows local sales taxes, so some Alaskan towns still charge one."),
+("Is sales tax charged on shipping?", "It depends on the state. Some states tax shipping charges and others don't, especially when shipping is listed separately. Check your state's rules."),
+("Does this work for VAT?", "Yes. Enter the VAT rate as the state rate and 0 for local. Use the remove-tax mode to find the price before VAT on a VAT-inclusive price."),
 ]))

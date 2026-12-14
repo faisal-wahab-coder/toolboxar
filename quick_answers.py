@@ -132,4 +132,10 @@ QA = {
         "Pick the templates for your stack, such as Node, Python, Android, iOS or Flutter, plus your editor and operating system. The generator combines GitHub's official templates into one file without duplicates. Download it as .gitignore and put it in your project's root folder."),
     "currency-converter": ("How do I convert one currency to another?",
         "Enter the amount, pick the two currencies and read the result at today's mid-market reference rate, which is updated daily. Banks and exchange services add a margin on top, so the rate you get in practice will be a little worse."),
+    "refinance-break-even-calculator": ("How long does it take to break even on a refinance?",
+        "Divide the closing costs by the monthly savings. Example: refinancing $300,000 from 7.25% with 27 years left to 6% over 30 years cuts the payment from $2,112.58 to $1,798.65. That saves $313.93 a month, so $6,000 of costs is paid back in about 19.1 months."),
+    "car-lease-calculator": ("How is a car lease payment calculated?",
+        "Add the monthly depreciation, (cap cost − residual) ÷ months, to the rent charge, (cap cost + residual) × money factor, then add sales tax. Example: a $36,995 cap cost, $23,200 residual, 0.0025 money factor and 36 months gives $533.68, or $571.04 a month with 7% tax."),
+    "sales-tax-calculator": ("How do I calculate sales tax on a price?",
+        "Multiply the price by the combined state and local rate. Example: $250 at 8.25% is $20.63 of tax, so you pay $270.63. To remove tax from a total, divide by 1 plus the rate: $270.63 ÷ 1.0825 = $250.00."),
 }
