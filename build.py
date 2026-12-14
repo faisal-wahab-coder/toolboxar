@@ -74,8 +74,10 @@ def ga_snippet():
         return ""
     # Tool inputs kept in the URL (u, q, c, cron, t, p) are removed by the GA4
     # stream's "Redact data" setting; history-change page views are off there too.
+    # page_type comes from static/assets/app.js (loaded earlier in <head>), which also sends
+    # the interaction events (tool_use, tool_result, internal_link, faq_open, ...).
     return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>'
-            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{gid}');</script>")
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{gid}',{{page_type:window.TBX_PT||'other'}});</script>")
 
 def adsense_head():
     pub = CONFIG.get("adsense_client", "").strip()

@@ -121,175 +121,175 @@
 },
 "/currency-converter/": {
 "d": "2026-12-14",
-"h": "c91be2e622b4d77d"
+"h": "dddc3503af813efe"
 },
 "/currency/aed-to-eur/": {
 "d": "2026-12-14",
-"h": "6c789565fcd35927"
+"h": "f249eb2c4507ee3c"
 },
 "/currency/aed-to-gbp/": {
 "d": "2026-12-14",
-"h": "bd91dfad4800f297"
+"h": "c50401a0e1e01a0f"
 },
 "/currency/aed-to-inr/": {
 "d": "2026-12-14",
-"h": "df6c615fef93c2e7"
+"h": "f640d37169266cf0"
 },
 "/currency/aed-to-pkr/": {
 "d": "2026-12-14",
-"h": "12b18733346c65af"
+"h": "d605ac15ac0accdf"
 },
 "/currency/aed-to-sar/": {
 "d": "2026-12-14",
-"h": "9d3f0c8ba351ece8"
+"h": "add2da35c0e86a36"
 },
 "/currency/aed-to-usd/": {
 "d": "2026-12-14",
-"h": "e08bf8261676eaa5"
+"h": "6ad58f32f2cdf9af"
 },
 "/currency/eur-to-aed/": {
 "d": "2026-12-14",
-"h": "4a769c0845ae2d03"
+"h": "19d59232bcdbec9c"
 },
 "/currency/eur-to-gbp/": {
 "d": "2026-12-14",
-"h": "4c3eef15440e3961"
+"h": "4b148d2dfb6ec94d"
 },
 "/currency/eur-to-inr/": {
 "d": "2026-12-14",
-"h": "5788d572be4fac3f"
+"h": "82e751ef8eb18e09"
 },
 "/currency/eur-to-pkr/": {
 "d": "2026-12-14",
-"h": "19cac526acb1f53f"
+"h": "c5ba4d742c5a1708"
 },
 "/currency/eur-to-sar/": {
 "d": "2026-12-14",
-"h": "3ac997f8ad9ddae4"
+"h": "dcde8331fcadc0e8"
 },
 "/currency/eur-to-usd/": {
 "d": "2026-12-14",
-"h": "6748947e0b06f021"
+"h": "2483f4ec903fc34b"
 },
 "/currency/gbp-to-aed/": {
 "d": "2026-12-14",
-"h": "1f7052249c082d33"
+"h": "cec1e22a205569b2"
 },
 "/currency/gbp-to-eur/": {
 "d": "2026-12-14",
-"h": "0826bbf0c23aa58a"
+"h": "cf13b13b7c29f47c"
 },
 "/currency/gbp-to-inr/": {
 "d": "2026-12-14",
-"h": "4ce5ba0a0ce81436"
+"h": "885047dd68e31af0"
 },
 "/currency/gbp-to-pkr/": {
 "d": "2026-12-14",
-"h": "7094a55b2fc9c696"
+"h": "f11dfcc13508bd8f"
 },
 "/currency/gbp-to-sar/": {
 "d": "2026-12-14",
-"h": "bb8ce7d5b66f9e6e"
+"h": "17cf3d58fbb60cf8"
 },
 "/currency/gbp-to-usd/": {
 "d": "2026-12-14",
-"h": "b1c4c39fbfef1624"
+"h": "6c0e7abf1109b56f"
 },
 "/currency/inr-to-aed/": {
 "d": "2026-12-14",
-"h": "9435bc59da458334"
+"h": "5aec5e1a2b7cb589"
 },
 "/currency/inr-to-eur/": {
 "d": "2026-12-14",
-"h": "775633262d200426"
+"h": "183a6829021c6066"
 },
 "/currency/inr-to-gbp/": {
 "d": "2026-12-14",
-"h": "f6b3d6219224cdc4"
+"h": "f42bcc0fb78fb3a7"
 },
 "/currency/inr-to-pkr/": {
 "d": "2026-12-14",
-"h": "39a8ca0ccd528f1b"
+"h": "a4e9e2fd4ff703eb"
 },
 "/currency/inr-to-sar/": {
 "d": "2026-12-14",
-"h": "c22dbcefc35ee754"
+"h": "03f4cd092439e912"
 },
 "/currency/inr-to-usd/": {
 "d": "2026-12-14",
-"h": "3d442ca6fc396119"
+"h": "5aeb81b156106e5c"
 },
 "/currency/pkr-to-aed/": {
 "d": "2026-12-14",
-"h": "bd01a4cb4fda12dc"
+"h": "66b662bdc4f133a5"
 },
 "/currency/pkr-to-eur/": {
 "d": "2026-12-14",
-"h": "3bbdd0d97c15a011"
+"h": "86514a90ba289530"
 },
 "/currency/pkr-to-gbp/": {
 "d": "2026-12-14",
-"h": "f3a83e094af70b58"
+"h": "1dc0a37c08ae3953"
 },
 "/currency/pkr-to-inr/": {
 "d": "2026-12-14",
-"h": "1e15b3f519e07dc2"
+"h": "cf074a2f2f88b9f9"
 },
 "/currency/pkr-to-sar/": {
 "d": "2026-12-14",
-"h": "46132c7d54254509"
+"h": "0953581619dc9a29"
 },
 "/currency/pkr-to-usd/": {
 "d": "2026-12-14",
-"h": "d0a62f5e0086b7e6"
+"h": "7acc6892293a84c5"
 },
 "/currency/sar-to-aed/": {
 "d": "2026-12-14",
-"h": "0c54c2e18365f218"
+"h": "50223dec1d20a1b3"
 },
 "/currency/sar-to-eur/": {
 "d": "2026-12-14",
-"h": "289592bd55ec14be"
+"h": "18fcb998563d39c6"
 },
 "/currency/sar-to-gbp/": {
 "d": "2026-12-14",
-"h": "c3fd071e0df0cf62"
+"h": "011591e9d307f1c1"
 },
 "/currency/sar-to-inr/": {
 "d": "2026-12-14",
-"h": "246a4b4112ed3538"
+"h": "00cb2ea4f2b1d21d"
 },
 "/currency/sar-to-pkr/": {
 "d": "2026-12-14",
-"h": "57a2708ced1ff2f5"
+"h": "1ade422bf90b7204"
 },
 "/currency/sar-to-usd/": {
 "d": "2026-12-14",
-"h": "bfd13f1bfe773dfa"
+"h": "beb451dae41b14df"
 },
 "/currency/usd-to-aed/": {
 "d": "2026-12-14",
-"h": "4b70a52d18998c66"
+"h": "8d37bad440434e46"
 },
 "/currency/usd-to-eur/": {
 "d": "2026-12-14",
-"h": "cf04bf229d80a772"
+"h": "98d0a7b9c2a079ae"
 },
 "/currency/usd-to-gbp/": {
 "d": "2026-12-14",
-"h": "6860acdeec529868"
+"h": "0280bf5f63d95948"
 },
 "/currency/usd-to-inr/": {
 "d": "2026-12-14",
-"h": "0ddc284c8a29f75c"
+"h": "83d4d39892334d50"
 },
 "/currency/usd-to-pkr/": {
 "d": "2026-12-14",
-"h": "778bbd6bb422521e"
+"h": "af67b110de8a2de7"
 },
 "/currency/usd-to-sar/": {
 "d": "2026-12-14",
-"h": "35d523e533de63f1"
+"h": "62c923ec2c77861a"
 },
 "/date-difference-calculator/": {
 "d": "2026-12-12",
@@ -600,8 +600,8 @@
 "h": "026d554ec1849a7b"
 },
 "/privacy-policy/": {
-"d": "2026-12-12",
-"h": "4edbc8fd2b6ebd3e"
+"d": "2026-12-14",
+"h": "69f9635d35ec14fc"
 },
 "/qr-code-generator/": {
 "d": "2026-12-12",
