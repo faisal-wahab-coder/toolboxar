@@ -199,7 +199,7 @@ title="Compound Interest Calculator with Monthly Contributions | Toolboxar",
 meta="See how your money grows with compound interest. Add monthly contributions, choose compounding frequency and get a year-by-year growth table.",
 h1="Compound Interest Calculator",
 sub="See how savings and investments grow over time with compounding and regular contributions.",
-related=["retirement-calculator", "loan-calculator", "salary-to-hourly-calculator", "percentage-calculator", "currency-converter"],
+related=["inflation-calculator", "retirement-calculator", "loan-calculator", "salary-to-hourly-calculator", "percentage-calculator", "currency-converter"],
 ui=fields(
     field("p", "Initial deposit ($)", "10000"),
     field("c", "Monthly contribution ($)", "300"),
@@ -369,7 +369,7 @@ title="Debt-to-Income Ratio Calculator (DTI) for Mortgages | Toolboxar",
 meta="Calculate your debt-to-income ratio, see front-end and back-end DTI, and understand what lenders look for when approving a mortgage or loan.",
 h1="Debt-to-Income Ratio Calculator",
 sub="Lenders use DTI to decide how much you can borrow. Find yours in seconds.",
-related=["mortgage-calculator", "refinance-break-even-calculator", "rent-vs-buy-calculator", "loan-calculator", "salary-to-hourly-calculator", "car-lease-calculator"],
+related=["paycheck-calculator", "mortgage-calculator", "refinance-break-even-calculator", "rent-vs-buy-calculator", "loan-calculator", "salary-to-hourly-calculator", "car-lease-calculator"],
 ui=fields(
     field("inc", "Gross monthly income ($)", "7000", hint="Before taxes."),
     field("house", "Rent or mortgage payment ($)", "1800"),
@@ -472,7 +472,7 @@ title="Salary to Hourly Calculator — Hourly to Salary Converter | Toolboxar",
 meta="Convert an annual salary to an hourly wage, or an hourly rate to yearly, monthly, biweekly and weekly pay. Adjust hours per week and paid weeks per year.",
 h1="Salary to Hourly Calculator",
 sub="Convert between hourly, daily, weekly, biweekly, monthly and annual pay.",
-related=["time-card-calculator", "debt-to-income-calculator", "sales-tax-calculator", "percentage-calculator", "compound-interest-calculator", "currency-converter"],
+related=["paycheck-calculator", "time-card-calculator", "debt-to-income-calculator", "sales-tax-calculator", "percentage-calculator", "compound-interest-calculator", "currency-converter"],
 ui=fields(
     field("amt", "Pay amount ($)", "60000"),
     select("per", "Per", [("hour", "Hour"), ("day", "Day"), ("week", "Week"), ("biweek", "2 weeks"), ("month", "Month"), ("year", "Year")], "year"),
@@ -521,7 +521,7 @@ title="Retirement Calculator & 401(k) Growth Projection | Toolboxar",
 meta="Project your 401(k) or retirement savings at retirement age, including employer match, salary growth and returns, and estimate sustainable yearly income.",
 h1="Retirement & 401(k) Calculator",
 sub="Project your savings at retirement and the yearly income they could support.",
-related=["compound-interest-calculator", "salary-to-hourly-calculator", "rent-vs-buy-calculator", "loan-calculator"],
+related=["inflation-calculator", "paycheck-calculator", "compound-interest-calculator", "salary-to-hourly-calculator", "rent-vs-buy-calculator", "loan-calculator"],
 ui=fields(
     field("age", "Current age", "30"), field("ret", "Retirement age", "65"), field("bal", "Current savings ($)", "25000"),
     field("sal", "Annual salary ($)", "70000"), field("pct", "Your contribution (% of salary)", "10"), field("match", "Employer match (% of salary)", "4"),
@@ -756,7 +756,7 @@ title="Sales Tax Calculator: Add or Remove Tax from a Price",
 meta="Add sales tax to a price, work out the price before tax from a total (reverse sales tax), or find the tax rate from a receipt. Combines state and local rates.",
 h1="Sales Tax Calculator",
 sub="Add tax to a price, take it back out of a total, or work out the rate from a receipt.",
-related=["percentage-calculator", "auto-loan-calculator", "car-lease-calculator", "salary-to-hourly-calculator", "currency-converter"],
+related=["tip-calculator", "percentage-calculator", "auto-loan-calculator", "car-lease-calculator", "salary-to-hourly-calculator", "currency-converter"],
 ui=fields(
     select("mode", "What do you want to do?", [("add", "Add tax to a price"), ("remove", "Remove tax from a total (reverse)"), ("rate", "Find the tax rate from a receipt")], "add"),
     field("amt", "Price before tax ($)", "250"),
@@ -839,4 +839,188 @@ faq=[
 ("Which states have no sales tax?", "Alaska, Delaware, Montana, New Hampshire and Oregon have no statewide sales tax. Alaska allows local sales taxes, so some Alaskan towns still charge one."),
 ("Is sales tax charged on shipping?", "It depends on the state. Some states tax shipping charges and others don't, especially when shipping is listed separately. Check your state's rules."),
 ("Does this work for VAT?", "Yes. Enter the VAT rate as the state rate and 0 for local. Use the remove-tax mode to find the price before VAT on a VAT-inclusive price."),
+]))
+
+# ---------------------------------------------------------------- Paycheck (take-home pay)
+TOOLS.append(dict(
+slug="paycheck-calculator", cat="finance", icon="💵", name="Paycheck Calculator",
+short="Take-home pay per paycheck after 2027 federal tax, Social Security, Medicare and state tax.",
+keywords=["take home pay", "net pay", "after tax salary", "paycheck", "salary after tax", "withholding"],
+title="Paycheck Calculator 2027: Take-Home Pay After Taxes",
+meta="Estimate your 2027 take-home pay per paycheck: federal income tax with the new IRS brackets, Social Security, Medicare, state tax and 401(k) deductions.",
+h1="Paycheck Calculator (2027 Take-Home Pay)",
+sub="See what's left of each paycheck after federal tax, FICA, state tax and pre-tax deductions.",
+related=["salary-to-hourly-calculator", "retirement-calculator", "debt-to-income-calculator", "inflation-calculator", "time-card-calculator", "sales-tax-calculator"],
+ui=fields(
+    field("pay", "Gross pay ($)", "65000"),
+    select("per", "That amount is per", [("year", "Year (salary)"), ("period", "Paycheck"), ("hour", "Hour")], "year"),
+    field("hpw", "Hours per week", "40"),
+    select("freq", "How often you're paid", [("52", "Weekly (52 a year)"), ("26", "Every 2 weeks (26 a year)"), ("24", "Twice a month (24 a year)"), ("12", "Monthly (12 a year)")], "26"),
+    select("st", "Filing status", [("single", "Single or married filing separately"), ("mfj", "Married filing jointly"), ("hoh", "Head of household")], "single"),
+    field("k", "401(k) / 403(b) per paycheck ($)", "100", hint="Traditional (pre-tax) contributions. Roth contributions don't lower tax: use 0."),
+    field("hs", "Pre-tax health, HSA or FSA per paycheck ($)", "40", hint="Payroll deductions taken before tax through your employer's plan."),
+    field("cr", "Tax credits per year ($)", "0", hint="For example the child tax credit. Leave 0 if unsure."),
+    field("sr", "State and local income tax rate (%)", "4", hint="Your approximate rate. Use 0 in states with no income tax."),
+) + buttons(btn("go", "Calculate")) + RESULT,
+js="""
+var BR={single:[[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[661375,.35],[Infinity,.37]],
+mfj:[[25600,.10],[104050,.12],[218250,.22],[416650,.24],[529100,.32],[793650,.35],[Infinity,.37]],
+hoh:[[18250,.10],[69650,.12],[109100,.22],[208300,.24],[264550,.32],[661350,.35],[Infinity,.37]]};
+var SD={single:16600,mfj:33200,hoh:24925},SSW=192300;
+function fedTax(ti,st){var t=0,lo=0,top=0;BR[st].forEach(function(b){if(ti>lo){t+=(Math.min(ti,b[0])-lo)*b[1];top=b[1]}lo=b[0]});return [t,top]}
+function r2(x){return Math.round(x*100)/100}
+function show(){TBX.$('hpw').closest('.field').classList.toggle('hidden',TBX.$('per').value!=='hour')}
+function calc(){
+ var p=TBX.num('pay'),per=TBX.$('per').value,n=+TBX.$('freq').value,st=TBX.$('st').value;
+ var g=per==='year'?p:per==='period'?p*n:p*(TBX.num('hpw')||40)*52;
+ if(!g||g<0){TBX.$('out').innerHTML='<span class="err">Enter your gross pay.</span>';return}
+ var k=TBX.num('k')*n,hs=TBX.num('hs')*n,cr=TBX.num('cr'),sr=TBX.num('sr');
+ if(k+hs>g){TBX.$('out').innerHTML='<span class="err">Pre-tax deductions are larger than your pay.</span>';return}
+ var ti=Math.max(0,g-k-hs-SD[st]),ft=fedTax(ti,st),fed=Math.max(0,ft[0]-cr);
+ var fw=g-hs,ss=Math.min(fw,SSW)*0.062,med=fw*0.0145+Math.max(0,fw-200000)*0.009;
+ var sta=(g-k-hs)*sr/100,net=g-k-hs-fed-ss-med-sta;
+ var rows=[['Gross pay',g],['401(k) / 403(b)',-k],['Health, HSA, FSA',-hs],['Federal income tax',-fed],['Social Security (6.2%)',-ss],['Medicare (1.45%)',-med],['State and local tax',-sta],['Take-home pay',net]];
+ var tb=rows.map(function(r,i){return '<tr'+(i===rows.length-1?' style="font-weight:700"':'')+'><td>'+r[0]+'</td><td>'+TBX.money(r2(r[1]/n))+'</td><td>'+TBX.money(r2(r[1]))+'</td></tr>'}).join('');
+ TBX.$('out').innerHTML='<div>Take-home pay per paycheck</div><div class="big">'+TBX.money(r2(net/n))+'</div>'+
+ '<div class="stats"><div class="stat"><b>'+TBX.money(r2(net))+'</b><span>Take-home pay per year</span></div><div class="stat"><b>'+TBX.money(r2(g/n))+'</b><span>Gross pay per paycheck</span></div><div class="stat"><b>'+TBX.fmt(fed/g*100,1)+'%</b><span>Effective federal tax rate</span></div><div class="stat"><b>'+Math.round(ft[1]*100)+'%</b><span>Federal tax bracket</span></div></div>'+
+ '<div class="scroll"><table class="tbl"><thead><tr><th></th><th>Per paycheck</th><th>Per year</th></tr></thead><tbody>'+tb+'</tbody></table></div>'+
+ '<div class="note">Federal taxable income: '+TBX.money(r2(ti))+' after the '+TBX.money(SD[st],0)+' standard deduction. 2027 IRS brackets; actual withholding also depends on your W-4.</div>';
+}
+['pay','hpw','k','hs','cr','sr'].forEach(function(id){TBX.$(id).addEventListener('input',calc)});
+['per','freq','st'].forEach(function(id){TBX.$(id).addEventListener('change',function(){show();calc()})});
+TBX.$('go').onclick=calc;show();calc();
+""",
+content="""
+<h2>How to use the paycheck calculator</h2>
+<p>Enter your gross pay, which is your pay before anything is taken out. You can type it as a yearly salary, as the gross amount of one paycheck, or as an hourly wage (then add your usual hours per week). Choose how often you're paid and your filing status, then add any pre-tax deductions from your pay stub.</p>
+<ul>
+<li><b>401(k) / 403(b) per paycheck</b>: traditional retirement contributions come out before federal and most state income tax, but Social Security and Medicare are still charged on them.</li>
+<li><b>Pre-tax health, HSA or FSA</b>: premiums and accounts run through an employer's cafeteria plan are taken out before income tax and before Social Security and Medicare.</li>
+<li><b>Tax credits per year</b>: credits such as the child tax credit lower your federal tax dollar for dollar. If you claimed dependents on your W-4, your employer withholds less to match.</li>
+<li><b>State and local income tax rate</b>: an approximate rate for your state and city. The calculator applies it to your pay after pre-tax deductions.</li>
+</ul>
+<p>The result shows what lands in your bank account each payday, plus a line-by-line table for one paycheck and for the whole year.</p>
+
+<h2>How take-home pay is calculated</h2>
+<span class="formula">Take-home pay = gross pay − pre-tax deductions − federal income tax − Social Security − Medicare − state tax</span>
+<p><b>Federal income tax.</b> Your taxable income is your yearly gross pay minus pre-tax deductions and the standard deduction. For 2027 the IRS standard deduction is $16,600 for single filers, $33,200 for married couples filing jointly and $24,925 for heads of household. The tax is then worked out bracket by bracket. For a single filer in 2027, the first $12,800 of taxable income is taxed at 10%, income up to $52,025 at 12%, up to $109,125 at 22%, up to $208,325 at 24%, up to $264,550 at 32%, up to $661,375 at 35%, and anything above at 37%. The calculator uses the matching tables for joint filers and heads of household.</p>
+<p><b>Social Security</b> is 6.2% of your wages up to the 2027 wage base of $192,300. Pay above that is not taxed for Social Security.</p>
+<p><b>Medicare</b> is 1.45% of all wages. Your employer also withholds an extra 0.9% on wages above $200,000 in a year.</p>
+<p>Your employer pays its own matching 6.2% and 1.45%, but that doesn't come out of your paycheck, so it isn't shown here.</p>
+
+<h2>Worked example</h2>
+<p>Take a single filer earning a $65,000 salary, paid every two weeks (26 paychecks), putting $100 per paycheck into a 401(k) and paying $40 per paycheck for health insurance before tax, with a 4% state income tax.</p>
+<ul>
+<li>Gross pay per paycheck: $65,000 ÷ 26 = <b>$2,500.00</b>.</li>
+<li>Pre-tax deductions per year: $2,600 to the 401(k) and $1,040 for health insurance.</li>
+<li>Federal taxable income: $65,000 − $2,600 − $1,040 − $16,600 = $44,760. Tax: 10% of $12,800 ($1,280) plus 12% of $31,960 ($3,835.20) = $5,115.20 a year, or <b>$196.74</b> per paycheck.</li>
+<li>Social Security: 6.2% of $63,960 (pay minus health insurance) = $3,965.52 a year, or <b>$152.52</b> per paycheck.</li>
+<li>Medicare: 1.45% of $63,960 = $927.42 a year, or <b>$35.67</b> per paycheck.</li>
+<li>State tax: 4% of $61,360 = $2,454.40 a year, or <b>$94.40</b> per paycheck.</li>
+</ul>
+<p>Take-home pay is <b>$1,880.67</b> per paycheck, or about $48,897 a year. That person's effective federal income tax rate is 7.9%, even though their top bracket is 12%, because only the slice of income above $12,800 of taxable income is taxed at 12%.</p>
+
+<h2>Tips to keep more of each paycheck</h2>
+<ul>
+<li><b>Check your W-4 in January.</b> If you got a big refund or owed money last spring, your withholding is off. Update the form with your employer so each paycheck is closer to your real tax.</li>
+<li><b>Use pre-tax accounts.</b> Every $100 you put into a traditional 401(k) costs less than $100 of take-home pay. In the 12% bracket with a 4% state tax, it lowers your paycheck by about $84.</li>
+<li><b>Count the employer match.</b> If your employer matches 401(k) contributions, contributing at least enough to get the full match is usually the best return available.</li>
+<li><b>Budget on take-home pay, not salary.</b> Use the net figure here with the <a href="/debt-to-income-calculator/">debt-to-income calculator</a> or the <a href="/rent-vs-buy-calculator/">rent vs buy calculator</a>.</li>
+</ul>
+
+<h2>Limitations</h2>
+<p>This is an estimate of the tax you'll owe on your pay over the year, spread evenly across paychecks. Your employer's payroll system uses the IRS withholding tables and your W-4, so actual withholding can differ by a few dollars, more if your W-4 has extra amounts or you have a second job. State and local taxes are a simple flat rate here: most states use their own brackets, deductions and credits, and a few cities add their own income tax. The calculator doesn't include bonuses (often withheld at a flat 22% federal rate), overtime or tip deductions, after-tax deductions like union dues or garnishments, or itemized deductions. Tax figures are the 2027 amounts published by the IRS (Revenue Procedure 2026-35) and the Social Security Administration.</p>
+""",
+faq=[
+("How much tax comes out of a $65,000 salary?", "For a single filer in 2027 with no pre-tax deductions, federal income tax is $5,552 a year, Social Security $4,030 and Medicare $942.50, before any state tax. Pre-tax 401(k) and health deductions lower the federal and state tax."),
+("What is the 2027 standard deduction?", "The IRS set it at $16,600 for single filers and married people filing separately, $33,200 for married couples filing jointly and $24,925 for heads of household."),
+("Why is my paycheck different from this result?", "Payroll uses the IRS withholding method with your W-4, which can differ slightly from the actual yearly tax. Extra withholding on the W-4, bonuses, a second job, local taxes or after-tax deductions also change the figure."),
+("Do 401(k) contributions reduce Social Security tax?", "No. Traditional 401(k) contributions lower federal income tax and most state income taxes, but Social Security and Medicare are still charged on that money. Pre-tax health insurance through a cafeteria plan lowers all of them."),
+("What is the Social Security wage base for 2027?", "$192,300. Social Security tax of 6.2% stops once your wages for the year pass that amount, so the most an employee pays in 2027 is $11,922.60."),
+]))
+
+# ---------------------------------------------------------------- Inflation
+_CPI = """1913 9.9|1914 10.0|1915 10.1|1916 10.9|1917 12.8|1918 15.0|1919 17.3|1920 20.0|1921 17.9|1922 16.8|1923 17.1|1924 17.1|1925 17.5|1926 17.7|1927 17.4|1928 17.2|1929 17.2|1930 16.7|1931 15.2|1932 13.6|1933 12.9|1934 13.4|1935 13.7|1936 13.9|1937 14.4|1938 14.1|1939 13.9|1940 14.0|1941 14.7|1942 16.3|1943 17.3|1944 17.6|1945 18.0|1946 19.5|1947 22.3|1948 24.0|1949 23.8|1950 24.1|1951 26.0|1952 26.6|1953 26.8|1954 26.9|1955 26.8|1956 27.2|1957 28.1|1958 28.9|1959 29.2|1960 29.6|1961 29.9|1962 30.3|1963 30.6|1964 31.0|1965 31.5|1966 32.5|1967 33.4|1968 34.8|1969 36.7|1970 38.8|1971 40.5|1972 41.8|1973 44.4|1974 49.3|1975 53.8|1976 56.9|1977 60.6|1978 65.2|1979 72.6|1980 82.4|1981 90.9|1982 96.5|1983 99.6|1984 103.9|1985 107.6|1986 109.6|1987 113.6|1988 118.3|1989 124.0|1990 130.7|1991 136.2|1992 140.3|1993 144.5|1994 148.2|1995 152.4|1996 156.9|1997 160.5|1998 163.0|1999 166.6|2000 172.2|2001 177.1|2002 179.9|2003 184.0|2004 188.9|2005 195.3|2006 201.6|2007 207.3|2008 215.3|2009 214.5|2010 218.1|2011 224.9|2012 229.6|2013 233.0|2014 236.7|2015 237.0|2016 240.0|2017 245.1|2018 251.1|2019 255.7|2020 258.8|2021 271.0|2022 292.7|2023 304.7|2024 313.7|2025 321.9|2026 333.2"""
+_CPI_D = [(int(a), b) for a, b in (x.split() for x in _CPI.split("|"))]
+_YEARS = [(str(y), f"{y} (estimate)" if y == 2026 else str(y)) for y, _ in reversed(_CPI_D)]
+_CPI_JS = "{" + ",".join(f"{y}:{v}" for y, v in _CPI_D) + "}"
+
+TOOLS.append(dict(
+slug="inflation-calculator", cat="finance", icon="📉", name="Inflation Calculator",
+short="What a US dollar amount from any year since 1913 is worth in another year, using CPI.",
+keywords=["cpi calculator", "dollar value", "buying power", "value of money", "inflation rate", "worth today"],
+title="Inflation Calculator: What Is Money From Any Year Worth?",
+meta="See what a dollar amount from any year since 1913 is worth in another year. Uses official US CPI-U data and shows total and average yearly inflation.",
+h1="Inflation Calculator (US CPI, 1913–2026)",
+sub="Convert a dollar amount between any two years with the Consumer Price Index.",
+related=["compound-interest-calculator", "retirement-calculator", "salary-to-hourly-calculator", "paycheck-calculator", "percentage-calculator", "currency-converter"],
+ui=fields(
+    field("amt", "Amount ($)", "100"),
+    select("y1", "In the year", _YEARS, "2000"),
+    select("y2", "Is worth in the year", _YEARS, "2025"),
+) + buttons(btn("go", "Calculate"), btn("sw", "Swap years", True)) + RESULT,
+js="""
+var CPI=""" + _CPI_JS + """;
+function r2(x){return Math.round(x*100)/100}
+function calc(){
+ var a=TBX.num('amt'),y1=+TBX.$('y1').value,y2=+TBX.$('y2').value;
+ if(!a){TBX.$('out').innerHTML='<span class="err">Enter an amount.</span>';return}
+ var f=CPI[y2]/CPI[y1],v=a*f,ch=(f-1)*100,n=Math.abs(y2-y1);
+ var avg=n?(Math.pow(y2>y1?f:1/f,1/n)-1)*100:0;
+ var lbl=function(y){return y+(y===2026?' (estimate)':'')};
+ var o='<div>'+TBX.money(a)+' in '+lbl(y1)+' is worth</div><div class="big">'+TBX.money(r2(v))+'</div><div>in '+lbl(y2)+' dollars</div>'+
+ '<div class="stats"><div class="stat"><b>'+(ch>=0?'+':'')+TBX.fmt(ch,1)+'%</b><span>Price change '+Math.min(y1,y2)+'–'+Math.max(y1,y2)+(y2<y1?' (going back)':'')+'</span></div>'+
+ '<div class="stat"><b>'+TBX.fmt(avg,2)+'%</b><span>Average inflation per year</span></div>'+
+ '<div class="stat"><b>'+TBX.fmt(CPI[y1],1)+' → '+TBX.fmt(CPI[y2],1)+'</b><span>CPI-U, '+y1+' → '+y2+'</span></div></div>';
+ if(y2>y1&&f>1)o+='<div class="note">A dollar in '+lbl(y2)+' buys about '+TBX.fmt((1-1/f)*100,1)+'% less than a dollar did in '+y1+'.</div>';
+ if(y1===2026||y2===2026)o+='<div class="note">2026 uses the Minneapolis Fed estimate (third quarter 2025 to third quarter 2026). It will change slightly when the full-year figure is published.</div>';
+ TBX.$('out').innerHTML=o;
+}
+TBX.$('amt').addEventListener('input',calc);['y1','y2'].forEach(function(id){TBX.$(id).addEventListener('change',calc)});
+TBX.$('sw').onclick=function(){var a=TBX.$('y1').value;TBX.$('y1').value=TBX.$('y2').value;TBX.$('y2').value=a;calc()};
+TBX.$('go').onclick=calc;calc();
+""",
+content="""
+<h2>How to use the inflation calculator</h2>
+<p>Enter a dollar amount, pick the year it comes from and the year you want to compare it with. The result is the amount with the same buying power in the second year. You can go forwards ("what is $100 from 1990 worth today?") or backwards ("what would $50,000 today have been in 1985?"). <b>Swap years</b> flips the two.</p>
+<p>The calculator also shows the total change in prices between the two years and the average yearly inflation rate, which is handy for comparing salaries, rents or prices across decades.</p>
+
+<h2>Where the numbers come from</h2>
+<p>The calculator uses the <b>Consumer Price Index for All Urban Consumers (CPI-U)</b>, the main US inflation measure published by the Bureau of Labor Statistics. Each year's figure is the average of that year's monthly index values, with 1982–84 = 100. The yearly table from 1913 to 2026 is the one published by the Federal Reserve Bank of Minneapolis. The 2026 value (333.2) is the Minneapolis Fed's estimate, based on the change in CPI from the third quarter of 2025 to the third quarter of 2026, and is marked as an estimate in the year lists.</p>
+
+<h2>The formula</h2>
+<span class="formula">Value in later year = amount × CPI(later year) ÷ CPI(earlier year)</span>
+<span class="formula">Total inflation = (CPI(later) ÷ CPI(earlier) − 1) × 100</span>
+<span class="formula">Average yearly inflation = (CPI(later) ÷ CPI(earlier))<sup>1 ÷ years</sup> − 1</span>
+<p>The average yearly rate is a compound rate: prices growing at that rate every year would end up exactly where the CPI did.</p>
+
+<h2>Worked examples</h2>
+<p><b>$100 from 2000.</b> The CPI was 172.2 in 2000 and 321.9 in 2025. $100 × 321.9 ÷ 172.2 = <b>$186.93</b>. Prices rose 86.9% over those 25 years, an average of 2.53% a year. Put another way, a 2025 dollar bought about 46.5% less than a dollar in 2000.</p>
+<p><b>$1,000 from 2020.</b> With the CPI at 258.8 in 2020, $1,000 × 321.9 ÷ 258.8 = <b>$1,243.82</b> in 2025 dollars. That's 24.4% in five years, or 4.46% a year, much faster than the 2000–2025 average because of the inflation surge of 2021–2023.</p>
+<p><b>$100 from 1970.</b> $100 × 321.9 ÷ 38.8 = <b>$829.64</b> in 2025. Average inflation over the 55 years was 3.92% a year.</p>
+
+<h2>Big moments in US inflation</h2>
+<ul>
+<li><b>The Great Depression:</b> prices fell. The CPI dropped from 17.2 in 1929 to 12.9 in 1933, a fall of 25.0%, so a 1933 dollar bought more than a 1929 one.</li>
+<li><b>The 1970s:</b> the CPI went from 38.8 in 1970 to 82.4 in 1980, more than doubling (+112.4%) in ten years.</li>
+<li><b>2021 to 2023:</b> after years of low inflation, the CPI rose from 258.8 in 2020 to 304.7 in 2023, up 17.7% in three years.</li>
+</ul>
+<p>Choosing your start and end years across periods like these changes the result a lot, which is why the average yearly rate is shown next to the total.</p>
+
+<h2>What you can use it for</h2>
+<ul>
+<li><b>Comparing pay.</b> A $40,000 salary in 2010 needs to be $40,000 × 321.9 ÷ 218.1 ≈ $59,037 in 2025 to buy the same things. If your raise didn't keep up, your real pay fell. The <a href="/salary-to-hourly-calculator/">salary to hourly calculator</a> shows what that means per hour.</li>
+<li><b>Old prices and family history.</b> Turn the price of a 1960s house, a grandparent's wage or a movie budget into today's money.</li>
+<li><b>Planning ahead.</b> Use the average rate as a guide for future prices in a <a href="/retirement-calculator/">retirement calculator</a>, and remember that savings earning less than inflation lose buying power. The <a href="/compound-interest-calculator/">compound interest calculator</a> helps compare.</li>
+</ul>
+
+<h2>Limitations</h2>
+<p>The CPI tracks the average price of a basket of goods and services bought by urban households in the US. Your own costs may have risen faster or slower: housing, health care and college tuition have risen faster than the CPI over many periods, while electronics have become cheaper. Annual averages also hide changes within a year, so the result can differ from a calculator that uses a single month. The calculator is for US dollars only; other countries have their own price indexes, and converting between currencies is a separate question for the <a href="/currency-converter/">currency converter</a>.</p>
+""",
+faq=[
+("How much is $100 in 2000 worth today?", "Using CPI-U annual averages, $100 in 2000 has the same buying power as $186.93 in 2025. Prices rose 86.9% over that time, about 2.53% a year on average."),
+("What is the average US inflation rate?", "From 1913 to 2025 the CPI rose from 9.9 to 321.9, an average of about 3.16% a year. From 2000 to 2025 the average was 2.53% a year."),
+("What is CPI-U?", "The Consumer Price Index for All Urban Consumers, published monthly by the US Bureau of Labor Statistics. It measures the average change in prices paid by urban households for a basket of goods and services, and it's the most widely quoted US inflation figure."),
+("Why is the 2026 figure an estimate?", "The full-year 2026 average isn't known until the December CPI is published in January. Until then, the Minneapolis Fed estimates it from the change between the third quarters of 2025 and 2026."),
+("Can prices go down?", "Yes. Deflation happened in the early 1920s, during the Great Depression and briefly in 2009, when the CPI fell from 215.3 to 214.5. Choose a later year with a lower CPI and the calculator shows a negative change."),
 ]))

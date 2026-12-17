@@ -138,4 +138,10 @@ QA = {
         "Add the monthly depreciation, (cap cost − residual) ÷ months, to the rent charge, (cap cost + residual) × money factor, then add sales tax. Example: a $36,995 cap cost, $23,200 residual, 0.0025 money factor and 36 months gives $533.68, or $571.04 a month with 7% tax."),
     "sales-tax-calculator": ("How do I calculate sales tax on a price?",
         "Multiply the price by the combined state and local rate. Example: $250 at 8.25% is $20.63 of tax, so you pay $270.63. To remove tax from a total, divide by 1 plus the rate: $270.63 ÷ 1.0825 = $250.00."),
+    "paycheck-calculator": ("How much is my take-home pay after taxes?",
+        "Subtract pre-tax deductions, 2027 federal income tax, 6.2% Social Security, 1.45% Medicare and state tax from gross pay. Example: a single filer on $65,000, paid every two weeks with $100 to a 401(k), $40 for health insurance and 4% state tax, takes home $1,880.67 per paycheck."),
+    "inflation-calculator": ("How much is $100 from 2000 worth today?",
+        "Multiply by the later year's CPI divided by the earlier year's. With US CPI-U annual averages of 172.2 in 2000 and 321.9 in 2025, $100 in 2000 buys the same as $186.93 in 2025. Prices rose 86.9% over those 25 years, an average of 2.53% a year."),
+    "tip-calculator": ("How do I calculate a tip and split the bill?",
+        "Multiply the bill by the tip percentage, add it to the bill, then divide by the number of people. Example: an 18% tip on $86.40 is $15.55, making $101.95 in total, or $33.99 each for three people once each share is rounded up to the cent."),
 }

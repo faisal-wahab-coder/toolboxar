@@ -11,7 +11,7 @@ title="Percentage Calculator — % of a Number, % Change & More | Toolboxar",
 meta="Free percentage calculator: find X% of Y, what percent X is of Y, percentage increase or decrease, and the price after a discount. Instant results with formulas.",
 h1="Percentage Calculator",
 sub="Four calculators in one — results update as you type.",
-related=["salary-to-hourly-calculator", "sales-tax-calculator", "grade-calculator", "gpa-calculator", "compound-interest-calculator", "currency-converter"],
+related=["tip-calculator", "salary-to-hourly-calculator", "sales-tax-calculator", "grade-calculator", "gpa-calculator", "compound-interest-calculator", "currency-converter"],
 ui="""
 <h3 style="margin-top:0">What is X% of Y?</h3>
 <div class="row">What is <input id="a1" type="number" value="15" style="width:110px"> % of <input id="b1" type="number" value="200" style="width:140px"> = <b id="r1" class="pill"></b></div>
@@ -158,7 +158,7 @@ title="Time Card Calculator — Weekly Hours & Pay with Breaks | Toolboxar",
 meta="Free time card calculator: enter clock-in and clock-out times for each day, subtract breaks, and get total weekly hours, overtime and gross pay.",
 h1="Time Card Calculator",
 sub="Enter start and end times for each day to total your hours, overtime and pay.",
-related=["salary-to-hourly-calculator", "date-difference-calculator", "percentage-calculator", "age-calculator"],
+related=["paycheck-calculator", "salary-to-hourly-calculator", "date-difference-calculator", "percentage-calculator", "age-calculator"],
 ui="""<div class="scroll" style="max-height:none"><table class="tbl" id="tc"><thead><tr><th>Day</th><th>Start</th><th>End</th><th>Break (min)</th><th>Hours</th></tr></thead><tbody></tbody></table></div>""" +
 fields(field("rate", "Hourly rate ($)", "20"), field("ot", "Overtime after (hours/week)", "40"), field("otm", "Overtime multiplier", "1.5")) + RESULT,
 js="""
@@ -266,4 +266,106 @@ content="""
 faq=[
 ("What if my class uses points instead of percentages?", "Convert your current points to a percentage of points possible so far, and the final's points to a percentage of the course total."),
 ("Does this work for any assignment, not just finals?", "Yes — use it for any remaining assignment with a known weight."),
+]))
+
+# ---------------------------------------------------------------- Tip & bill split
+TOOLS.append(dict(
+slug="tip-calculator", cat="everyday", icon="🍽️", name="Tip Calculator",
+short="Work out the tip, the total and each person's share when you split the bill.",
+keywords=["tip", "gratuity", "split the bill", "bill splitter", "restaurant tip", "how much to tip"],
+title="Tip Calculator: Work Out the Tip and Split the Bill",
+meta="Work out a tip at any percentage, tip on the amount before tax, and split the bill between friends. Round each share up and see the real tip percentage.",
+h1="Tip Calculator & Bill Splitter",
+sub="Tip, total and each person's share, with optional rounding.",
+related=["percentage-calculator", "sales-tax-calculator", "currency-converter", "paycheck-calculator", "salary-to-hourly-calculator"],
+ui=fields(
+    field("bill", "Bill total ($)", "86.40"),
+    field("tp", "Tip (%)", "18", hint="15% to 20% is usual for table service in the US."),
+    field("tax", "Tax included in the bill ($)", "0", hint="To tip on the amount before tax, enter the tax here. Otherwise leave 0."),
+    field("ppl", "Number of people", "3", step="1", attrs='min="1"'),
+    select("rnd", "Rounding", [("none", "No rounding"), ("share", "Round each share up to the next dollar"), ("total", "Round the total up to the next dollar")], "none"),
+) + buttons(btn("go", "Calculate")) + RESULT,
+js="""
+function c2(x){return Math.ceil(x*100-1e-9)/100}
+function r2(x){return Math.round(x*100)/100}
+function calc(){
+ var bill=TBX.num('bill'),p=TBX.num('tp'),tax=TBX.num('tax'),n=Math.max(1,Math.floor(TBX.num('ppl'))||1),rnd=TBX.$('rnd').value;
+ if(!bill||bill<0){TBX.$('out').innerHTML='<span class="err">Enter the bill total.</span>';return}
+ if(tax<0||tax>=bill){TBX.$('out').innerHTML='<span class="err">The tax must be less than the bill.</span>';return}
+ var base=bill-tax,tip=r2(base*p/100),total=r2(bill+tip),share;
+ if(rnd==='share'){share=Math.ceil(total/n-1e-9);total=share*n;tip=r2(total-bill)}
+ else if(rnd==='total'){total=Math.ceil(total-1e-9);tip=r2(total-bill);share=c2(total/n)}
+ else{share=c2(total/n)}
+ var extra=r2(share*n-total);
+ var o='<div>'+(n>1?'Each person pays':'Total to pay')+'</div><div class="big">'+TBX.money(share)+'</div>'+
+ '<div class="stats"><div class="stat"><b>'+TBX.money(tip)+'</b><span>Tip'+(rnd!=='none'?' after rounding':'')+'</span></div>'+
+ '<div class="stat"><b>'+TBX.money(total)+'</b><span>Total with tip</span></div>'+
+ '<div class="stat"><b>'+TBX.fmt(tip/base*100,1)+'%</b><span>Tip as % of '+(tax>0?'pre-tax amount':'bill')+'</span></div>'+
+ (n>1?'<div class="stat"><b>'+TBX.money(c2(tip/n))+'</b><span>Tip per person</span></div>':'')+'</div>';
+ if(extra>0)o+='<div class="note">'+n+' × '+TBX.money(share)+' = '+TBX.money(r2(share*n))+': the extra '+TBX.money(extra)+' covers rounding to the cent.</div>';
+ var rows=[15,18,20,22,25].map(function(q){var t=r2(base*q/100),tt=r2(bill+t);return '<tr><td>'+q+'%</td><td>'+TBX.money(t)+'</td><td>'+TBX.money(tt)+'</td>'+(n>1?'<td>'+TBX.money(c2(tt/n))+'</td>':'')+'</tr>'}).join('');
+ o+='<table class="tbl"><thead><tr><th>Tip</th><th>Tip amount</th><th>Total</th>'+(n>1?'<th>Per person</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table>';
+ TBX.$('out').innerHTML=o;
+}
+['bill','tp','tax','ppl'].forEach(function(id){TBX.$(id).addEventListener('input',calc)});
+TBX.$('rnd').addEventListener('change',calc);TBX.$('go').onclick=calc;calc();
+""",
+content="""
+<h2>How to use the tip calculator</h2>
+<p>Enter the bill total, the tip percentage you want to leave and how many people are paying. The calculator shows the tip, the new total and what each person owes, along with a quick table of the usual tip percentages so you can compare.</p>
+<ul>
+<li><b>Tip on the amount before tax.</b> Many people prefer to tip on the food and drink only, not on the sales tax. Enter the tax shown on the receipt in the tax box and the tip is worked out on the bill minus the tax.</li>
+<li><b>Splitting the bill.</b> Set the number of people. Shares are rounded up to the cent so the group never comes up short.</li>
+<li><b>Rounding.</b> Choose "round each share up" so everyone pays a whole number of dollars, or "round the total up" for one payer. The calculator shows the tip after rounding and what percentage it really is.</li>
+</ul>
+
+<h2>How the tip is calculated</h2>
+<span class="formula">Tip = (bill − tax) × tip % ÷ 100</span>
+<span class="formula">Total = bill + tip</span>
+<span class="formula">Each share = total ÷ number of people (rounded up to the cent)</span>
+<p>If you don't enter any tax, the tip is simply the bill × the tip percentage.</p>
+
+<h2>Worked example</h2>
+<p>Three friends have dinner and the bill comes to <b>$86.40</b>. They want to leave 18%.</p>
+<ul>
+<li>Tip: $86.40 × 18% = $15.552, which rounds to <b>$15.55</b>.</li>
+<li>Total: $86.40 + $15.55 = <b>$101.95</b>.</li>
+<li>Each share: $101.95 ÷ 3 = $33.983…, rounded up to <b>$33.99</b>. Three shares make $101.97, so the extra 2 cents simply go on the tip.</li>
+</ul>
+<p>With "round each share up to the next dollar", each friend pays <b>$34.00</b>. The total becomes $102.00 and the tip $15.60, which is 18.1% of the bill.</p>
+<p>If the $86.40 included $6.40 of sales tax and they tip 18% on the $80.00 before tax, the tip is $14.40 and the total $100.80, or $33.60 each.</p>
+
+<h2>How much to tip</h2>
+<p>Customs differ a lot from country to country, so treat these as a starting point:</p>
+<ul>
+<li><b>United States, sit-down restaurants:</b> 15% to 20% of the bill is the usual range, with more for great service or large groups. Servers are often paid a lower base wage and depend on tips.</li>
+<li><b>Bars, delivery, taxis and rideshares, hair salons:</b> tips are common in the US too, often a smaller percentage or a dollar or two per drink.</li>
+<li><b>Service charge on the bill:</b> some restaurants, and many in other countries, add a service charge automatically, especially for groups. Check the receipt before you tip so you don't tip twice.</li>
+<li><b>Abroad:</b> in many countries, a tip is smaller, optional or rounded up from the bill. Look up local custom before you travel, and use the <a href="/currency-converter/">currency converter</a> to see what the bill means in your own money.</li>
+</ul>
+
+<h2>Quick mental tricks</h2>
+<ul>
+<li><b>10%:</b> move the decimal point one place left. On $86.40 that's $8.64.</li>
+<li><b>20%:</b> double the 10% figure: $17.28.</li>
+<li><b>15%:</b> 10% plus half of it: $8.64 + $4.32 = $12.96.</li>
+<li><b>18%:</b> 20% minus 2%: $17.28 − $1.73 = $15.55.</li>
+</ul>
+<p>For any other percentage question, such as discounts or price changes, use the <a href="/percentage-calculator/">percentage calculator</a>. To check the tax on a receipt, use the <a href="/sales-tax-calculator/">sales tax calculator</a>.</p>
+
+<h2>Tips for tricky bills</h2>
+<ul>
+<li><b>Coupons and discounts:</b> many people tip on the price before the discount, since the server did the same work. Enter the undiscounted amount as the bill to see that tip.</li>
+<li><b>Large groups:</b> check whether an automatic gratuity was added. If it was, you can leave the tip at 0% and just split the total.</li>
+<li><b>Paying by card:</b> write the tip and the new total clearly on the slip, using the figures above, so the amount charged matches.</li>
+</ul>
+
+<h2>Limitations</h2>
+<p>The calculator splits the bill evenly. If people ordered very different amounts, work out each person's items first and use the tip percentage on each subtotal. Amounts are rounded to the cent the way most card terminals do it, and the calculator doesn't add card fees or a separate service charge.</p>
+""",
+faq=[
+("How much is an 18% tip on $86.40?", "$15.55. The total is $101.95, which is $33.99 each for three people (the extra 2 cents covers rounding)."),
+("Should I tip on the amount before or after tax?", "Either is common. Tipping on the pre-tax amount is a little cheaper and is often considered correct, since tax isn't part of the service. Enter the tax from the receipt to tip on the pre-tax amount."),
+("How do I split a bill with a tip?", "Add the tip to the bill, then divide the total by the number of people. Round each share up to the cent, or to the next dollar if you want even payments, so the group doesn't come up short."),
+("What if a service charge is already on the bill?", "A service charge usually replaces a tip, though some people add a little extra for great service. Check the receipt so you don't tip twice."),
 ]))
