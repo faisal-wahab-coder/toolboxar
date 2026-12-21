@@ -369,7 +369,7 @@ title="Debt-to-Income Ratio Calculator (DTI) for Mortgages | Toolboxar",
 meta="Calculate your debt-to-income ratio, see front-end and back-end DTI, and understand what lenders look for when approving a mortgage or loan.",
 h1="Debt-to-Income Ratio Calculator",
 sub="Lenders use DTI to decide how much you can borrow. Find yours in seconds.",
-related=["paycheck-calculator", "mortgage-calculator", "refinance-break-even-calculator", "rent-vs-buy-calculator", "loan-calculator", "salary-to-hourly-calculator", "car-lease-calculator"],
+related=["paycheck-calculator", "tax-refund-calculator", "mortgage-calculator", "refinance-break-even-calculator", "rent-vs-buy-calculator", "loan-calculator", "salary-to-hourly-calculator", "car-lease-calculator"],
 ui=fields(
     field("inc", "Gross monthly income ($)", "7000", hint="Before taxes."),
     field("house", "Rent or mortgage payment ($)", "1800"),
@@ -472,7 +472,7 @@ title="Salary to Hourly Calculator — Hourly to Salary Converter | Toolboxar",
 meta="Convert an annual salary to an hourly wage, or an hourly rate to yearly, monthly, biweekly and weekly pay. Adjust hours per week and paid weeks per year.",
 h1="Salary to Hourly Calculator",
 sub="Convert between hourly, daily, weekly, biweekly, monthly and annual pay.",
-related=["paycheck-calculator", "time-card-calculator", "debt-to-income-calculator", "sales-tax-calculator", "percentage-calculator", "compound-interest-calculator", "currency-converter"],
+related=["paycheck-calculator", "tax-refund-calculator", "time-card-calculator", "debt-to-income-calculator", "sales-tax-calculator", "percentage-calculator", "compound-interest-calculator", "currency-converter"],
 ui=fields(
     field("amt", "Pay amount ($)", "60000"),
     select("per", "Per", [("hour", "Hour"), ("day", "Day"), ("week", "Week"), ("biweek", "2 weeks"), ("month", "Month"), ("year", "Year")], "year"),
@@ -521,7 +521,7 @@ title="Retirement Calculator & 401(k) Growth Projection | Toolboxar",
 meta="Project your 401(k) or retirement savings at retirement age, including employer match, salary growth and returns, and estimate sustainable yearly income.",
 h1="Retirement & 401(k) Calculator",
 sub="Project your savings at retirement and the yearly income they could support.",
-related=["inflation-calculator", "paycheck-calculator", "compound-interest-calculator", "salary-to-hourly-calculator", "rent-vs-buy-calculator", "loan-calculator"],
+related=["inflation-calculator", "tax-refund-calculator", "paycheck-calculator", "compound-interest-calculator", "salary-to-hourly-calculator", "rent-vs-buy-calculator", "loan-calculator"],
 ui=fields(
     field("age", "Current age", "30"), field("ret", "Retirement age", "65"), field("bal", "Current savings ($)", "25000"),
     field("sal", "Annual salary ($)", "70000"), field("pct", "Your contribution (% of salary)", "10"), field("match", "Employer match (% of salary)", "4"),
@@ -850,7 +850,7 @@ title="Paycheck Calculator 2027: Take-Home Pay After Taxes",
 meta="Estimate your 2027 take-home pay per paycheck: federal income tax with the new IRS brackets, Social Security, Medicare, state tax and 401(k) deductions.",
 h1="Paycheck Calculator (2027 Take-Home Pay)",
 sub="See what's left of each paycheck after federal tax, FICA, state tax and pre-tax deductions.",
-related=["salary-to-hourly-calculator", "retirement-calculator", "debt-to-income-calculator", "inflation-calculator", "time-card-calculator", "sales-tax-calculator"],
+related=["salary-to-hourly-calculator", "tax-refund-calculator", "retirement-calculator", "debt-to-income-calculator", "inflation-calculator", "time-card-calculator", "sales-tax-calculator"],
 ui=fields(
     field("pay", "Gross pay ($)", "65000"),
     select("per", "That amount is per", [("year", "Year (salary)"), ("period", "Paycheck"), ("hour", "Hour")], "year"),
@@ -953,7 +953,7 @@ title="Inflation Calculator: What Is Money From Any Year Worth?",
 meta="See what a dollar amount from any year since 1913 is worth in another year. Uses official US CPI-U data and shows total and average yearly inflation.",
 h1="Inflation Calculator (US CPI, 1913–2026)",
 sub="Convert a dollar amount between any two years with the Consumer Price Index.",
-related=["compound-interest-calculator", "retirement-calculator", "salary-to-hourly-calculator", "paycheck-calculator", "percentage-calculator", "currency-converter"],
+related=["compound-interest-calculator", "tax-refund-calculator", "retirement-calculator", "salary-to-hourly-calculator", "paycheck-calculator", "percentage-calculator", "currency-converter"],
 ui=fields(
     field("amt", "Amount ($)", "100"),
     select("y1", "In the year", _YEARS, "2000"),
@@ -1023,4 +1023,108 @@ faq=[
 ("What is CPI-U?", "The Consumer Price Index for All Urban Consumers, published monthly by the US Bureau of Labor Statistics. It measures the average change in prices paid by urban households for a basket of goods and services, and it's the most widely quoted US inflation figure."),
 ("Why is the 2026 figure an estimate?", "The full-year 2026 average isn't known until the December CPI is published in January. Until then, the Minneapolis Fed estimates it from the change between the third quarters of 2025 and 2026."),
 ("Can prices go down?", "Yes. Deflation happened in the early 1920s, during the Great Depression and briefly in 2009, when the CPI fell from 215.3 to 214.5. Choose a later year with a lower CPI and the calculator shows a negative change."),
+]))
+
+# ---------------------------------------------------------------- Tax refund (2026 federal return)
+TOOLS.append(dict(
+slug="tax-refund-calculator", cat="finance", icon="🧾", name="Tax Refund Calculator",
+short="Estimate your 2026 federal tax refund or balance due, with the new senior deduction and $2,200 child tax credit.",
+keywords=["tax return estimator", "income tax calculator", "federal tax refund", "how much will i get back", "tax refund estimator", "1040"],
+title="Tax Refund Calculator 2026: Estimate Your Federal Refund",
+meta="Estimate your 2026 federal tax refund or what you owe: IRS 2026 brackets, standard deduction, $6,000 senior deduction and the $2,200 child tax credit.",
+h1="Tax Refund Calculator (2026 Federal Return)",
+sub="Will you get money back or owe the IRS when you file your 2026 return in 2027? Enter your W-2 figures to find out.",
+related=["paycheck-calculator", "salary-to-hourly-calculator", "retirement-calculator", "debt-to-income-calculator", "inflation-calculator", "sales-tax-calculator"],
+ui=fields(
+    select("st", "Filing status", [("single", "Single"), ("mfj", "Married filing jointly"), ("hoh", "Head of household")], "mfj"),
+    field("w", "Wages, salary and tips ($)", "85000", hint="W-2 box 1 (all jobs added together). Box 1 already leaves out pre-tax 401(k) and health deductions."),
+    field("o", "Other taxable income ($)", "0", hint="Taxable interest, unemployment, other ordinary income. Not self-employment income."),
+    field("adj", "Adjustments to income ($)", "0", hint="Deductible IRA, HSA you paid yourself, student loan interest."),
+    select("sen", "Age 65 or older by the end of 2026", [("0", "No one"), ("1", "One person"), ("2", "Both spouses (joint return)")], "0"),
+    field("kids", "Children under 17 with a Social Security number", "2", step="1"),
+    field("itm", "Itemized deductions, if more than the standard ($)", "0", hint="Mortgage interest, state and local taxes, charity. Leave 0 to use the standard deduction."),
+    field("wh", "Federal income tax withheld ($)", "4500", hint="W-2 box 2, plus any estimated tax payments you made for 2026."),
+) + buttons(btn("go", "Estimate refund")) + RESULT,
+js="""
+var BR={single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
+mfj:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],
+hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]]};
+var SD={single:16100,mfj:32200,hoh:24150},ADD={single:2050,mfj:1650,hoh:2050},SEN={single:75000,mfj:150000,hoh:75000},CT={single:200000,mfj:400000,hoh:200000};
+function fedTax(ti,st){var t=0,lo=0,top=0;BR[st].forEach(function(b){if(ti>lo){t+=(Math.min(ti,b[0])-lo)*b[1];top=b[1]}lo=b[0]});return [t,top]}
+function r2(x){return Math.round(x*100)/100}
+function calc(){
+ var st=TBX.$('st').value,w=Math.max(0,TBX.num('w')),o=TBX.num('o'),adj=Math.max(0,TBX.num('adj')),sen=+TBX.$('sen').value,kids=Math.max(0,Math.floor(TBX.num('kids'))),itm=Math.max(0,TBX.num('itm')),wh=Math.max(0,TBX.num('wh'));
+ if(st!=='mfj'&&sen>1){sen=1;TBX.$('sen').value='1'}
+ var agi=Math.max(0,w+o-adj);
+ if(!agi&&!wh){TBX.$('out').innerHTML='<span class="err">Enter your wages or other income.</span>';return}
+ var std=SD[st]+sen*ADD[st],useItm=itm>std,ded=useItm?itm:std;
+ var senEach=Math.max(0,6000-0.06*Math.max(0,agi-SEN[st])),senDed=sen*senEach;
+ var ti=Math.max(0,agi-ded-senDed),ft=fedTax(ti,st),tax=ft[0];
+ var over=Math.max(0,agi-CT[st]),ctc=Math.max(0,kids*2200-50*Math.ceil(over/1000));
+ var nonref=Math.min(ctc,tax),actc=Math.min(ctc-nonref,kids*1700,Math.max(0,0.15*(w-2500)));
+ var owed=tax-nonref,bal=wh+actc-owed;
+ var rows=[['Adjusted gross income',agi],[useItm?'Itemized deductions':'Standard deduction'+(sen?' (with age 65+ amount)':''),-ded]];
+ if(sen)rows.push(['Senior deduction (65+)',-senDed]);
+ rows.push(['Taxable income',ti],['Income tax before credits',tax]);
+ if(kids)rows.push(['Child tax credit used against tax',-nonref],['Refundable child tax credit (ACTC)',-actc]);
+ rows.push(['Tax after credits',owed-actc],['Withheld and paid',wh]);
+ var tb=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+TBX.money(r2(r[1]))+'</td></tr>'}).join('');
+ var big=bal>=0?'Estimated refund':'Estimated amount you owe';
+ TBX.$('out').innerHTML='<div>'+big+'</div><div class="big">'+TBX.money(r2(Math.abs(bal)))+'</div>'+
+ '<div class="stats"><div class="stat"><b>'+TBX.money(r2(owed-actc))+'</b><span>Federal tax after credits</span></div><div class="stat"><b>'+(agi?TBX.fmt(Math.max(0,owed)/agi*100,1):0)+'%</b><span>Effective tax rate</span></div><div class="stat"><b>'+Math.round(ft[1]*100)+'%</b><span>Tax bracket</span></div><div class="stat"><b>'+TBX.money(r2(nonref+actc))+'</b><span>Child tax credit</span></div></div>'+
+ '<div class="scroll"><table class="tbl"><tbody>'+tb+'</tbody></table></div>'+
+ '<div class="note">2026 IRS brackets and deductions (tax return filed in 2027). '+(useItm?'Your itemized deductions are larger than the '+TBX.money(std,0)+' standard deduction, so they are used.':'Using the '+TBX.money(std,0)+' standard deduction.')+'</div>';
+}
+['w','o','adj','kids','itm','wh'].forEach(function(id){TBX.$(id).addEventListener('input',calc)});
+['st','sen'].forEach(function(id){TBX.$(id).addEventListener('change',calc)});
+TBX.$('go').onclick=calc;calc();
+""",
+content="""
+<h2>How to use the tax refund calculator</h2>
+<p>This calculator estimates the federal income tax on your <b>2026 return</b>, the one you file in early 2027, and compares it with the tax already taken from your pay. If more was withheld than you owe, the difference comes back as a refund. If less was withheld, you have a balance to pay by the April 15, 2027 deadline.</p>
+<p>The figures you need are on your W-2 forms, which employers send by the end of January:</p>
+<ul>
+<li><b>Wages, salary and tips</b>: box 1 of each W-2, added together. Box 1 is already lower than your salary if you paid into a traditional 401(k) or pre-tax health insurance, so don't subtract those again.</li>
+<li><b>Federal income tax withheld</b>: box 2 of each W-2. Add any estimated tax payments you sent the IRS for 2026.</li>
+<li><b>Other taxable income</b>: bank interest from a 1099-INT, unemployment benefits and similar income taxed at normal rates.</li>
+<li><b>Adjustments</b>: deductions you get whether or not you itemize, such as a deductible IRA contribution, HSA money you paid in yourself (not through payroll) and up to $2,500 of student loan interest.</li>
+<li><b>Age 65 or older</b> and <b>children under 17</b>: these bring the larger standard deduction, the new senior deduction and the child tax credit into the estimate.</li>
+</ul>
+
+<h2>How the refund is worked out</h2>
+<span class="formula">Taxable income = wages + other income − adjustments − standard (or itemized) deduction − senior deduction</span>
+<span class="formula">Refund = tax withheld + refundable credits − (income tax − child tax credit)</span>
+<p><b>Standard deduction.</b> For 2026 the IRS set it at $16,100 for single filers, $32,200 for married couples filing jointly and $24,150 for heads of household. People aged 65 or older add $2,050 if unmarried or $1,650 per spouse if married. If your itemized deductions (mortgage interest, state and local taxes, gifts to charity) add up to more, the calculator uses them instead.</p>
+<p><b>Senior deduction.</b> From 2025 to 2028, each person aged 65 or older can also deduct up to $6,000, on top of the standard or itemized deduction. It shrinks by 6% of income above $75,000 for single filers and $150,000 for joint filers, so it's gone at $175,000 and $250,000.</p>
+<p><b>Tax brackets.</b> Taxable income is taxed in slices. For a married couple filing jointly in 2026, the first $24,800 is taxed at 10%, income up to $100,800 at 12%, up to $211,400 at 22%, up to $403,550 at 24%, up to $512,450 at 32%, up to $768,700 at 35% and the rest at 37%. Single filers move up at $12,400, $50,400, $105,700, $201,775, $256,225 and $640,600; heads of household at $17,700, $67,450, $105,700, $201,750, $256,200 and $640,600.</p>
+<p><b>Child tax credit.</b> Each child under 17 with a Social Security number is worth up to $2,200, taken straight off your tax. The credit drops by $50 for each $1,000 (or part of $1,000) of income above $200,000, or $400,000 on a joint return. If the credit is bigger than your tax, up to $1,700 per child can still be paid to you as the additional child tax credit, limited to 15% of your earned income above $2,500.</p>
+
+<h2>Worked example</h2>
+<p>Take a married couple filing jointly with $85,000 of combined W-2 wages, two children aged 6 and 9, no other income and $4,500 of federal tax withheld during 2026.</p>
+<ul>
+<li>Taxable income: $85,000 − $32,200 standard deduction = <b>$52,800</b>.</li>
+<li>Tax: 10% of $24,800 ($2,480) plus 12% of the next $28,000 ($3,360) = <b>$5,840</b>.</li>
+<li>Child tax credit: 2 × $2,200 = $4,400, all of it used against the tax, leaving <b>$1,440</b> of tax for the year.</li>
+<li>Refund: $4,500 withheld − $1,440 = <b>$3,060</b>.</li>
+</ul>
+<p>Their effective tax rate is 1.7% of income, even though their top bracket is 12%. Change the example: if one spouse were 66, the deduction would rise by $1,650 plus the $6,000 senior deduction, cutting the tax after credits to $522 and lifting the refund to $3,978.</p>
+
+<h2>Tips before you file</h2>
+<ul>
+<li><b>Wait for every form.</b> W-2s, 1099s and your 1095 or brokerage statements arrive through January and into February. Filing before you have them all is the most common reason for an amended return.</li>
+<li><b>A big refund isn't free money.</b> It's your own pay, held by the IRS without interest. If you expect a large refund again, change your W-4 and use the <a href="/paycheck-calculator/">paycheck calculator</a> to see how much more each payday would bring.</li>
+<li><b>Owing more than about $1,000</b> can mean an underpayment penalty unless your withholding covered at least 90% of this year's tax or 100% of last year's (110% at higher incomes). Raise your withholding for 2027 if this calculator shows a balance due.</li>
+<li><b>Compare itemizing.</b> Add up your mortgage interest, state and local taxes (within the federal cap) and gifts to charity, and enter the total. The calculator uses whichever is larger, so you can see at once whether itemizing helps.</li>
+<li><b>File electronically with direct deposit.</b> The IRS says most e-filed returns with direct deposit are refunded within 21 days.</li>
+</ul>
+
+<h2>What this calculator doesn't cover</h2>
+<p>It's an estimate for common W-2 situations, not a tax return. It leaves out the earned income tax credit, the $500 credit for other dependents, education and child care credits, the new deductions for tips, overtime and car loan interest (each with its own rules and income limits), self-employment tax, lower rates on long-term capital gains and qualified dividends, the alternative minimum tax and state income tax. It assumes everyone qualifies for the senior deduction and child tax credit as entered, and treats adjusted gross income as modified adjusted gross income, which is true for most people. Married filing separately is not included. Tax figures come from IRS Revenue Procedure 2025-32 and the 2025 tax law changes.</p>
+""",
+faq=[
+("How big will my tax refund be in 2027?", "It's the federal tax withheld from your 2026 pay minus the tax you actually owe after credits. A married couple earning $85,000 with two children and $4,500 withheld owes $1,440 after the child tax credit, so they get about $3,060 back."),
+("What is the standard deduction for 2026 tax returns?", "$16,100 for single filers and married people filing separately, $32,200 for married couples filing jointly and $24,150 for heads of household. People aged 65 or older add $2,050 (unmarried) or $1,650 per spouse (married)."),
+("How does the $6,000 senior deduction work?", "For tax years 2025 to 2028, each person aged 65 or older can deduct up to $6,000 more, whether or not they itemize. It falls by 6% of income above $75,000 (single) or $150,000 (joint) and reaches zero at $175,000 and $250,000."),
+("How much is the child tax credit for 2026?", "Up to $2,200 per child under 17 with a Social Security number. Up to $1,700 per child is refundable, depending on your earned income, and the credit shrinks by $50 per $1,000 of income above $200,000, or $400,000 for joint filers."),
+("Why do I owe money this year when I got a refund last year?", "Usually because less tax was withheld than you owed: a new job, a second job, a raise, freelance income or a W-4 change. Losing a credit, such as a child turning 17, also raises your tax."),
 ]))

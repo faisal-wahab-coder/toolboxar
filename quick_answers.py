@@ -144,4 +144,10 @@ QA = {
         "Multiply by the later year's CPI divided by the earlier year's. With US CPI-U annual averages of 172.2 in 2000 and 321.9 in 2025, $100 in 2000 buys the same as $186.93 in 2025. Prices rose 86.9% over those 25 years, an average of 2.53% a year."),
     "tip-calculator": ("How do I calculate a tip and split the bill?",
         "Multiply the bill by the tip percentage, add it to the bill, then divide by the number of people. Example: an 18% tip on $86.40 is $15.55, making $101.95 in total, or $33.99 each for three people once each share is rounded up to the cent."),
+    "tax-refund-calculator": ("How much will my tax refund be?",
+        "Your refund is the federal tax withheld from your pay minus the tax you owe after credits. Example for 2026: a married couple with $85,000 of wages, two children and $4,500 withheld owes $5,840 of tax, less a $4,400 child tax credit, so about $3,060 comes back."),
+    "split-pdf": ("How do I split a PDF into separate pages?",
+        "Add the PDF, then extract chosen pages into one new file, save each page range as its own PDF, or cut it every N pages. Type pages like 1-3, 5. Several results download together as a ZIP. The PDF is split in your browser and never uploaded."),
+    "pdf-to-jpg": ("How do I convert a PDF to JPG?",
+        "Add the PDF and each page becomes an image you can download one at a time or all together as a ZIP. Choose JPG or PNG and 72, 150 or 300 DPI: at 150 DPI a US Letter page becomes 1275 × 1650 pixels. Nothing is uploaded."),
 }
