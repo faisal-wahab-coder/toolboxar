@@ -150,4 +150,10 @@ QA = {
         "Add the PDF, then extract chosen pages into one new file, save each page range as its own PDF, or cut it every N pages. Type pages like 1-3, 5. Several results download together as a ZIP. The PDF is split in your browser and never uploaded."),
     "pdf-to-jpg": ("How do I convert a PDF to JPG?",
         "Add the PDF and each page becomes an image you can download one at a time or all together as a ZIP. Choose JPG or PNG and 72, 150 or 300 DPI: at 150 DPI a US Letter page becomes 1275 × 1650 pixels. Nothing is uploaded."),
+    "crop-image": ("How do I crop an image to an exact size?",
+        "Add the image, pick an aspect ratio or Free, then drag the box or type its left, top, width and height in pixels. Example: a 1:1 crop of a 4000 × 3000 photo gives the largest centred square, 3000 × 3000 px, starting 500 px from the left. Nothing is uploaded."),
+    "rotate-image": ("How do I rotate an image?",
+        "Add one or more images, choose 90° clockwise, 180°, 90° counter-clockwise or a custom angle, add a flip if needed, and click Rotate images. A quarter turn swaps width and height, so a 4000 × 3000 photo becomes 3000 × 4000 px. Images are rotated in your browser, never uploaded."),
+    "sign-pdf": ("How do I sign a PDF online for free?",
+        "Add the PDF, then type, draw or upload your signature and click Add signature. Drag it onto the signature line, add the date or your printed name if needed, and download the signed copy. The file is signed in your browser, so it is never uploaded, and there's no watermark."),
 }

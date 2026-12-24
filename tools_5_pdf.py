@@ -20,7 +20,7 @@ title="JPG to PDF Converter — Combine Images into One PDF (Free) | Toolboxar",
 meta="Convert JPG, PNG and WebP images to PDF. Reorder pages, choose A4 or Letter size and margins, and download one PDF — all in your browser with no upload.",
 h1="JPG to PDF Converter",
 sub="Turn photos and scans into a single, neatly laid-out PDF.",
-related=["merge-pdf", "compress-pdf", "image-compressor", "heic-to-jpg", "split-pdf", "pdf-to-jpg"],
+related=["merge-pdf", "compress-pdf", "sign-pdf", "image-compressor", "split-pdf", "pdf-to-jpg"],
 libs=[PDFLIB],
 ui='''<div class="drop" id="drop"><b>Drop JPG / PNG images</b><span>or click to choose · reorder below</span></div><input type="file" id="file" accept="image/*" multiple hidden><div class="files" id="files"></div>''' +
    fields(select("size", "Page size", [("fit", "Fit to image"), ("a4", "A4"), ("letter", "US Letter")], "a4"),
@@ -61,7 +61,7 @@ title="Merge PDF — Combine PDF Files Online Free (No Upload) | Toolboxar",
 meta="Merge multiple PDF files into one document. Drag to reorder and download instantly. Runs in your browser — files are never uploaded.",
 h1="Merge PDF Files",
 sub="Combine several PDFs into one document in the order you choose.",
-related=["jpg-to-pdf", "compress-pdf", "image-compressor", "word-counter", "split-pdf", "pdf-to-jpg"],
+related=["jpg-to-pdf", "compress-pdf", "sign-pdf", "split-pdf", "pdf-to-jpg", "image-compressor"],
 libs=[PDFLIB],
 ui='''<div class="drop" id="drop"><b>Drop PDF files here</b><span>or click to choose · reorder below</span></div><input type="file" id="file" accept="application/pdf,.pdf" multiple hidden><div class="files" id="files"></div>''' + buttons(btn("go", "Merge PDFs")) + RESULT,
 js=LIST_JS + """
@@ -96,7 +96,7 @@ title="Compress PDF — Reduce PDF File Size Online Free | Toolboxar",
 meta="Make PDF files smaller for email and upload limits. Choose a compression level and compress PDFs privately in your browser — no upload required.",
 h1="Compress PDF",
 sub="Shrink large PDFs — ideal for scanned documents that exceed email or upload limits.",
-related=["merge-pdf", "jpg-to-pdf", "image-compressor", "image-resizer", "split-pdf", "pdf-to-jpg"],
+related=["merge-pdf", "jpg-to-pdf", "image-compressor", "sign-pdf", "split-pdf", "pdf-to-jpg"],
 libs=[PDFLIB, PDFJS],
 ui='''<div class="drop" id="drop"><b>Drop a PDF to compress</b><span>or click to choose a file</span></div><input type="file" id="file" accept="application/pdf,.pdf" hidden>''' +
    fields(select("lvl", "Compression", [("150|0.7", "Recommended (150 DPI)"), ("110|0.55", "Strong (110 DPI)"), ("80|0.45", "Extreme (80 DPI, smallest)"), ("200|0.8", "Light (200 DPI, best quality)")], "150|0.7")) + RESULT,
@@ -140,7 +140,7 @@ title="Split PDF: Extract or Separate Pages Free (No Upload)",
 meta="Split a PDF into single pages, page ranges or equal parts, or extract chosen pages into a new PDF. Free, no sign-up, and your file never leaves your device.",
 h1="Split PDF",
 sub="Pull out the pages you need, or cut a long PDF into smaller files.",
-related=["merge-pdf", "pdf-to-jpg", "compress-pdf", "jpg-to-pdf", "word-counter"],
+related=["merge-pdf", "pdf-to-jpg", "compress-pdf", "jpg-to-pdf", "sign-pdf", "word-counter"],
 libs=[PDFLIB] + ZIPLIBS,
 ui='''<div class="drop" id="drop"><b>Drop a PDF to split</b><span>or click to choose a file</span></div><input type="file" id="file" accept="application/pdf,.pdf" hidden><div class="files" id="files"></div>''' +
    fields(select("mode", "How to split", [("extract", "Extract pages into one PDF"), ("ranges", "One PDF per page range"), ("every", "Split every N pages"), ("all", "Every page as its own PDF")], "extract"),
@@ -298,4 +298,163 @@ faq=[
 ("What DPI should I use for PDF to JPG?", "150 DPI suits screens, uploads and slides: a US Letter page becomes 1275 × 1650 pixels. Use 300 DPI for printing or tiny text, and 72 DPI for small previews."),
 ("Is the conversion free and private?", "Yes. There's no sign-up, watermark or page limit, and the PDF is converted in your browser, so it never leaves your device."),
 ("Can I convert the JPG images back to a PDF?", "Yes. Use the JPG to PDF tool to combine images into a single PDF, in whatever order you like."),
+]))
+
+# ---------------------------------------------------------------- Sign PDF
+TOOLS.append(dict(
+slug="sign-pdf", cat="pdf", icon="✍️", name="Sign PDF",
+short="Type, draw or upload your signature and place it on any page of a PDF.",
+keywords=["add signature to pdf", "esign pdf", "electronic signature", "sign a document online", "fill and sign pdf", "add date to pdf"],
+title="Sign PDF Online Free: Add a Signature, No Upload",
+meta="Sign a PDF in your browser: type, draw or upload your signature, drag it into place, add the date or printed name, and download. Free, no sign-up, no upload.",
+h1="Sign PDF",
+sub="Add your signature, the date and your printed name to a PDF, then download the signed copy.",
+related=["merge-pdf", "split-pdf", "jpg-to-pdf", "compress-pdf", "pdf-to-jpg"],
+libs=[PDFLIB, PDFJS],
+ui='''<style>.sp-step{margin:22px 0 10px;font-weight:700}.sp-step:first-child{margin-top:0}.sp-pane[hidden]{display:none}
+#pad{display:block;width:100%;max-width:600px;aspect-ratio:3/1;height:auto;background:#fff;border:2px dashed var(--line);border-radius:14px;touch-action:none;cursor:crosshair}
+.sp-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 10px}.sp-nav span{color:var(--muted);font-size:.9rem}
+.sp-wrap{max-width:100%;overflow:hidden}.sp-sheet{position:relative;width:fit-content;max-width:100%;margin:0 auto;box-shadow:0 2px 14px rgba(0,0,0,.18);touch-action:none;user-select:none;-webkit-user-select:none}.sp-sheet[hidden]{display:none}
+.sp-sheet canvas{display:block;max-width:100%}.sp-layer{position:absolute;inset:0}
+.sp-item{position:absolute;outline:2px dashed #65a30d;cursor:move;touch-action:none}.sp-item img{width:100%;height:100%;display:block;pointer-events:none}
+.sp-item i{position:absolute;right:-10px;bottom:-10px;width:20px;height:20px;background:#a3e635;border:2px solid #111;border-radius:5px;cursor:nwse-resize}
+.sp-item b{position:absolute;right:-10px;top:-12px;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font:700 14px/22px sans-serif;text-align:center;cursor:pointer}</style>
+<p class="sp-step">1. Add your PDF</p>
+<div class="drop" id="drop"><b>Drop a PDF to sign</b><span>or click to choose a file · stays on your device</span></div><input type="file" id="file" accept="application/pdf,.pdf" hidden>
+<div class="btns" style="margin-top:10px">''' + btn("sample", "Try a sample PDF", True) + '''</div>
+<p class="sp-step">2. Make your signature</p>''' +
+   fields(select("smode", "Create it by", [("type", "Typing your name"), ("draw", "Drawing it"), ("upload", "Uploading a photo of it")], "type"),
+          select("ink", "Ink colour", [("#111111", "Black"), ("#1d3a8a", "Blue")], "#111111")) +
+   '<div class="sp-pane" id="p-type">' + fields(field("name", "Your name", "Alex Morgan", type="text"),
+          select("font", "Signature style", [("dancing", "Flowing"), ("vibes", "Elegant"), ("caveat", "Handwritten")], "dancing")) + '</div>' +
+   '<div class="sp-pane" id="p-draw" hidden><canvas id="pad" width="1200" height="400" aria-label="Signature drawing pad"></canvas><div class="btns" style="margin-top:8px">' + btn("padclear", "Clear drawing", True) + '</div></div>' +
+   '<div class="sp-pane" id="p-upload" hidden>' + fields('<div class="field"><label for="sigfile">Signature image</label><input id="sigfile" type="file" accept="image/*"><small>A photo or scan of your signature on white paper.</small></div>',
+          select("white", "Remove white background", [("yes", "Yes"), ("no", "No")], "yes")) + '</div>' +
+   '<p class="sp-step">3. Place it on the page</p>' +
+   fields(field("sdate", "Date", "", type="date"),
+          select("dfmt", "Date format", [("us", "December 24, 2026"), ("uk", "24 December 2026"), ("mdy", "12/24/2026"), ("dmy", "24/12/2026"), ("iso", "2026-12-24")], "us"),
+          field("txt", "Text (optional)", "", type="text", attrs='placeholder="Printed name, initials, title…"')) +
+   buttons(btn("addsig", "Add signature"), btn("adddate", "Add date", True), btn("addtxt", "Add text", True)) +
+   '''<div class="sp-nav"><button class="btn ghost" id="prev" type="button" aria-label="Previous page">‹</button><span id="pnum">No PDF yet</span><button class="btn ghost" id="next" type="button" aria-label="Next page">›</button><span>Drag items to move them; drag the lime corner to resize; × removes.</span></div>
+<div class="sp-wrap" id="wrap"><div class="sp-sheet" id="sheet" hidden><canvas id="pcv"></canvas><div class="sp-layer" id="layer"></div></div></div>
+<p class="sp-step">4. Download</p>''' + buttons(btn("go", "Download signed PDF")) + RESULT,
+js="""
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+var bytes=null,pdf=null,fname='document',pg=1,items=[],sizes={},task=null,inked=false,drawing=false,last=null,upImg=null,seq=0;
+var FONTS={dancing:['Toolboxar Dancing','dancing-script'],vibes:['Toolboxar Vibes','great-vibes'],caveat:['Toolboxar Caveat','caveat']};
+function fontReady(k){var f=FONTS[k];if(!f.p)f.p=new FontFace(f[0],'url(/assets/fonts/'+f[1]+'.woff2)').load().then(function(x){document.fonts.add(x);return '"'+f[0]+'", cursive'},function(){return 'cursive'});return f.p}
+function ink(){return TBX.$('ink').value}
+function trim(c,padding){var x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height).data,minX=c.width,minY=c.height,maxX=-1,maxY=-1;
+ for(var y=0;y<c.height;y++)for(var i=0;i<c.width;i++)if(d[(y*c.width+i)*4+3]>8){if(i<minX)minX=i;if(i>maxX)maxX=i;if(y<minY)minY=y;if(y>maxY)maxY=y}
+ if(maxX<0)return null;var p=padding||6,w=maxX-minX+1+2*p,h=maxY-minY+1+2*p,o=document.createElement('canvas');o.width=w;o.height=h;o.getContext('2d').drawImage(c,minX-p,minY-p,w,h,0,0,w,h);return o}
+function textCanvas(text,font,size){var c=document.createElement('canvas'),x=c.getContext('2d');x.font=size+'px '+font;var w=Math.ceil(x.measureText(text).width)+size;c.width=w;c.height=Math.ceil(size*1.8);
+ x=c.getContext('2d');x.font=size+'px '+font;x.fillStyle=ink();x.textBaseline='middle';x.fillText(text,size/2,c.height/2);return trim(c,4)}
+async function signature(){var m=TBX.$('smode').value;
+ if(m==='type'){var n=TBX.$('name').value.trim();if(!n)throw new Error('Type your name first.');return textCanvas(n,await fontReady(TBX.$('font').value),140)}
+ if(m==='draw'){if(!inked)throw new Error('Draw your signature in the box first.');var t=trim(TBX.$('pad'),8);if(!t)throw new Error('Draw your signature in the box first.');return t}
+ if(!upImg)throw new Error('Choose a photo of your signature first.');var k=Math.min(1,1400/upImg.naturalWidth),c=document.createElement('canvas');c.width=Math.round(upImg.naturalWidth*k);c.height=Math.round(upImg.naturalHeight*k);
+ var x=c.getContext('2d');x.drawImage(upImg,0,0,c.width,c.height);if(TBX.$('white').value==='yes'){var im=x.getImageData(0,0,c.width,c.height),d=im.data;
+  for(var i=0;i<d.length;i+=4){var l=(d[i]+d[i+1]+d[i+2])/3;if(l>215)d[i+3]=0;else if(l>150)d[i+3]=Math.round(d[i+3]*(215-l)/65)}x.putImageData(im,0,0)}
+ return trim(c,6)||c}
+function dateText(){var v=TBX.$('sdate').value,p=v.split('-'),y=+p[0],m=+p[1],d=+p[2],M=['January','February','March','April','May','June','July','August','September','October','November','December'][m-1],z=function(n){return (n<10?'0':'')+n};
+ return {us:M+' '+d+', '+y,uk:d+' '+M+' '+y,mdy:z(m)+'/'+z(d)+'/'+y,dmy:z(d)+'/'+z(m)+'/'+y,iso:v}[TBX.$('dfmt').value]}
+(function(){var t=new Date();TBX.$('sdate').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')})();
+function panes(){var m=TBX.$('smode').value;['type','draw','upload'].forEach(function(k){TBX.$('p-'+k).hidden=k!==m})}
+TBX.$('smode').onchange=panes;panes();
+var pad=TBX.$('pad'),px=pad.getContext('2d');px.lineWidth=7;px.lineCap='round';px.lineJoin='round';
+function pt(e){var r=pad.getBoundingClientRect();return [(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]}
+pad.addEventListener('pointerdown',function(e){e.preventDefault();pad.setPointerCapture(e.pointerId);drawing=true;last=pt(e);px.fillStyle=ink();px.beginPath();px.arc(last[0],last[1],3.5,0,7);px.fill();inked=true});
+pad.addEventListener('pointermove',function(e){if(!drawing)return;var p=pt(e);px.strokeStyle=ink();px.beginPath();px.moveTo(last[0],last[1]);px.lineTo(p[0],p[1]);px.stroke();last=p});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){pad.addEventListener(ev,function(){drawing=false})});
+TBX.$('padclear').onclick=function(){px.clearRect(0,0,pad.width,pad.height);inked=false};
+TBX.$('sigfile').onchange=async function(){var f=this.files[0];if(!f)return;try{upImg=await TBX.loadImage(f)}catch(e){upImg=null;TBX.$('out').innerHTML='<span class="err">That file could not be opened as an image. Use a JPG or PNG photo of your signature.</span>'}};
+async function openPdf(data,name){var o=TBX.$('out');o.innerHTML='Reading PDF…';
+ try{await PDFLib.PDFDocument.load(data.slice(0))}catch(e){o.innerHTML='<span class="err">'+(/encrypt/i.test(e.message)?'This PDF is password-protected or locked against changes, so it can\\'t be signed here. Remove the protection with the app that made it, then try again.':'Could not open this PDF: '+TBX.esc(e.message))+'</span>';return}
+ try{pdf=await pdfjsLib.getDocument({data:data.slice(0)}).promise}catch(e){o.innerHTML='<span class="err">Could not open this PDF: '+TBX.esc(e.message)+'</span>';return}
+ bytes=data;fname=name.replace(/[.]pdf$/i,'')||'document';items=[];sizes={};pg=1;o.innerHTML='';TBX.$('sheet').hidden=false;await show()}
+TBX.dropzone(TBX.$('drop'),TBX.$('file'),async function(fs){var f=fs.filter(function(f){return /pdf$/i.test(f.name)||f.type==='application/pdf'})[0];if(!f){TBX.$('out').innerHTML='<span class="err">Choose a PDF file.</span>';return}openPdf(new Uint8Array(await f.arrayBuffer()),f.name)});
+TBX.$('sample').onclick=async function(){var d=await PDFLib.PDFDocument.create(),p=d.addPage([612,792]),f=await d.embedFont(PDFLib.StandardFonts.Helvetica),b=await d.embedFont(PDFLib.StandardFonts.HelveticaBold),k=PDFLib.rgb(0.1,0.1,0.1);
+ p.drawText('Sample agreement',{x:72,y:700,size:24,font:b,color:k});
+ ['This is a sample document for trying the Sign PDF tool.','Add your signature, the date and your printed name below,','then download the signed copy. Nothing is uploaded.'].forEach(function(t,i){p.drawText(t,{x:72,y:650-i*20,size:12,font:f,color:k})});
+ p.drawLine({start:{x:72,y:212},end:{x:330,y:212},thickness:1,color:k});p.drawText('Signature',{x:72,y:198,size:10,font:f,color:k});
+ p.drawLine({start:{x:72,y:164},end:{x:330,y:164},thickness:1,color:k});p.drawText('Date',{x:72,y:150,size:10,font:f,color:k});
+ openPdf(await d.save(),'sample-agreement.pdf')};
+async function show(){if(!pdf)return;var p=await pdf.getPage(pg),v1=p.getViewport({scale:1}),cw=Math.min(TBX.$('wrap').clientWidth||600,820),s=cw/v1.width,dpr=Math.min(window.devicePixelRatio||1,2),vp=p.getViewport({scale:s*dpr}),c=TBX.$('pcv');
+ if(task){task.cancel();try{await task.promise}catch(e){}}
+ c.width=Math.round(vp.width);c.height=Math.round(vp.height);c.style.width=Math.round(v1.width*s)+'px';c.style.height=Math.round(v1.height*s)+'px';var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+ task=p.render({canvasContext:x,viewport:vp});try{await task.promise}catch(e){}task=null;sizes[pg]={w:v1.width,h:v1.height};
+ TBX.$('pnum').textContent='Page '+pg+' of '+pdf.numPages;TBX.$('prev').disabled=pg<=1;TBX.$('next').disabled=pg>=pdf.numPages;layout()}
+function layout(){var L=TBX.$('layer');L.innerHTML='';items.filter(function(it){return it.page===pg}).forEach(function(it){var e=document.createElement('div');e.className='sp-item';
+ e.innerHTML='<img alt="'+(it.kind==='sig'?'Your signature':'Added text')+'" src="'+it.url+'"><i></i><b role="button" aria-label="Remove">×</b>';place(e,it);
+ e.querySelector('b').addEventListener('pointerdown',function(ev){ev.stopPropagation();items=items.filter(function(z){return z!==it});layout()});
+ e.addEventListener('pointerdown',function(ev){ev.preventDefault();e.setPointerCapture(ev.pointerId);var rs=ev.target.tagName==='I',sx=ev.clientX,sy=ev.clientY,c={fx:it.fx,fy:it.fy,fw:it.fw,fh:it.fh},LW=L.clientWidth,LH=L.clientHeight,ar=sizes[pg].w/sizes[pg].h;
+  function mv(m){var dx=(m.clientX-sx)/LW,dy=(m.clientY-sy)/LH;if(rs){it.fw=Math.min(Math.max(0.03,c.fw+dx),1-it.fx);it.fh=it.fw*ar/it.ar;if(it.fy+it.fh>1){it.fh=1-it.fy;it.fw=it.fh*it.ar/ar}}
+   else{it.fx=Math.min(Math.max(0,c.fx+dx),1-it.fw);it.fy=Math.min(Math.max(0,c.fy+dy),1-it.fh)}place(e,it)}
+  function up(){e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up);e.removeEventListener('pointercancel',up)}
+  e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up)});L.appendChild(e)})}
+function place(e,it){e.style.left=it.fx*100+'%';e.style.top=it.fy*100+'%';e.style.width=it.fw*100+'%';e.style.height=it.fh*100+'%'}
+function addItem(c,kind,fw){var o=TBX.$('out');if(!pdf){o.innerHTML='Add a PDF first, or try the sample PDF.';return}var ar=sizes[pg].w/sizes[pg].h,iar=c.width/c.height,fh=fw*ar/iar,cap=kind==='sig'?0.12:0.04;
+ if(fh>cap){fh=cap;fw=fh*iar/ar}var n=items.filter(function(i){return i.page===pg}).length;
+ items.push({id:++seq,page:pg,kind:kind,url:c.toDataURL('image/png'),ar:iar,fw:fw,fh:fh,fx:Math.max(0.03,Math.min(0.12+n*0.03,1-fw)),fy:Math.max(0.03,Math.min(0.68+n*0.09,0.97-fh))});o.innerHTML='';layout()}
+TBX.$('addsig').onclick=async function(){try{addItem(await signature(),'sig',0.3)}catch(e){TBX.$('out').innerHTML='<span class="err">'+TBX.esc(e.message)+'</span>'}};
+TBX.$('adddate').onclick=function(){if(!TBX.$('sdate').value){TBX.$('out').innerHTML='<span class="err">Choose a date first.</span>';return}addItem(textCanvas(dateText(),'Arial, Helvetica, sans-serif',72),'text',0.25)};
+TBX.$('addtxt').onclick=function(){var t=TBX.$('txt').value.trim();if(!t){TBX.$('out').innerHTML='<span class="err">Type the text to add, such as your printed name.</span>';return}addItem(textCanvas(t,'Arial, Helvetica, sans-serif',72),'text',Math.min(0.6,0.022*t.length+0.02))};
+TBX.$('prev').onclick=function(){if(pdf&&pg>1){pg--;show()}};TBX.$('next').onclick=function(){if(pdf&&pg<pdf.numPages){pg++;show()}};
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(show,200)});
+TBX.$('go').onclick=async function(){var o=TBX.$('out');if(!pdf){o.innerHTML='Add a PDF first, or try the sample PDF.';return}if(!items.length){o.innerHTML='<span class="err">Add your signature to the page first (step 3).</span>';return}
+ var b=this;b.disabled=true;o.innerHTML='Signing…';
+ try{var doc=await PDFLib.PDFDocument.load(bytes.slice(0)),cache={},pagesUsed={};
+  for(var i=0;i<items.length;i++){var it=items[i],p=await pdf.getPage(it.page),v=p.getViewport({scale:1}),dw=it.fw*v.width,dh=it.fh*v.height,P=v.convertToPdfPoint(it.fx*v.width,it.fy*v.height+dh);
+   var img=cache[it.url]||(cache[it.url]=await doc.embedPng(it.url));doc.getPage(it.page-1).drawImage(img,{x:P[0],y:P[1],width:dw,height:dh,rotate:PDFLib.degrees(v.rotation)});pagesUsed[it.page]=1}
+  var out=await doc.save(),blob=new Blob([out],{type:'application/pdf'}),name=fname+'-signed.pdf',np=Object.keys(pagesUsed).length;TBX.download(blob,name);
+  o.innerHTML='<div>Signed PDF ready</div><div class="big">'+items.length+' item'+(items.length>1?'s':'')+' on '+np+' page'+(np>1?'s':'')+'</div><div class="note">Saved as '+TBX.esc(name)+' · '+TBX.size(blob.size)+'. Your download should start automatically; the original file is unchanged.</div><div class="btns" style="margin-top:14px"><button class="btn" id="dl" type="button" style="background:#a3e635;color:#111">Download signed PDF again</button></div>';
+  TBX.$('dl').onclick=function(){TBX.download(blob,name)}}
+ catch(e){o.innerHTML='<span class="err">Could not sign this PDF: '+TBX.esc(e.message)+'</span>'}b.disabled=false};
+fontReady('dancing');
+""",
+content="""
+<h2>How to sign a PDF</h2>
+<ol>
+<li><b>Add your PDF.</b> Drop it onto the box or click to choose it. The first page appears below. Use the arrows to move between pages.</li>
+<li><b>Make your signature.</b> Type your name and pick a style, draw it with your finger or mouse, or upload a photo of your signature on white paper.</li>
+<li><b>Place it.</b> Go to the right page and click <b>Add signature</b>. Drag it onto the signature line and drag the lime corner to make it bigger or smaller. Add the date and your printed name the same way. The × removes an item.</li>
+<li><b>Download.</b> Click <b>Download signed PDF</b>. You get a new file ending in <i>-signed.pdf</i>; your original stays as it was.</li>
+</ol>
+<p>Everything happens in your browser: the page is shown with Mozilla's PDF.js and the signed copy is written with the open-source pdf-lib library. Your contract, lease or form is never uploaded, and there's no account, watermark or page limit.</p>
+
+<h2>Three ways to create a signature</h2>
+<ul>
+<li><b>Type</b> your name and choose a flowing, elegant or handwritten style. Quick, and always neat.</li>
+<li><b>Draw</b> it in the box. On a phone or tablet this is closest to your real signature. Draw it large: it is trimmed and scaled down when you place it, so it stays smooth.</li>
+<li><b>Upload</b> a photo or scan of your signature on plain white paper. With <b>Remove white background</b> on, the paper becomes transparent, so only the ink shows on the document. Good, even light and dark ink give the cleanest result.</li>
+</ul>
+<p>Black is the usual choice. Some offices prefer blue, because it makes a printed original easy to tell apart from a photocopy.</p>
+
+<h2>Worked example</h2>
+<p>Click <b>Try a sample PDF</b> to load a one-page US Letter agreement (8.5 × 11 inches, 612 × 792 points). With the name <i>Alex Morgan</i> typed in, click <b>Add signature</b>: it lands in the lower part of the page at 30% of the page width, which is 183.6 points, about 2.55 inches or 6.5 cm wide. It sits on the signature line; click <b>Add date</b> and the date appears on the line below it. On your own documents, drag each item onto the right line. Click <b>Download signed PDF</b> and you get <i>sample-agreement-signed.pdf</i>, with “2 items on 1 page” shown in the result. On an A4 page (595 × 842 points), the same signature starts about 6.3 cm wide.</p>
+
+<h2>Is a signature added this way legally valid?</h2>
+<p>For most everyday documents, yes. In the United States, the federal ESIGN Act and the Uniform Electronic Transactions Act (UETA), adopted by almost every state, say a signature or contract can't be refused legal effect just because it is electronic. In the European Union, the eIDAS regulation says the same about simple electronic signatures, and many other countries have similar laws. What matters in practice is that the signer meant to sign, agreed to do business electronically and that a copy of the signed record is kept.</p>
+<p>There are exceptions. Wills, some family-law and court papers, notarised documents and certain official forms may need ink on paper, a witness, or a stronger certificate-based digital signature. Banks, governments and employers can also set their own rules. If the document is important and you are unsure, ask the person or office that sent it. This page is general information, not legal advice.</p>
+
+<h2>Electronic signature vs digital signature</h2>
+<p>This tool adds an <b>electronic signature</b>: an image of your signature placed on the page, the same thing you'd get by printing, signing and scanning, without the printer. A <b>digital signature</b> is different: it uses a certificate to seal the file, and PDF readers show a warning if anything changes after signing. Contracts that need a full audit trail, ID checks or certificate seals need a dedicated e-signature service or a digital ID. For forms, leases, permission slips, invoices and most agreements between people and small businesses, a placed signature is what's normally expected.</p>
+
+<h2>Tips</h2>
+<ul>
+<li><b>Several pages to sign or initial?</b> Move to each page and click Add signature again, or type your initials in the text box and add them to every page.</li>
+<li><b>Send one file back.</b> If you received several PDFs, join them first with <a href="/merge-pdf/">Merge PDF</a>, or keep only the signed pages with <a href="/split-pdf/">Split PDF</a>.</li>
+<li><b>Paper form?</b> Photograph it, turn the photos into a PDF with <a href="/jpg-to-pdf/">JPG to PDF</a>, then sign it here.</li>
+<li><b>Upload limit?</b> Shrink the signed file with <a href="/compress-pdf/">Compress PDF</a>, or save a page as an image with <a href="/pdf-to-jpg/">PDF to JPG</a>.</li>
+</ul>
+
+<h2>Limitations</h2>
+<p>Items are drawn on top of the page, so they don't fill in interactive form fields (type in those with your PDF reader first, then sign here). Password-protected or change-locked PDFs have to be unlocked by their owner before they can be signed. Signing doesn't add a certificate, a timestamp or an audit trail. Signing a PDF that already has a certificate-based digital signature will make readers report that the document changed after that signature.</p>
+""",
+faq=[
+("How do I add my signature to a PDF for free?", "Drop the PDF in, type, draw or upload your signature, click Add signature, drag it onto the line and click Download signed PDF. There's no sign-up, watermark or upload."),
+("Is an electronic signature on a PDF legally binding?", "For most everyday agreements, yes: US law (the ESIGN Act and UETA) and the EU's eIDAS rules don't let a signature be refused just because it's electronic. Wills, notarised papers and some official forms are exceptions."),
+("Can I sign a PDF on my phone?", "Yes. Open this page on your phone, choose Drawing it, sign with your finger, then place the signature on the page and download the signed PDF."),
+("Can I add the date and my printed name too?", "Yes. Pick the date and a format, click Add date, then type your printed name or initials in the text box and click Add text. Drag each one into place."),
+("Is my document uploaded to a server?", "No. The PDF is opened and signed inside your browser and never leaves your device."),
 ]))
