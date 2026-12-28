@@ -156,4 +156,10 @@ QA = {
         "Add one or more images, choose 90° clockwise, 180°, 90° counter-clockwise or a custom angle, add a flip if needed, and click Rotate images. A quarter turn swaps width and height, so a 4000 × 3000 photo becomes 3000 × 4000 px. Images are rotated in your browser, never uploaded."),
     "sign-pdf": ("How do I sign a PDF online for free?",
         "Add the PDF, then type, draw or upload your signature and click Add signature. Drag it onto the signature line, add the date or your printed name if needed, and download the signed copy. The file is signed in your browser, so it is never uploaded, and there's no watermark."),
+    "fraction-calculator": ("How do I add, subtract, multiply or divide fractions?",
+        "To add or subtract, rewrite both fractions over their least common denominator, then combine the numerators. To multiply, multiply tops and bottoms; to divide, flip the second fraction and multiply. Simplify at the end. Example: 1 1/2 + 2/3 = 9/6 + 4/6 = 13/6, which is 2 1/6."),
+    "standard-deviation-calculator": ("How do I calculate standard deviation?",
+        "Find the mean, subtract it from each value, square the differences and add them up. Divide by n − 1 for a sample or by N for a whole population, then take the square root. Example: 72, 85, 90, 66, 85, 78, 94, 70 have a mean of 80 and a sample SD of 10.07."),
+    "weighted-average-calculator": ("How do I calculate a weighted average?",
+        "Multiply each value by its weight, add the products and divide by the total of the weights. Example: scores of 92, 85, 78 and 88 weighted 20%, 15%, 25% and 40% give 8,585 ÷ 100 = 85.85, a little above the simple average of 85.75."),
 }

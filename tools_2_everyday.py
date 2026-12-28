@@ -11,7 +11,7 @@ title="Percentage Calculator — % of a Number, % Change & More | Toolboxar",
 meta="Free percentage calculator: find X% of Y, what percent X is of Y, percentage increase or decrease, and the price after a discount. Instant results with formulas.",
 h1="Percentage Calculator",
 sub="Four calculators in one — results update as you type.",
-related=["tip-calculator", "salary-to-hourly-calculator", "sales-tax-calculator", "grade-calculator", "gpa-calculator", "compound-interest-calculator", "currency-converter"],
+related=["tip-calculator", "fraction-calculator", "weighted-average-calculator", "sales-tax-calculator", "grade-calculator", "gpa-calculator", "salary-to-hourly-calculator", "currency-converter"],
 ui="""
 <h3 style="margin-top:0">What is X% of Y?</h3>
 <div class="row">What is <input id="a1" type="number" value="15" style="width:110px"> % of <input id="b1" type="number" value="200" style="width:140px"> = <b id="r1" class="pill"></b></div>
@@ -198,7 +198,7 @@ title="GPA Calculator — Semester & Cumulative GPA (4.0 Scale) | Toolboxar",
 meta="Free GPA calculator for high school and college. Enter letter grades and credit hours to get your semester GPA, then combine with past credits for a cumulative GPA.",
 h1="GPA Calculator",
 sub="Enter your classes, grades and credits to calculate your GPA on a 4.0 scale.",
-related=["grade-calculator", "percentage-calculator", "age-calculator", "date-difference-calculator"],
+related=["grade-calculator", "weighted-average-calculator", "percentage-calculator", "standard-deviation-calculator", "date-difference-calculator"],
 ui="""<div id="rows"></div><div class="btns"><button class="btn ghost" id="add" type="button">+ Add class</button></div>""" +
 fields(field("pg", "Current cumulative GPA (optional)", ""), field("pc", "Credits already completed (optional)", "")) + RESULT,
 js="""
@@ -241,7 +241,7 @@ title="Final Grade Calculator — What Do I Need on My Final? | Toolboxar",
 meta="Find the score you need on your final exam to reach your target course grade, based on your current grade and the final's weight. Plus a weighted grade calculator.",
 h1="Final Grade Calculator",
 sub="Find out exactly what you need on the final exam to get the grade you want.",
-related=["gpa-calculator", "percentage-calculator", "date-difference-calculator", "age-calculator"],
+related=["gpa-calculator", "weighted-average-calculator", "percentage-calculator", "standard-deviation-calculator", "date-difference-calculator"],
 ui=fields(field("cur", "Current grade (%)", "84"), field("want", "Grade you want (%)", "90"), field("w", "Final exam weight (%)", "25")) + RESULT,
 js="""
 function calc(){var c=TBX.num('cur'),t=TBX.num('want'),w=TBX.num('w')/100;
@@ -368,4 +368,313 @@ faq=[
 ("Should I tip on the amount before or after tax?", "Either is common. Tipping on the pre-tax amount is a little cheaper and is often considered correct, since tax isn't part of the service. Enter the tax from the receipt to tip on the pre-tax amount."),
 ("How do I split a bill with a tip?", "Add the tip to the bill, then divide the total by the number of people. Round each share up to the cent, or to the next dollar if you want even payments, so the group doesn't come up short."),
 ("What if a service charge is already on the bill?", "A service charge usually replaces a tip, though some people add a little extra for great service. Check the receipt so you don't tip twice."),
+]))
+
+# ---------------------------------------------------------------- Fraction calculator
+TOOLS.append(dict(
+slug="fraction-calculator", cat="everyday", icon="➗", name="Fraction Calculator",
+short="Add, subtract, multiply and divide fractions and mixed numbers, with steps.",
+keywords=["fractions", "mixed numbers", "simplify fraction", "add fractions", "divide fractions", "lowest terms", "improper fraction"],
+title="Fraction Calculator: Add, Subtract, Multiply, Divide",
+meta="Add, subtract, multiply or divide fractions and mixed numbers. Get the answer in lowest terms, as a mixed number and a decimal, with every step shown.",
+h1="Fraction Calculator",
+sub="Fractions and mixed numbers, answered in lowest terms with the working shown.",
+related=["percentage-calculator", "weighted-average-calculator", "standard-deviation-calculator", "unit-converter", "grade-calculator"],
+ui=fields(
+    field("a", "First fraction", "1 1/2", type="text", hint="Like 3/4, 1 1/2, -5/8, 2 or 0.25", attrs='inputmode="text" autocomplete="off"'),
+    select("op", "Operation", [("+", "+ Add"), ("-", "− Subtract"), ("*", "× Multiply"), ("/", "÷ Divide")], "+"),
+    field("b", "Second fraction", "2/3", type="text", hint="A space separates the whole number: 2 3/4", attrs='inputmode="text" autocomplete="off"'),
+) + buttons(btn("go", "Calculate"), btn("cp", "Copy answer", ghost=True)) + RESULT,
+js="""
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function lcm(a,b){return Math.abs(a/gcd(a,b)*b)}
+function parse(s){
+ s=String(s).trim().replace(/\\s+/g,' ').replace(/[\\u2212\\u2013]/g,'-');if(!s)return null;var m;
+ if((m=s.match(/^(-)?(\\d+) (\\d+)\\/(\\d+)$/))){var d=+m[4];if(!d)return 'z';var n=+m[2]*d+(+m[3]);return [m[1]?-n:n,d,s]}
+ if((m=s.match(/^(-?\\d+)\\/(-?\\d+)$/))){var n2=+m[1],d2=+m[2];if(!d2)return 'z';if(d2<0){n2=-n2;d2=-d2}return [n2,d2,s]}
+ if((m=s.match(/^(-)?(\\d*)\\.(\\d{1,9})$/))){var p=Math.pow(10,m[3].length),n3=(+(m[2]||0))*p+(+m[3]);return [m[1]?-n3:n3,p,s]}
+ if(/^-?\\d+$/.test(s))return [+s,1,s];
+ return null}
+function F(n,d){return d===1?String(n):n+'/'+d}
+function mixed(n,d){if(d===1||Math.abs(n)<d)return F(n,d);var w=Math.trunc(n/d),r=Math.abs(n%d);return r?w+' '+r+'/'+d:String(w)}
+function dec(n,d){var x=n/d,t=d;while(t%2===0)t/=2;while(t%5===0)t/=5;var exact=t===1;
+ var s=exact?String(+x.toFixed(10)):TBX.fmt(x,6);return (exact?'':'≈ ')+s}
+var last='';
+function calc(){
+ var A=parse(TBX.$('a').value),B=parse(TBX.$('b').value),op=TBX.$('op').value,o=TBX.$('out');
+ if(A==='z'||B==='z'){o.innerHTML='<span class="err">A denominator cannot be 0.</span>';return}
+ if(!A||!B){o.innerHTML='<span class="err">Enter two fractions such as 3/4, 1 1/2, 5 or 0.25.</span>';return}
+ var a=A[0],b=A[1],c=B[0],d=B[1],n,den,st=[];
+ var imp=[];if(A[2]!==F(a,b))imp.push(TBX.esc(A[2])+' = '+F(a,b));if(B[2]!==F(c,d))imp.push(TBX.esc(B[2])+' = '+F(c,d));
+ if(imp.length)st.push('Write each number as a fraction: '+imp.join(', ')+'.');
+ if(op==='+'||op==='-'){
+  var L=lcm(b,d),ka=L/b,kc=L/d,sg=op==='+'?'+':'−';
+  if(b!==d)st.push('Find a common denominator: the least common multiple of '+b+' and '+d+' is '+L+'. So '+F(a,b)+' = '+(a*ka)+'/'+L+' and '+F(c,d)+' = '+(c*kc)+'/'+L+'.');
+  n=op==='+'?a*ka+c*kc:a*ka-c*kc;den=L;
+  st.push((op==='+'?'Add':'Subtract')+' the numerators: '+(a*ka)+'/'+L+' '+sg+' '+(c*kc)+'/'+L+' = '+n+'/'+L+'.');
+ }else if(op==='*'){
+  n=a*c;den=b*d;st.push('Multiply the numerators and the denominators: ('+a+' × '+c+') / ('+b+' × '+d+') = '+n+'/'+den+'.');
+ }else{
+  if(c===0){o.innerHTML='<span class="err">You cannot divide by 0.</span>';return}
+  var rc=c<0?-d:d,rd=Math.abs(c);
+  st.push('Dividing is multiplying by the reciprocal: flip '+F(c,d)+' to '+F(rc,rd)+'.');
+  n=a*rc;den=b*rd;st.push('Multiply: ('+a+' × '+rc+') / ('+b+' × '+rd+') = '+n+'/'+den+'.');
+ }
+ if(!Number.isSafeInteger(n)||!Number.isSafeInteger(den)){o.innerHTML='<span class="err">These numbers are too large to calculate exactly. Try smaller numerators and denominators.</span>';return}
+ var g=gcd(n,den),sn=n/g,sd=den/g;
+ if(g>1)st.push('Simplify: divide the top and bottom by their greatest common divisor, '+g+': '+n+'/'+den+' = '+F(sn,sd)+'.');
+ else if(den!==1)st.push(n+'/'+den+' is already in lowest terms.');
+ var mx=mixed(sn,sd);if(mx!==F(sn,sd))st.push('As a mixed number: '+F(sn,sd)+' = '+mx+'.');
+ last=F(sn,sd)+(mx!==F(sn,sd)?' = '+mx:'')+' ('+dec(sn,sd).replace('≈ ','≈')+')';
+ o.innerHTML='<div>Answer in lowest terms</div><div class="big">'+F(sn,sd)+'</div>'+
+ '<div class="stats"><div class="stat"><b>'+mx+'</b><span>Mixed number</span></div><div class="stat"><b>'+dec(sn,sd)+'</b><span>Decimal</span></div><div class="stat"><b>'+dec(sn*100,sd)+'%</b><span>Percent</span></div></div>'+
+ '<ol style="margin:12px 0 0 18px;line-height:1.6">'+st.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>';
+}
+['a','b'].forEach(function(id){TBX.$(id).addEventListener('input',calc)});TBX.$('op').addEventListener('change',calc);
+TBX.$('go').onclick=calc;TBX.$('cp').onclick=function(){if(last)TBX.copy(last)};calc();
+""",
+content="""
+<h2>How to use the fraction calculator</h2>
+<p>Type the first number, choose an operation and type the second number. The answer appears straight away in lowest terms, as a mixed number, as a decimal and as a percentage, with each step of the working underneath so you can follow it or copy it into homework.</p>
+<ul>
+<li><b>Simple fractions:</b> type them with a slash, like <code>3/4</code> or <code>-5/8</code>.</li>
+<li><b>Mixed numbers:</b> put a space between the whole number and the fraction, like <code>2 3/4</code>. A minus sign in front applies to the whole mixed number, so <code>-1 1/2</code> means −1.5.</li>
+<li><b>Whole numbers and decimals:</b> <code>5</code> or <code>0.375</code> work too. A decimal is turned into an exact fraction first, so 0.375 becomes 375/1000, which simplifies to 3/8.</li>
+</ul>
+<p>Use <b>Copy answer</b> to copy the result in the form "13/6 = 2 1/6 (≈2.166667)".</p>
+
+<h2>The rules the calculator follows</h2>
+<span class="formula">a/b + c/d = (a×d + c×b) / (b×d), using the least common denominator</span>
+<span class="formula">a/b × c/d = (a×c) / (b×d)</span>
+<span class="formula">a/b ÷ c/d = a/b × d/c</span>
+<ul>
+<li><b>Adding and subtracting:</b> fractions can only be added when they have the same denominator. The calculator finds the <b>least common denominator</b> (the least common multiple of the two denominators), rewrites both fractions over it, then adds or subtracts the numerators.</li>
+<li><b>Multiplying:</b> multiply the numerators together and the denominators together. No common denominator is needed.</li>
+<li><b>Dividing:</b> flip the second fraction (take its reciprocal) and multiply.</li>
+<li><b>Simplifying:</b> divide the numerator and denominator by their greatest common divisor (GCD). The result is in lowest terms when the GCD is 1.</li>
+<li><b>Mixed numbers:</b> an improper fraction such as 13/6 is split into the whole part (13 ÷ 6 = 2) and the remainder (1), giving 2 1/6.</li>
+</ul>
+
+<h2>Worked examples</h2>
+<p><b>Adding a mixed number and a fraction: 1 1/2 + 2/3</b></p>
+<ol>
+<li>Write 1 1/2 as an improper fraction: 1 × 2 + 1 = 3, so it is 3/2.</li>
+<li>The least common multiple of 2 and 3 is 6. So 3/2 = 9/6 and 2/3 = 4/6.</li>
+<li>Add the numerators: 9/6 + 4/6 = 13/6.</li>
+<li>13 and 6 share no common factor, so 13/6 is already in lowest terms.</li>
+<li>As a mixed number, 13/6 = <b>2 1/6</b>, about 2.166667.</li>
+</ol>
+<p><b>Dividing: 3/4 ÷ 2/5.</b> Flip 2/5 to 5/2 and multiply: (3 × 5) / (4 × 2) = 15/8 = <b>1 7/8</b>, exactly 1.875.</p>
+<p><b>Multiplying and simplifying: 2/3 × 9/10.</b> (2 × 9) / (3 × 10) = 18/30. The GCD of 18 and 30 is 6, so the answer is <b>3/5</b>, or 0.6.</p>
+
+<h2>Where fractions come up</h2>
+<ul>
+<li><b>Cooking:</b> doubling 3/4 cup gives 3/4 × 2 = 1 1/2 cups; halving 2/3 cup gives 1/3 cup.</li>
+<li><b>Building and DIY:</b> inch measurements on a tape are in halves, quarters, eighths and sixteenths. 5 3/8 in + 2 7/16 in = 7 13/16 in. To switch to centimetres, use the <a href="/unit-converter/">unit converter</a>.</li>
+<li><b>Homework:</b> the step list shows the same method teachers use, so you can check each line of your own working, not just the final answer.</li>
+<li><b>Percentages and ratios:</b> 3/8 is 37.5%. For other percentage questions, use the <a href="/percentage-calculator/">percentage calculator</a>.</li>
+</ul>
+
+<h2>Tips</h2>
+<ul>
+<li>When you multiply, you can cancel common factors before multiplying to keep numbers small: in 2/3 × 9/10, the 3 cancels into the 9 and the 2 into the 10, leaving 1/1 × 3/5.</li>
+<li>A fraction whose denominator only has the prime factors 2 and 5 (like 8, 20 or 25) ends as an exact decimal. Anything else, such as 1/3 or 1/6, repeats forever, which is why those decimals are shown with "≈".</li>
+<li>To compare two fractions, subtract one from the other: a positive answer means the first is bigger.</li>
+</ul>
+
+<h2>Limitations</h2>
+<p>The calculator works with exact whole-number numerators and denominators. Decimals are limited to 9 decimal places, and if a numerator or denominator grows beyond about nine quadrillion during the working, it shows a message instead of an inexact answer. It handles two numbers at a time: for a longer sum, calculate the first pair, then use the answer as the first fraction in the next step. Everything runs in your browser.</p>
+""",
+faq=[
+("What is 1 1/2 + 2/3?", "2 1/6, or 13/6 as an improper fraction (about 2.1667). Write 1 1/2 as 3/2, convert both to sixths (9/6 + 4/6) and add the numerators."),
+("How do you divide fractions?", "Flip the second fraction and multiply. For example, 3/4 ÷ 2/5 = 3/4 × 5/2 = 15/8, which is 1 7/8."),
+("How do I simplify a fraction?", "Divide the numerator and denominator by their greatest common divisor. 18/30 has a GCD of 6, so it simplifies to 3/5. To simplify a single fraction here, multiply it by 1."),
+("How do I enter a mixed number?", "Type the whole number, a space, then the fraction, for example 2 3/4. Put a minus sign in front for a negative mixed number: -2 3/4 means −2.75."),
+("Can I enter decimals?", "Yes. A decimal like 0.375 is changed into an exact fraction (375/1000 = 3/8) before the calculation, so the answer stays exact."),
+]))
+
+# ---------------------------------------------------------------- Standard deviation
+TOOLS.append(dict(
+slug="standard-deviation-calculator", cat="everyday", icon="📊", name="Standard Deviation Calculator",
+short="Sample and population standard deviation, variance and mean, with every step.",
+keywords=["standard deviation", "variance", "sample standard deviation", "population standard deviation", "mean", "statistics", "std dev", "sigma"],
+title="Standard Deviation Calculator (Sample & Population)",
+meta="Paste a list of numbers to get the sample and population standard deviation, variance, mean, median and standard error, with a step-by-step table.",
+h1="Standard Deviation Calculator",
+sub="Sample and population standard deviation, variance and mean, with the working shown.",
+related=["weighted-average-calculator", "percentage-calculator", "fraction-calculator", "grade-calculator", "gpa-calculator"],
+ui='<div class="field"><label for="d">Your numbers</label><textarea id="d" style="min-height:110px" placeholder="Separate with commas, spaces or new lines">72, 85, 90, 66, 85, 78, 94, 70</textarea><small>Paste a column from a spreadsheet or type them separated by commas, spaces or new lines.</small></div>' +
+fields(select("ty", "Your data is", [("s", "A sample (divide by n − 1)"), ("p", "The whole population (divide by N)")], "s"),
+       select("dp", "Decimal places", [("2", "2"), ("3", "3"), ("4", "4"), ("6", "6")], "4")) +
+buttons(btn("go", "Calculate"), btn("cp", "Copy results", ghost=True)) + RESULT,
+js="""
+var txt='';
+function calc(){
+ var raw=TBX.$('d').value.trim(),o=TBX.$('out'),dp=+TBX.$('dp').value,samp=TBX.$('ty').value==='s';
+ if(!raw){o.innerHTML='<span class="err">Enter at least two numbers.</span>';return}
+ var tk=raw.split(/[\\s,;]+/).filter(Boolean),x=[],bad=null;
+ tk.forEach(function(t){var v=Number(t.replace(/[\\u2212]/g,'-'));if(t===''||isNaN(v)){if(bad===null)bad=t}else x.push(v)});
+ if(bad!==null){o.innerHTML='<span class="err">"'+TBX.esc(bad.slice(0,20))+'" is not a number. Use only numbers, separated by commas, spaces or new lines.</span>';return}
+ var n=x.length;if(n<2){o.innerHTML='<span class="err">Enter at least two numbers.</span>';return}
+ var sum=x.reduce(function(a,b){return a+b},0),m=sum/n,ss=x.reduce(function(a,v){return a+(v-m)*(v-m)},0);
+ var vs=ss/(n-1),vp=ss/n,sds=Math.sqrt(vs),sdp=Math.sqrt(vp),srt=x.slice().sort(function(a,b){return a-b});
+ var med=n%2?srt[(n-1)/2]:(srt[n/2-1]+srt[n/2])/2,mn=srt[0],mxv=srt[n-1],se=sds/Math.sqrt(n),f=function(v){return TBX.fmt(v,dp)};
+ var sd=samp?sds:sdp,vv=samp?vs:vp,inn=x.filter(function(v){return v>=m-sd&&v<=m+sd}).length;
+ txt=['Count (n): '+n,'Sum: '+f(sum),'Mean: '+f(m),'Sample standard deviation (s): '+f(sds),'Sample variance: '+f(vs),'Population standard deviation (σ): '+f(sdp),'Population variance: '+f(vp),'Median: '+f(med),'Min: '+f(mn),'Max: '+f(mxv),'Range: '+f(mxv-mn),'Standard error of the mean: '+f(se)].join('\\n');
+ var h='<div>'+(samp?'Sample standard deviation (s)':'Population standard deviation (σ)')+'</div><div class="big">'+f(sd)+'</div>'+
+ '<div class="stats"><div class="stat"><b>'+f(m)+'</b><span>Mean</span></div><div class="stat"><b>'+f(vv)+'</b><span>'+(samp?'Sample':'Population')+' variance</span></div>'+
+ '<div class="stat"><b>'+f(samp?sdp:sds)+'</b><span>'+(samp?'Population SD (σ)':'Sample SD (s)')+'</span></div><div class="stat"><b>'+n+'</b><span>Count</span></div>'+
+ '<div class="stat"><b>'+f(sum)+'</b><span>Sum</span></div><div class="stat"><b>'+f(med)+'</b><span>Median</span></div>'+
+ '<div class="stat"><b>'+f(mn)+' – '+f(mxv)+'</b><span>Min – max (range '+f(mxv-mn)+')</span></div><div class="stat"><b>'+f(se)+'</b><span>Standard error of the mean</span></div></div>'+
+ '<div class="note">'+inn+' of '+n+' values ('+TBX.fmt(inn/n*100,1)+'%) lie within one standard deviation of the mean ('+f(m-sd)+' to '+f(m+sd)+').</div>';
+ var lim=Math.min(n,200),rows='';
+ for(var i=0;i<lim;i++){var dv=x[i]-m;rows+='<tr><td>'+(i+1)+'</td><td>'+f(x[i])+'</td><td>'+f(dv)+'</td><td>'+f(dv*dv)+'</td></tr>'}
+ h+='<div class="scroll" style="max-height:260px"><table class="tbl"><thead><tr><th>#</th><th>x</th><th>x − mean</th><th>(x − mean)²</th></tr></thead><tbody>'+rows+
+ '<tr><td><b>Σ</b></td><td><b>'+f(sum)+'</b></td><td><b>'+f(0)+'</b></td><td><b>'+f(ss)+'</b></td></tr></tbody></table></div>'+
+ (n>lim?'<div class="note">The table shows the first '+lim+' of '+n+' values; the results use all of them.</div>':'')+
+ '<div class="note">'+(samp?'s = √('+f(ss)+' ÷ ('+n+' − 1)) = √'+f(vs)+' = '+f(sds):'σ = √('+f(ss)+' ÷ '+n+') = √'+f(vp)+' = '+f(sdp))+'</div>';
+ o.innerHTML=h;
+}
+TBX.$('d').addEventListener('input',calc);['ty','dp'].forEach(function(id){TBX.$(id).addEventListener('change',calc)});
+TBX.$('go').onclick=calc;TBX.$('cp').onclick=function(){if(txt)TBX.copy(txt)};calc();
+""",
+content="""
+<h2>How to use the standard deviation calculator</h2>
+<p>Paste or type your numbers into the box. They can be separated by commas, spaces, semicolons or new lines, so you can copy a column straight from Excel or Google Sheets. Then choose whether your numbers are a <b>sample</b> or the <b>whole population</b>. The result updates as you type and shows both versions anyway, along with the mean, variance, median, range and standard error, and a table of every step.</p>
+
+<h2>Sample or population: which one do I need?</h2>
+<ul>
+<li><b>Population standard deviation (σ)</b> is for when your list contains <i>every</i> member of the group you care about: the marks of every student in one class, the sales of every day last month.</li>
+<li><b>Sample standard deviation (s)</b> is for when your list is a sample used to estimate a larger group: 50 customers surveyed out of thousands, 8 test parts out of a production run. This is the usual choice in research, lab work and statistics classes, and it is what Excel's <code>STDEV.S</code> and Google Sheets' <code>STDEV</code> return. <code>STDEV.P</code> gives the population version.</li>
+</ul>
+<p>The sample version divides by n − 1 instead of n (Bessel's correction). A sample tends to sit a little closer to its own mean than to the true population mean, so dividing by a slightly smaller number makes up for that. The difference matters for small lists and fades as the list grows.</p>
+
+<h2>Formulas</h2>
+<span class="formula">mean (x̄) = Σx ÷ n</span>
+<span class="formula">population σ = √( Σ(x − x̄)² ÷ N )</span>
+<span class="formula">sample s = √( Σ(x − x̄)² ÷ (n − 1) )</span>
+<span class="formula">standard error = s ÷ √n</span>
+<p>Variance is the same calculation without the square root. Standard deviation is in the same units as your data (points, dollars, centimetres), which is why it is easier to interpret than variance.</p>
+
+<h2>Worked example</h2>
+<p>Eight students score 72, 85, 90, 66, 85, 78, 94 and 70 on a test.</p>
+<ol>
+<li><b>Mean:</b> the sum is 640, so the mean is 640 ÷ 8 = <b>80</b>.</li>
+<li><b>Deviations from the mean:</b> −8, 5, 10, −14, 5, −2, 14, −10. They always add up to 0.</li>
+<li><b>Squared deviations:</b> 64, 25, 100, 196, 25, 4, 196, 100. Their sum is <b>710</b>.</li>
+<li><b>Sample variance:</b> 710 ÷ 7 = 101.4286, so the <b>sample standard deviation is 10.0712</b>.</li>
+<li><b>Population variance:</b> 710 ÷ 8 = 88.75, so the <b>population standard deviation is 9.4207</b>.</li>
+</ol>
+<p>The median is 81.5 (the average of 78 and 85), the range is 66 to 94, and the standard error of the mean is 10.0712 ÷ √8 = 3.5607. Six of the eight scores lie within one sample standard deviation of the mean (69.93 to 90.07); only 66 and 94 fall outside.</p>
+
+<h2>How to read the result</h2>
+<ul>
+<li>A <b>small</b> standard deviation means the values bunch closely around the mean; a <b>large</b> one means they are spread out. Two classes can both average 80 while one has an SD of 3 and the other 15.</li>
+<li>For data that roughly follows a bell curve, about <b>68%</b> of values fall within one standard deviation of the mean, about <b>95%</b> within two and about <b>99.7%</b> within three. The note under the result counts how many of your values really fall within one SD.</li>
+<li>The <b>standard error</b> describes how precisely the sample mean estimates the population mean. It shrinks as the sample grows: four times as many values halves it.</li>
+<li>To compare spread between data sets with different averages, divide the SD by the mean (the coefficient of variation). Here 10.07 ÷ 80 = 12.6%.</li>
+</ul>
+
+<h2>Tips</h2>
+<ul>
+<li>Check for typing mistakes first: one misplaced decimal point (850 instead of 85) can double the standard deviation.</li>
+<li>If some values count more than others, for example grades with different weights, a plain mean is the wrong average. Use the <a href="/weighted-average-calculator/">weighted average calculator</a>.</li>
+<li>Thousands separators are not supported because a comma also separates values: type 1250, not 1,250.</li>
+</ul>
+
+<h2>Limitations</h2>
+<p>This calculator describes a single list of numbers. It doesn't test hypotheses, build confidence intervals or handle grouped frequency tables (enter each value as many times as it occurs instead). The step table shows the first 200 values, but every value is used in the results. Calculations run in your browser and your numbers are never sent anywhere.</p>
+""",
+faq=[
+("What is the difference between sample and population standard deviation?", "Population SD (σ) divides the sum of squared deviations by N and is used when you have every value in the group. Sample SD (s) divides by n − 1 and is used when your values are a sample from a larger group. For 72, 85, 90, 66, 85, 78, 94, 70 they are 9.4207 and 10.0712."),
+("Which one does Excel use?", "STDEV.S (and the older STDEV) returns the sample standard deviation. STDEV.P returns the population standard deviation. Google Sheets' STDEV is also the sample version."),
+("Can standard deviation be negative?", "No. It is the square root of an average of squared numbers, so it is always zero or positive. It is zero only when every value is the same."),
+("What is a good standard deviation?", "There is no universal good value. It depends on the units and the mean. Compare it with the mean (the coefficient of variation) or with the SD of similar data sets."),
+("Why do I need at least two numbers?", "With one value there is no spread to measure, and the sample formula would divide by n − 1 = 0."),
+]))
+
+# ---------------------------------------------------------------- Weighted average
+TOOLS.append(dict(
+slug="weighted-average-calculator", cat="everyday", icon="⚖️", name="Weighted Average Calculator",
+short="Weighted mean of grades, prices or scores, with each item's share of the total.",
+keywords=["weighted mean", "weighted grade", "weighted average formula", "average cost", "weighted score", "sumproduct"],
+title="Weighted Average Calculator (Grades, Prices, Scores)",
+meta="Find the weighted average of grades, prices or scores. Enter each value and its weight, in percent, credits or units, and see each item's share.",
+h1="Weighted Average Calculator",
+sub="Enter values and their weights to get the weighted mean, with the working shown.",
+related=["grade-calculator", "gpa-calculator", "percentage-calculator", "standard-deviation-calculator", "fraction-calculator"],
+ui='<div id="rows"></div><div class="btns"><button class="btn ghost" id="add" type="button">+ Add row</button></div>' +
+buttons(btn("go", "Calculate"), btn("cp", "Copy result", ghost=True)) + RESULT,
+js="""
+function row(l,v,w){TBX.$('rows').insertAdjacentHTML('beforeend','<div class="wr" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin-bottom:8px">'+
+ '<div class="field"><label>Item</label><input type="text" value="'+TBX.esc(l)+'"></div><div class="field"><label>Value</label><input type="number" step="any" value="'+v+'"></div>'+
+ '<div class="field"><label>Weight</label><input type="number" step="any" min="0" value="'+w+'"></div><button class="btn ghost rm" type="button" aria-label="Remove row" style="padding:10px 12px">×</button></div>')}
+[['Homework',92,20],['Quizzes',85,15],['Midterm exam',78,25],['Final exam',88,40]].forEach(function(r){row(r[0],r[1],r[2])});
+TBX.$('add').onclick=function(){row('Item '+(document.querySelectorAll('.wr').length+1),'','');var r=document.querySelectorAll('.wr');r[r.length-1].querySelectorAll('input')[1].focus()};
+TBX.$('rows').addEventListener('click',function(e){var b=e.target.closest('.rm');if(!b)return;if(document.querySelectorAll('.wr').length>1){b.parentNode.remove();calc()}});
+var txt='';
+function calc(){
+ var o=TBX.$('out'),it=[],sw=0,sp=0,neg=false;
+ document.querySelectorAll('.wr').forEach(function(r){var i=r.querySelectorAll('input'),v=i[1].value.trim(),w=i[2].value.trim();if(v===''||w==='')return;
+  v=parseFloat(v);w=parseFloat(w);if(isNaN(v)||isNaN(w))return;if(w<0)neg=true;it.push([i[0].value||'Item',v,w]);sw+=w;sp+=v*w});
+ if(neg){o.innerHTML='<span class="err">Weights cannot be negative.</span>';return}
+ if(!it.length||sw===0){o.innerHTML='<span class="err">Enter at least one value with a weight above 0.</span>';return}
+ var wa=sp/sw,plain=it.reduce(function(a,x){return a+x[1]},0)/it.length;
+ txt='Weighted average: '+TBX.fmt(wa,4)+' (sum of value × weight '+TBX.fmt(sp,4)+' ÷ total weight '+TBX.fmt(sw,4)+')';
+ var rows=it.map(function(x){return '<tr><td>'+TBX.esc(x[0])+'</td><td>'+TBX.fmt(x[1],4)+'</td><td>'+TBX.fmt(x[2],4)+'</td><td>'+TBX.fmt(x[2]/sw*100,1)+'%</td><td>'+TBX.fmt(x[1]*x[2],4)+'</td><td>'+TBX.fmt(x[1]*x[2]/sw,4)+'</td></tr>'}).join('');
+ o.innerHTML='<div>Weighted average</div><div class="big">'+TBX.fmt(wa,2)+'</div>'+
+ '<div class="stats"><div class="stat"><b>'+TBX.fmt(sw,4)+'</b><span>Total weight</span></div><div class="stat"><b>'+TBX.fmt(sp,4)+'</b><span>Σ value × weight</span></div>'+
+ '<div class="stat"><b>'+TBX.fmt(plain,2)+'</b><span>Simple (unweighted) average</span></div><div class="stat"><b>'+it.length+'</b><span>Items counted</span></div></div>'+
+ '<div class="scroll" style="max-height:300px"><table class="tbl"><thead><tr><th>Item</th><th>Value</th><th>Weight</th><th>Share</th><th>Value × weight</th><th>Adds</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+ '<div class="note">'+TBX.fmt(sp,4)+' ÷ '+TBX.fmt(sw,4)+' = '+TBX.fmt(wa,4)+'. "Adds" is how much each item contributes to the weighted average.'+(Math.abs(sw-100)>1e-9&&it.length>1?' The weights don\\'t need to add up to 100: each is divided by the total weight.':'')+'</div>';
+}
+TBX.$('rows').addEventListener('input',calc);TBX.$('go').onclick=calc;TBX.$('cp').onclick=function(){if(txt)TBX.copy(txt)};calc();
+""",
+content="""
+<h2>How to use the weighted average calculator</h2>
+<p>Each row is one item: give it a name (optional), its <b>value</b> and its <b>weight</b>. The weight says how much that value counts. It can be a percentage of the final grade, a number of credits, a number of units bought, or any other count. Add as many rows as you need with <b>+ Add row</b> and remove one with ×. Rows with an empty value or weight are skipped.</p>
+<p>The result shows the weighted average, the total weight, the sum of value × weight, and a table with each item's share of the total weight and how many points it adds to the average. The simple average is shown next to it so you can see how much the weighting changes things.</p>
+
+<h2>The formula</h2>
+<span class="formula">Weighted average = Σ(value × weight) ÷ Σ weight</span>
+<p>Multiply each value by its weight, add those products, then divide by the sum of the weights. Because you divide by the total weight, the weights don't have to add up to 100 or to 1: weights of 2, 3 and 5 give exactly the same answer as 20%, 30% and 50%. In a spreadsheet the same calculation is <code>=SUMPRODUCT(values, weights)/SUM(weights)</code>.</p>
+
+<h2>Worked example: a course grade</h2>
+<p>A course counts homework for 20%, quizzes for 15%, the midterm for 25% and the final exam for 40%. A student scores 92, 85, 78 and 88.</p>
+<ul>
+<li>Homework: 92 × 20 = 1,840</li>
+<li>Quizzes: 85 × 15 = 1,275</li>
+<li>Midterm: 78 × 25 = 1,950</li>
+<li>Final exam: 88 × 40 = 3,520</li>
+</ul>
+<p>The products add up to 8,585 and the weights to 100, so the weighted average is 8,585 ÷ 100 = <b>85.85</b>. The simple average of the four scores is (92 + 85 + 78 + 88) ÷ 4 = 85.75. The weighted grade is a little higher because the strong final exam counts for the most. The final alone adds 35.2 points to the average.</p>
+<p>To find what you need on a final exam to reach a target grade, use the <a href="/grade-calculator/">final grade calculator</a>. For letter grades and credit hours, the <a href="/gpa-calculator/">GPA calculator</a> converts letters to grade points for you.</p>
+
+<h2>Other uses</h2>
+<ul>
+<li><b>Average purchase price:</b> you buy 10 shares at $50 and 30 shares at $40. The value is the price and the weight is the number of shares: (50 × 10 + 40 × 30) ÷ 40 = $42.50 a share, not the $45 a simple average would suggest.</li>
+<li><b>Average cost of inventory:</b> the same idea with units received at different prices.</li>
+<li><b>Scoring and decisions:</b> rate options on criteria that matter more or less (price 40%, quality 35%, delivery 25%) and compare their weighted scores.</li>
+<li><b>Survey and rating averages:</b> the value is the rating (1 to 5) and the weight is how many people gave it.</li>
+<li><b>Average interest rate</b> across several loans: the rate is the value and the balance is the weight.</li>
+</ul>
+
+<h2>Tips</h2>
+<ul>
+<li>If your course gives category weights but you have several scores in a category, average each category first, then enter the category averages with their weights.</li>
+<li>If a category hasn't been graded yet, leave it out. The calculator divides by the weights you entered, so the result is your current standing on the work done so far.</li>
+<li>Weights must be zero or positive. A weight of 0 leaves that item out of the result.</li>
+</ul>
+
+<h2>Weighted vs simple average</h2>
+<p>A simple average gives every value the same say. A weighted average is the right choice whenever the items aren't equally important or equally large: a 4-credit class should count more than a 1-credit class, and a purchase of 30 shares more than a purchase of 10. When all weights are equal, the two averages are the same. To see how spread out your values are, rather than their centre, use the <a href="/standard-deviation-calculator/">standard deviation calculator</a>.</p>
+
+<h2>Limitations</h2>
+<p>The calculator gives the weighted arithmetic mean. It doesn't do weighted medians or weighted geometric means (used, for example, for averaging growth rates). Your school's grading policy may round or drop scores in ways a plain formula can't know about. Everything is calculated in your browser.</p>
+""",
+faq=[
+("How do I calculate a weighted average?", "Multiply each value by its weight, add the results, and divide by the total of the weights. For scores of 92, 85, 78 and 88 weighted 20%, 15%, 25% and 40%, that is 8,585 ÷ 100 = 85.85."),
+("Do the weights have to add up to 100%?", "No. The calculator divides by the total weight, so 2, 3 and 5 give the same answer as 20%, 30% and 50%. If some graded work is still to come, the result is your standing on the work so far."),
+("What is the difference between a weighted and a simple average?", "A simple average treats every value equally. A weighted average lets some values count more. They are equal only when all the weights are the same."),
+("How do I work out my average share price?", "Enter each purchase price as a value and the number of shares as its weight. 10 shares at $50 and 30 at $40 average $42.50 a share."),
 ]))
