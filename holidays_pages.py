@@ -179,6 +179,21 @@ def build(b):
     build_hub(b, pages)
     return urls
 
+# Currency pages for the holiday page's own currency (internal links, real pairs only)
+HOL_CUR = {"SA": "sar", "AE": "aed", "PK": "pkr", "IN": "inr", "GB": "gbp", "US": "usd",
+           "IE": "eur", "DE": "eur", "FR": "eur", "ES": "eur", "IT": "eur", "NL": "eur", "BE": "eur", "AT": "eur"}
+HOL_PAIR = {"sar": [("sar", "pkr"), ("sar", "inr")], "aed": [("aed", "inr"), ("aed", "pkr")],
+            "pkr": [("usd", "pkr"), ("sar", "pkr")], "inr": [("usd", "inr"), ("aed", "inr")],
+            "gbp": [("gbp", "usd"), ("gbp", "eur")], "usd": [("usd", "eur"), ("usd", "inr")],
+            "eur": [("eur", "usd"), ("eur", "gbp")]}
+
+def money_links(code):
+    c = HOL_CUR.get(code)
+    lis = ""
+    if c:
+        lis = "".join(f'<li><a href="/currency/{a}-to-{b}/">{a.upper()} to {b.upper()} rate</a></li>' for a, b in HOL_PAIR[c])
+    return lis + '<li><a href="/currency-converter/">Currency converter</a></li>'
+
 def country_url(slug, y):
     return f"/holidays/{slug}-{y}/"
 
@@ -327,7 +342,7 @@ def build_country(b, code, slug, name, region, note, y, data, h_kw=None):
 {b.ad("sidebar", "side")}
 <div class="panel" style="margin-top:16px"><h3>Plan your days</h3><ul class="side-links">
 <li><a href="/date-difference-calculator/">Days between dates</a></li><li><a href="/time-card-calculator/">Time card calculator</a></li>
-<li><a href="/holidays/">All countries →</a></li></ul></div>
+{money_links(code)}<li><a href="/holidays/">All countries →</a></li></ul></div>
 </aside></div></main>
 <script>
 (function(){{
@@ -390,6 +405,7 @@ def build_hub(b, pages):
 <h2>How to use these holiday calendars</h2>
 <p>Pick your country to see every public holiday in {y} with its date and day of the week, how many days are left until each one, and which holidays join up with the weekend to make a long break. Each page also lists <b>bridge days</b>: single working days that sit between a holiday and the weekend. Taking just one day of leave on a bridge day can turn a holiday into a four- or five-day break.</p>
 <p>You can add a country's full holiday list to Google Calendar, Outlook or Apple Calendar with one click using the <b>Add to my calendar</b> button. Islamic holidays such as Eid al-Fitr and Eid al-Adha are shown with their expected dates, which may move by a day once the moon is sighted.</p>
+<p>To count the days or working days until a holiday, use the <a href="/date-difference-calculator/">date difference calculator</a>. Travelling over a long weekend? The <a href="/currency-converter/">currency converter</a> shows today's rate for 149 currencies, and the <a href="/tip-calculator/">tip calculator</a> splits restaurant bills.</p>
 </article></section>
 </main>
 <script>
