@@ -8,7 +8,7 @@ slug="mortgage-calculator", cat="finance", icon="🏠", name="Mortgage Calculato
 short="Monthly payment with taxes, insurance, PMI and a full amortization schedule.",
 keywords=["home loan", "house payment", "piti", "amortization"],
 title="Mortgage Calculator with Taxes, PMI & Amortization Schedule | Toolboxar",
-meta="Free mortgage calculator: estimate your monthly payment including property tax, home insurance, PMI and HOA, plus a full amortization schedule you can download as CSV.",
+meta="Free mortgage calculator: estimate your monthly payment with property tax, home insurance, PMI and HOA, plus an amortization schedule you can download.",
 h1="Mortgage Calculator",
 sub="Estimate your full monthly house payment (PITI) and see how every payment splits between principal and interest.",
 related=["loan-calculator", "refinance-break-even-calculator", "debt-to-income-calculator", "rent-vs-buy-calculator", "compound-interest-calculator"],

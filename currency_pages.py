@@ -255,7 +255,7 @@ def build_pair(b, a, c, rates, history, day_h, longs=None):
 
     title = f"{A} to {B}: {fa['name']} to {fc['name']} Rate Today | Toolboxar"
     meta = (f"1 {A} = {fmt_rate(r)} {B} ({day_h}). Convert {fa['plural']} to {fc['plural']} with a free calculator, "
-            f"30-day chart, high and low, and ready-made amount tables.")
+            f"30-day chart, high and low, and amount tables.")
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Home", "item": b.SITE + "/"},
               {"@type": "ListItem", "position": 2, "name": "Currency converter", "item": b.SITE + "/currency-converter/"},

@@ -142,7 +142,7 @@ slug="password-generator", cat="generators", icon="🔑", name="Password Generat
 short="Strong random passwords and passphrases, with a strength meter.",
 keywords=["random password", "strong password", "passphrase", "password strength"],
 title="Strong Password Generator — Random & Secure | Toolboxar",
-meta="Generate strong, random passwords and passphrases using your browser's cryptographic random generator. Choose length and character types. Nothing is stored or sent.",
+meta="Generate strong random passwords and passphrases with your browser's cryptographic random generator. Choose length and character types; nothing is stored.",
 h1="Strong Password Generator",
 sub="Create secure, random passwords instantly — generated on your device, never sent anywhere.",
 related=["uuid-generator", "qr-code-generator", "base64-encoder-decoder", "word-counter"],
