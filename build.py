@@ -179,6 +179,10 @@ def write(path, content):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(content)
+    # Searchgrain page audit range: meta descriptions 120-155 characters as written in the HTML
+    m = re.search(r'<meta name="description" content="([^"]*)"', content)
+    if m and not (120 <= len(m.group(1)) <= 155) and "noindex" not in content[:3000]:
+        print(f"WARNING meta description {len(m.group(1))} chars (want 120-155): {path}")
 
 ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "name": "Toolboxar", "url": "https://toolboxar.com/",
           "logo": "https://toolboxar.com/assets/logo.svg",
