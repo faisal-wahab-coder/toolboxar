@@ -67,6 +67,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, "tools_*.py"))):
 BY_SLUG = {t["slug"]: t for t in TOOLS}
 
 esc = html.escape
+def attr(v):
+    # Double-quoted attribute: escape &, <, > and ", leave apostrophes as typed (shorter, and audit tools count them as 1 character)
+    return html.escape(v, quote=False).replace('"', "&quot;")
 
 def ga_snippet():
     gid = CONFIG.get("ga4_id", "").strip()
@@ -117,12 +120,12 @@ def head(title, desc, path, extra_ld=None, noindex=False, extra_head=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}">
+<meta name="description" content="{attr(desc)}">
 <link rel="canonical" href="{url}">
 {'<meta name="robots" content="noindex">' if noindex else ''}
 {meta_verify}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{attr(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111">
@@ -236,7 +239,7 @@ def build_all():
         items = [t for t in TOOLS if t["cat"] == key]
         if items:
             lis += f'<h2 class="cat-h"><span class="sec-ic">{cat_icon(key, 20)}</span>{esc(title)}</h2><div class="grid">{"".join(card(t) for t in items)}</div>'
-    write("/all-tools/", head(f"All Free Online Tools | {NAME}", f"Browse all {len(TOOLS)} free tools on Toolboxar.", "/all-tools/") +
+    write("/all-tools/", head(f"All Free Online Tools | {NAME}", f"Browse all {len(TOOLS)} free Toolboxar tools in one list: finance and date calculators, PDF and image tools, unit converters, generators and developer utilities.", "/all-tools/") +
           f'<main class="wrap"><div class="crumbs"><a href="/">Home</a> › All tools</div><div class="tool-head"><h1>All tools</h1><p>Every calculator, converter and utility on Toolboxar.</p></div>{lis}</main>' + footer())
 
 CAT_NOTE = {
@@ -284,6 +287,19 @@ CAT_INTRO = {
     ]),
 }
 
+# Category meta descriptions, 120-155 characters (Searchgrain page audit, 30 Dec 2026)
+CAT_META = {
+    "finance": "{n} free finance calculators for mortgages, loans, interest, debt payoff, salary, paycheck and tax refunds, with the formula shown for each result.",
+    "everyday": "{n} free everyday calculators for percentages, age, dates, hours worked, GPA, grades, fractions and averages. Instant answers with the working shown.",
+    "health": "Free BMI and calorie calculators: check your BMI and WHO weight category, and estimate your daily calories (TDEE) for maintaining, losing or gaining.",
+    "image": "{n} free image tools to compress, resize, crop, rotate and convert JPG, PNG, WebP and HEIC photos, plus a favicon maker. Your photos are not uploaded.",
+    "pdf": "{n} free PDF tools to merge, split, compress and sign PDFs and convert JPG to PDF or PDF to JPG. Files are processed in your browser, never uploaded.",
+    "developer": "{n} free developer tools: JSON formatter, Base64, JWT decoder, regex tester, hash generator, cURL to code, SQL formatter and more, all in your browser.",
+    "text": "Free text tools: count words and characters, change text case, preview Markdown as HTML, and compare two texts or JSON files to see what changed.",
+    "generators": "Free generators for QR codes, strong passwords, UUIDs and lorem ipsum placeholder text, plus a QR code scanner. Nothing you create is stored.",
+    "converters": "Free converters for units (cm to inches, kg to lbs, °C to °F), colours (HEX, RGB, HSL), Unix timestamps, and CSV to JSON or SQL. Runs in your browser.",
+}
+
 def cat_intro(key):
     if key not in CAT_INTRO:
         return ""
@@ -296,7 +312,7 @@ def build_categories():
         if not items:
             continue
         path = f"/category/{key}/"
-        write(path, head(f"{title} — Free Online | {NAME}", f"{desc} {len(items)} free tools that work in your browser.", path) +
+        write(path, head(f"{title} — Free Online | {NAME}", CAT_META[key].format(n=len(items)), path) +
               f'<main class="wrap"><div class="crumbs"><a href="/">Home</a> › {esc(title)}</div>'
               f'<div class="tool-head"><h1>{esc(title)}</h1><p>{esc(desc)}</p></div>{ad("cat_top")}'
               f'<div class="grid">{"".join(card(t) for t in items)}</div>'

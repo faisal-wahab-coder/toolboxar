@@ -4,7 +4,7 @@ EMAIL = CFG.get("contact_email", "contact@toolboxar.com")
 UPDATED = "December 9, 2026"
 
 PAGES = {
-"about": ("About Toolboxar", "Toolboxar builds free, private, fast online calculators and tools.", f"""
+"about": ("About Toolboxar", "About Toolboxar: who builds these free online calculators and tools, how results are checked, and why files and text you enter stay on your device.", f"""
 <p>Toolboxar is a free library of online calculators, converters and file utilities. We started it because simple everyday tasks — figuring out a loan payment, resizing a photo for a form, merging two PDFs, counting the words in an essay — too often mean wading through sign-up walls, watermarks, upload limits and pop-ups.</p>
 <h2>What we believe</h2>
 <ul>
@@ -22,7 +22,7 @@ PAGES = {
 <h2>Accuracy</h2>
 <p>We test our calculators against published formulas and independent references. Results are estimates for informational purposes only and are not financial, medical, tax or legal advice. If you spot an error, please <a href="/contact/">tell us</a> and we will fix it quickly.</p>
 """),
-"contact": ("Contact Us", "Get in touch with the Toolboxar team.", f"""
+"contact": ("Contact Us", "Contact the Toolboxar team to report a wrong result or a bug, suggest a new calculator or tool, or ask about partnerships. We reply by email.", f"""
 <p>We'd love to hear from you — whether you found a bug, want to suggest a new tool, or have a question about how a calculator works.</p>
 <p>Write to the address that fits your message, so it reaches the right person quickly:</p>
 <ul>
@@ -36,7 +36,7 @@ PAGES = {
 <h2>Suggest a tool</h2>
 <p>Many of our tools started as reader suggestions. Send us the task you are trying to do and we'll consider building it.</p>
 """),
-"privacy-policy": ("Privacy Policy", "How Toolboxar handles your data, cookies and advertising.", f"""
+"privacy-policy": ("Privacy Policy", "How Toolboxar handles your data: tools run in your browser, what Google Analytics and advertising cookies collect, and how to opt out.", f"""
 <p><i>Last updated: {UPDATED}</i></p>
 <p>This Privacy Policy explains how Toolboxar ("we", "us"), operating toolboxar.com, collects, uses and protects information when you use our website.</p>
 <h2>1. Data you enter into tools</h2>
@@ -59,7 +59,7 @@ PAGES = {
 <h2>9. Contact</h2>
 <p>Questions about this policy: <a href="mailto:privacy@toolboxar.com">privacy@toolboxar.com</a>.</p>
 """),
-"terms": ("Terms of Use", "Terms and conditions for using Toolboxar.", f"""
+"terms": ("Terms of Use", "Terms of use for Toolboxar: using the free tools and calculators, accuracy of results, acceptable use, intellectual property and liability.", f"""
 <p><i>Last updated: {UPDATED}</i></p>
 <p>By using toolboxar.com you agree to these Terms of Use. If you do not agree, please do not use the site.</p>
 <h2>Use of the tools</h2>
@@ -75,7 +75,7 @@ PAGES = {
 <h2>Changes</h2>
 <p>We may update these terms at any time. Continued use of the site means you accept the updated terms. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 """),
-"disclaimer": ("Disclaimer", "Toolboxar results are estimates and not professional advice.", f"""
+"disclaimer": ("Disclaimer", "Toolboxar results are estimates for general information, not financial, tax, medical or legal advice. Check important numbers with a professional.", f"""
 <p>All calculators, converters and tools on Toolboxar are provided for general informational and educational purposes only.</p>
 <p><b>Financial calculators</b> use standard formulas and the inputs you provide. Actual loan terms, taxes, insurance, fees and rates offered by lenders will differ. Speak with a licensed financial professional before making financial decisions.</p>
 <p><b>Health calculators</b> (such as BMI and calorie estimates) are based on published population formulas and do not account for individual medical circumstances. They are not a diagnosis. Consult a doctor or registered dietitian for personal advice.</p>

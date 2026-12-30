@@ -343,7 +343,7 @@ add("favicon-generator", ["common.js", "zip.js", "favicon-generator.js"],
     short="Turn a logo or a letter into favicon.ico, SVG, Apple touch and maskable icons, a manifest and the HTML to paste.",
     keywords=["favicon generator", "favicon.ico", "apple touch icon", "maskable icon", "web app manifest", "favicon from text", "emoji favicon"],
     title="Favicon Generator: ICO, SVG, Apple Touch Icon & Manifest",
-    meta="Make a full favicon set from a logo, letter or emoji: favicon.ico, SVG, Apple touch and maskable icons, a web app manifest and the HTML. Free, in your browser.",
+    meta="Make a full favicon set from a logo, letter or emoji: favicon.ico, SVG, Apple touch and maskable icons, a web app manifest and the HTML. Free.",
     h1="Favicon Generator", sub="A complete favicon set from a logo, a letter or an emoji, with the HTML to paste.",
     related=["image-resizer", "image-converter", "color-converter", "link-preview-checker", "image-compressor"],
     content="""

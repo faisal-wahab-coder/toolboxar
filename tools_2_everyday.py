@@ -238,7 +238,7 @@ slug="grade-calculator", cat="everyday", icon="📝", name="Final Grade Calculat
 short="What score do you need on the final exam to get the grade you want?",
 keywords=["final exam", "grade needed", "weighted grade", "test score"],
 title="Final Grade Calculator — What Do I Need on My Final? | Toolboxar",
-meta="Find the score you need on your final exam to reach your target grade, from your current grade and the final's weight. Includes a weighted grade calculator.",
+meta="Find the score you need on your final exam to reach your target grade, from your current grade and the final\'s weight. Plus a weighted grade calculator.",
 h1="Final Grade Calculator",
 sub="Find out exactly what you need on the final exam to get the grade you want.",
 related=["gpa-calculator", "weighted-average-calculator", "percentage-calculator", "standard-deviation-calculator", "date-difference-calculator"],
