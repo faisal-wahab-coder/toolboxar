@@ -244,6 +244,52 @@ CAT_NOTE = {
                  'tools for TV and streaming developers on <a href="https://www.faisalwahab.com/tools/" rel="nofollow">his own site</a>.</p>',
 }
 
+# About-this-category text for categories with few tools (SEO audit, 30 Dec 2026: these pages had 41-139 words).
+CAT_INTRO = {
+    "health": ("About these health calculators", [
+        "These two calculators answer the questions people ask most when they start tracking their weight: is my weight in a healthy range, and how much should I eat?",
+        "The <a href=\"/bmi-calculator/\">BMI calculator</a> works in kilograms and centimetres or pounds, feet and inches. It shows your Body Mass Index, the World Health Organization weight category it falls in, and the weight range that counts as healthy for your height. BMI is a quick screening number. It does not measure body fat directly, so very muscular people, older adults and pregnant women should read it with care.",
+        "The <a href=\"/calorie-calculator/\">calorie and TDEE calculator</a> estimates your basal metabolic rate with the Mifflin-St Jeor equation, then multiplies it by your activity level to give total daily energy expenditure. It shows calorie targets to keep your weight steady, lose weight slowly or gain weight.",
+        "Both tools run in your browser and nothing you enter is saved or sent anywhere. The results are estimates for general information, not medical advice. If you have a health condition, are pregnant or plan a big change in diet, talk to a doctor or a registered dietitian first.",
+    ]),
+    "text": ("About these text tools", [
+        "These tools help with everyday writing and editing jobs: checking length, fixing capitalisation, previewing formatting and comparing two versions of a document.",
+        "The <a href=\"/word-counter/\">word and character counter</a> counts words, characters with and without spaces, sentences and paragraphs, and estimates reading and speaking time. It also shows how close you are to common limits such as a post on X, an Instagram caption or a meta description. The <a href=\"/case-converter/\">case converter</a> switches text between UPPERCASE, lowercase, Title Case and Sentence case, and into the camelCase, snake_case and kebab-case styles programmers use.",
+        "The <a href=\"/markdown-preview/\">Markdown previewer</a> renders Markdown as you type, including tables, task lists and code blocks, and lets you copy clean HTML. The <a href=\"/diff-checker/\">diff checker</a> compares two texts or JSON files line by line and highlights the words that changed, which is useful for reviewing edits to contracts, essays or configuration files.",
+        "All four tools work in your browser. The text you paste stays on your device and is not uploaded or stored.",
+    ]),
+    "converters": ("About these converters", [
+        "Converters turn a value from one format into another without a manual formula. This category covers measurements, colours, timestamps and data files.",
+        "The <a href=\"/unit-converter/\">unit converter</a> handles length, weight, temperature, volume, area, speed and more, for example centimetres to inches, kilograms to pounds or Celsius to Fahrenheit, and shows the formula it used. The <a href=\"/color-converter/\">colour converter</a> translates between HEX, RGB, HSL, HSV, HWB, CMYK and OKLCH and checks WCAG contrast, so designers can confirm that text is readable on a background.",
+        "For developers, the <a href=\"/unix-timestamp-converter/\">Unix timestamp converter</a> turns epoch seconds or milliseconds into readable dates in any time zone and back again. The <a href=\"/csv-to-json-converter/\">CSV to JSON converter</a> moves spreadsheet data into JSON, back to CSV, or into SQL INSERT statements for PostgreSQL, MySQL, SQLite and SQL Server.",
+        "Every conversion runs in your browser, so the values and files you enter are never uploaded. Looking for money instead? The <a href=\"/currency-converter/\">currency converter</a> is in the finance section.",
+    ]),
+    "generators": ("About these generators", [
+        "Generators create something new for you in one click: a code to scan, a secure password, a unique identifier or placeholder text.",
+        "The <a href=\"/qr-code-generator/\">QR code generator</a> makes codes for website links, Wi-Fi logins, email, phone numbers and text messages, and downloads them as PNG or SVG. The codes are static, so they keep working for as long as the link inside them does, with no sign-up or expiry. If you need to read a code instead, the <a href=\"/qr-code-scanner/\">QR code scanner</a> uses your camera or an image file.",
+        "The <a href=\"/password-generator/\">password generator</a> uses your browser's cryptographic random number generator to create strong passwords or easy-to-type passphrases. Passwords are made on your device and never sent to a server. The <a href=\"/uuid-generator/\">UUID generator</a> produces random version 4 or time-ordered version 7 identifiers in bulk for databases and APIs.",
+        "The <a href=\"/lorem-ipsum-generator/\">lorem ipsum generator</a> fills mockups and page layouts with placeholder paragraphs, sentences or words, as plain text or HTML.",
+    ]),
+    "pdf": ("About these PDF tools", [
+        "These tools cover the PDF jobs people need most often: joining files, splitting them, making them smaller, turning images into a PDF and back, and adding a signature.",
+        "Use <a href=\"/merge-pdf/\">Merge PDF</a> to combine several files into one and put the pages in order, and <a href=\"/split-pdf/\">Split PDF</a> to pull out single pages or page ranges. <a href=\"/compress-pdf/\">Compress PDF</a> reduces file size so a document fits email attachment limits or an upload form. <a href=\"/jpg-to-pdf/\">JPG to PDF</a> turns photos and scans into one PDF on A4 or Letter pages, and <a href=\"/pdf-to-jpg/\">PDF to JPG</a> saves each page as an image at 72, 150 or 300 DPI.",
+        "<a href=\"/sign-pdf/\">Sign PDF</a> lets you type, draw or upload a signature, place it on the page and add the date. It adds a visible signature, not a certified digital signature, so check what the person asking for your signature accepts.",
+        "Most online PDF sites upload your file to their servers. These tools process the file inside your browser instead, so contracts, bank statements and other private documents stay on your device. Large files may take a little longer on older phones.",
+    ]),
+    "image": ("About these image tools", [
+        "These tools edit and convert pictures for websites, social media, email and forms, without installing an app.",
+        "The <a href=\"/image-compressor/\">image compressor</a> shrinks JPG, PNG and WebP files to a quality level or a target size such as 100 KB, which helps with upload limits on job and government forms. The <a href=\"/image-resizer/\">image resizer</a> sets exact pixel sizes or a percentage and has presets for Instagram, YouTube and passport photos. Use <a href=\"/crop-image/\">Crop Image</a> to cut a picture to a ratio like 1:1 or 16:9, and <a href=\"/rotate-image/\">Rotate Image</a> to turn or flip photos that came out sideways.",
+        "The <a href=\"/image-converter/\">image converter</a> changes files between JPG, PNG and WebP, and the <a href=\"/heic-to-jpg/\">HEIC to JPG converter</a> opens iPhone photos on Windows and older software. The <a href=\"/favicon-generator/\">favicon generator</a> builds a full icon set for a website from a logo, a letter or an emoji.",
+        "Every image tool works on your device. Your photos are not uploaded, and nothing adds a watermark to the result.",
+    ]),
+}
+
+def cat_intro(key):
+    if key not in CAT_INTRO:
+        return ""
+    h, paras = CAT_INTRO[key]
+    return '<section class="content"><article><h2>' + esc(h) + '</h2>' + "".join(f"<p>{p}</p>" for p in paras) + '</article></section>'
+
 def build_categories():
     for key, title, emoji, desc in CATS:
         items = [t for t in TOOLS if t["cat"] == key]
@@ -254,7 +300,7 @@ def build_categories():
               f'<main class="wrap"><div class="crumbs"><a href="/">Home</a> › {esc(title)}</div>'
               f'<div class="tool-head"><h1>{esc(title)}</h1><p>{esc(desc)}</p></div>{ad("cat_top")}'
               f'<div class="grid">{"".join(card(t) for t in items)}</div>'
-              + (CAT_NOTE.get(key, "")) + '</main>' + footer())
+              + cat_intro(key) + (CAT_NOTE.get(key, "")) + '</main>' + footer())
 
 def build_tool(t):
     path = f"/{t['slug']}/"
@@ -266,7 +312,8 @@ def build_tool(t):
     ld = [{
         "@context": "https://schema.org", "@type": "WebApplication", "name": t["name"], "url": SITE + path,
         "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)",
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": t["meta"]
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD",
+                   "availability": "https://schema.org/InStock", "url": SITE + path}, "description": t["meta"]
     }, {
         "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},

@@ -291,7 +291,16 @@ def build_country(b, code, slug, name, region, note, y, data, h_kw=None):
     faq_html = "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)
 
     same_region = [c for c in COUNTRIES if c[3] == region and c[0] != code]
-    rel = "".join(f'<li><a href="{country_url(c[1], y)}">{flag(c[0])} {esc(c[2])} holidays {y}</a></li>' for c in same_region[:8])
+    shown = same_region[:8]
+    # Countries past the first 8 of a region were linked only from the index page.
+    # Each page also links the next 3 countries in its region, so every country gets links.
+    order = [c for c in COUNTRIES if c[3] == region]
+    i = next(k for k, c in enumerate(order) if c[0] == code)
+    for k in range(1, 4):
+        c = order[(i + k) % len(order)]
+        if c[0] != code and c not in shown:
+            shown.append(c)
+    rel = "".join(f'<li><a href="{country_url(c[1], y)}">{flag(c[0])} {esc(c[2])} holidays {y}</a></li>' for c in shown)
 
     ics = [{"s": g["start"].isoformat(), "e": g["end"].isoformat(), "n": g["base"]} for g in groups]
     ld = [{
@@ -306,8 +315,9 @@ def build_country(b, code, slug, name, region, note, y, data, h_kw=None):
     sname = {"uae": "UAE", "uk": "UK", "usa": "US"}.get(slug, name)
     kind = {"uk": "Bank Holidays", "usa": "Federal Holidays"}.get(slug, "Public Holidays")
     title = f"{sname} {kind} {y}: Dates & Long Weekends"
-    meta = (f"All {len(groups)} public holidays in {name} for {y} with dates and days of the week, "
-            f"long weekends, bridge days and a countdown to the next holiday. Add them to your calendar free.")
+    # Kept under 160 characters so Google shows it whole (SEO audit, 30 Dec 2026)
+    meta = (f"All {len(groups)} public holidays in {name} for {y} with dates, days of the week, "
+            f"long weekends and bridge days. Add them to your calendar free.")
     body = f"""<main class="wrap">
 <div class="crumbs"><a href="/">Home</a> › <a href="/holidays/">Public holidays</a> › {esc(name)} {y}</div>
 <div class="tool-head"><span class="tool-ic" style="font-size:28px">{flag(code)}</span><h1>{esc(name)} Public Holidays {y}</h1>
