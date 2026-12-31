@@ -1,4 +1,5 @@
 from helpers import field, select, fields, buttons, btn, RESULT
+import paycheck_states as _PS
 
 TOOLS = []
 
@@ -860,36 +861,50 @@ ui=fields(
     field("k", "401(k) / 403(b) per paycheck ($)", "100", hint="Traditional (pre-tax) contributions. Roth contributions don't lower tax: use 0."),
     field("hs", "Pre-tax health, HSA or FSA per paycheck ($)", "40", hint="Payroll deductions taken before tax through your employer's plan."),
     field("cr", "Tax credits per year ($)", "0", hint="For example the child tax credit. Leave 0 if unsure."),
+    select("state", "State you work in", [("", "Not listed / enter my own rate")] + _PS.options(), ""),
     field("sr", "State and local income tax rate (%)", "4", hint="Your approximate rate. Use 0 in states with no income tax."),
+    field("lr", "Local income tax rate (%)", "0", hint="City or county income tax if you have one (for example New York City, Philadelphia, Maryland or Indiana counties, Ohio cities). Leave 0 if none."),
 ) + buttons(btn("go", "Calculate")) + RESULT,
 js="""
 var BR={single:[[12800,.10],[52025,.12],[109125,.22],[208325,.24],[264550,.32],[661375,.35],[Infinity,.37]],
 mfj:[[25600,.10],[104050,.12],[218250,.22],[416650,.24],[529100,.32],[793650,.35],[Infinity,.37]],
 hoh:[[18250,.10],[69650,.12],[109100,.22],[208300,.24],[264550,.32],[661350,.35],[Infinity,.37]]};
 var SD={single:16600,mfj:33200,hoh:24925},SSW=192300;
+var STX=__STATES__;
+function brk(ti,b){var t=0;for(var i=0;i<b.length;i++){var lo=b[i][0],hi=i+1<b.length?b[i+1][0]:Infinity;if(ti>lo)t+=(Math.min(ti,hi)-lo)*b[i][1]/100}return t}
+function stateTax(c,st,g,k,hs,fed){var d=STX[c];if(!d||d.none)return {t:0,sdi:0,d:d};var j=st==='mfj',i=j?1:0,agi=g-k-hs,base=d.pa?g-hs:agi;
+ if(d.fedded)base-=fed;
+ var sd=0;if(d.sd==='fed')sd=SD[st];else if(d.sd==='al'){sd=j?(agi<=25999?8500:Math.max(5000,8500-175*Math.ceil((agi-25999)/500))):(agi<=25499?3000:Math.max(2500,3000-25*Math.ceil((agi-25499)/500)))}else if(d.sd)sd=d.sd[i];
+ if(d.wisd){var a0=j?29039:20119,a1=j?159690:136453;if(agi>a0)sd=Math.max(0,sd*(a1-agi)/(a1-a0))}
+ var ex=d.ex?d.ex[i]:0;if(d.excap&&agi>d.excap[i])ex=0;if(d.ctex)ex=Math.max(0,ex-Math.max(0,agi-(j?48000:30000)));
+ if(d.mdex){var m0=j?150000:100000,m1=j?200000:150000;if(agi>m0)ex=Math.max(0,ex*(m1-agi)/(m1-m0))}
+ if(d.ohex){var pe=agi<=40000?2400:agi<=80000?2150:agi<500000?1900:0;ex=pe*(j?2:1)}
+ var ti=Math.max(0,base-sd-ex),t=brk(ti,j&&d.m?d.m:d.b),cr=d.cr?d.cr[i]:0;if(d.crcap&&agi>d.crcap[i])cr=0;
+ if(d.utcr)cr=Math.max(0,0.06*SD[st]-0.013*Math.max(0,agi-(j?36426:18213)));
+ return {t:Math.max(0,t-cr),sdi:d.sdi?(g-hs)*d.sdi/100:0,d:d,base:base}}
 function fedTax(ti,st){var t=0,lo=0,top=0;BR[st].forEach(function(b){if(ti>lo){t+=(Math.min(ti,b[0])-lo)*b[1];top=b[1]}lo=b[0]});return [t,top]}
 function r2(x){return Math.round(x*100)/100}
-function show(){TBX.$('hpw').closest('.field').classList.toggle('hidden',TBX.$('per').value!=='hour')}
+function show(){TBX.$('hpw').closest('.field').classList.toggle('hidden',TBX.$('per').value!=='hour');var s=TBX.$('state').value;TBX.$('sr').closest('.field').classList.toggle('hidden',!!s);TBX.$('lr').closest('.field').classList.toggle('hidden',!s)}
 function calc(){
  var p=TBX.num('pay'),per=TBX.$('per').value,n=+TBX.$('freq').value,st=TBX.$('st').value;
  var g=per==='year'?p:per==='period'?p*n:p*(TBX.num('hpw')||40)*52;
  if(!g||g<0){TBX.$('out').innerHTML='<span class="err">Enter your gross pay.</span>';return}
- var k=TBX.num('k')*n,hs=TBX.num('hs')*n,cr=TBX.num('cr'),sr=TBX.num('sr');
+ var k=TBX.num('k')*n,hs=TBX.num('hs')*n,cr=TBX.num('cr'),sr=TBX.num('sr'),sc=TBX.$('state').value;
  if(k+hs>g){TBX.$('out').innerHTML='<span class="err">Pre-tax deductions are larger than your pay.</span>';return}
  var ti=Math.max(0,g-k-hs-SD[st]),ft=fedTax(ti,st),fed=Math.max(0,ft[0]-cr);
  var fw=g-hs,ss=Math.min(fw,SSW)*0.062,med=fw*0.0145+Math.max(0,fw-200000)*0.009;
- var sta=(g-k-hs)*sr/100,net=g-k-hs-fed-ss-med-sta;
- var rows=[['Gross pay',g],['401(k) / 403(b)',-k],['Health, HSA, FSA',-hs],['Federal income tax',-fed],['Social Security (6.2%)',-ss],['Medicare (1.45%)',-med],['State and local tax',-sta],['Take-home pay',net]];
+ var S1=sc?stateTax(sc,st,g,k,hs,fed):null,sta=sc?S1.t:(g-k-hs)*sr/100,sdi=sc?S1.sdi:0,loc=sc?(S1.d&&S1.d.pa?g-hs:g-k-hs)*TBX.num('lr')/100:0,net=g-k-hs-fed-ss-med-sta-sdi-loc;
+ var rows=[['Gross pay',g],['401(k) / 403(b)',-k],['Health, HSA, FSA',-hs],['Federal income tax',-fed],['Social Security (6.2%)',-ss],['Medicare (1.45%)',-med],[sc?(S1.d.n+' income tax'):'State and local tax',-sta]].concat(sdi?[['California SDI (1.3%)',-sdi]]:[]).concat(sc&&loc?[['Local income tax',-loc]]:[]).concat([['Take-home pay',net]]);
  var tb=rows.map(function(r,i){return '<tr'+(i===rows.length-1?' style="font-weight:700"':'')+'><td>'+r[0]+'</td><td>'+TBX.money(r2(r[1]/n))+'</td><td>'+TBX.money(r2(r[1]))+'</td></tr>'}).join('');
  TBX.$('out').innerHTML='<div>Take-home pay per paycheck</div><div class="big">'+TBX.money(r2(net/n))+'</div>'+
  '<div class="stats"><div class="stat"><b>'+TBX.money(r2(net))+'</b><span>Take-home pay per year</span></div><div class="stat"><b>'+TBX.money(r2(g/n))+'</b><span>Gross pay per paycheck</span></div><div class="stat"><b>'+TBX.fmt(fed/g*100,1)+'%</b><span>Effective federal tax rate</span></div><div class="stat"><b>'+Math.round(ft[1]*100)+'%</b><span>Federal tax bracket</span></div></div>'+
  '<div class="scroll"><table class="tbl"><thead><tr><th></th><th>Per paycheck</th><th>Per year</th></tr></thead><tbody>'+tb+'</tbody></table></div>'+
- '<div class="note">Federal taxable income: '+TBX.money(r2(ti))+' after the '+TBX.money(SD[st],0)+' standard deduction. 2027 IRS brackets; actual withholding also depends on your W-4.</div>';
+ '<div class="note">Federal taxable income: '+TBX.money(r2(ti))+' after the '+TBX.money(SD[st],0)+' standard deduction. 2027 IRS brackets; actual withholding also depends on your W-4.'+(sc?'<br>'+(S1.d.none?S1.d.n+' has no state income tax on wages.':S1.d.n+': '+S1.d.y+' state tax rules (brackets, standard deduction and personal exemptions'+(st==='hoh'?'; head of household uses the single figures':'')+'). Effective state rate: '+TBX.fmt(sta/g*100,2)+'%.')+(S1.d.note?' '+S1.d.note:'')+(S1.d.approx?' Some of this state’s income-based credits or phase-outs aren’t modelled, so treat the state line as an estimate.':''):'')+'</div>';
 }
-['pay','hpw','k','hs','cr','sr'].forEach(function(id){TBX.$(id).addEventListener('input',calc)});
-['per','freq','st'].forEach(function(id){TBX.$(id).addEventListener('change',function(){show();calc()})});
+['pay','hpw','k','hs','cr','sr','lr'].forEach(function(id){TBX.$(id).addEventListener('input',calc)});
+['per','freq','st','state'].forEach(function(id){TBX.$(id).addEventListener('change',function(){show();calc()})});
 TBX.$('go').onclick=calc;show();calc();
-""",
+""".replace("__STATES__", _PS.to_js()),
 content="""
 <h2>How to use the paycheck calculator</h2>
 <p>Enter your gross pay, which is your pay before anything is taken out. You can type it as a yearly salary, as the gross amount of one paycheck, or as an hourly wage (then add your usual hours per week). Choose how often you're paid and your filing status, then add any pre-tax deductions from your pay stub.</p>
@@ -897,7 +912,7 @@ content="""
 <li><b>401(k) / 403(b) per paycheck</b>: traditional retirement contributions come out before federal and most state income tax, but Social Security and Medicare are still charged on them.</li>
 <li><b>Pre-tax health, HSA or FSA</b>: premiums and accounts run through an employer's cafeteria plan are taken out before income tax and before Social Security and Medicare.</li>
 <li><b>Tax credits per year</b>: credits such as the child tax credit lower your federal tax dollar for dollar. If you claimed dependents on your W-4, your employer withholds less to match.</li>
-<li><b>State and local income tax rate</b>: an approximate rate for your state and city. The calculator applies it to your pay after pre-tax deductions.</li>
+<li><b>State you work in</b>: pick your state to use its real income tax brackets, deductions and exemptions, then add any city or county income tax rate. If you'd rather use your own figure, leave it on "Not listed" and enter an approximate state and local rate.</li>
 </ul>
 <p>The result shows what lands in your bank account each payday, plus a line-by-line table for one paycheck and for the whole year.</p>
 
@@ -929,7 +944,7 @@ content="""
 </ul>
 
 <h2>Limitations</h2>
-<p>This is an estimate of the tax you'll owe on your pay over the year, spread evenly across paychecks. Your employer's payroll system uses the IRS withholding tables and your W-4, so actual withholding can differ by a few dollars, more if your W-4 has extra amounts or you have a second job. State and local taxes are a simple flat rate here: most states use their own brackets, deductions and credits, and a few cities add their own income tax. The calculator doesn't include bonuses (often withheld at a flat 22% federal rate), overtime or tip deductions, after-tax deductions like union dues or garnishments, or itemized deductions. Tax figures are the 2027 amounts published by the IRS (Revenue Procedure 2026-35) and the Social Security Administration.</p>
+<p>This is an estimate of the tax you'll owe on your pay over the year, spread evenly across paychecks. Your employer's payroll system uses the IRS withholding tables and your W-4, so actual withholding can differ by a few dollars, more if your W-4 has extra amounts or you have a second job. When you pick a state, its brackets, standard deduction and personal exemptions are applied; some income-based state credits and phase-outs are left out, and city or county taxes are only included if you enter a local rate. The calculator doesn't include bonuses (often withheld at a flat 22% federal rate), overtime or tip deductions, after-tax deductions like union dues or garnishments, or itemized deductions. Tax figures are the 2027 amounts published by the IRS (Revenue Procedure 2026-35) and the Social Security Administration.</p>
 """,
 faq=[
 ("How much tax comes out of a $65,000 salary?", "For a single filer in 2027 with no pre-tax deductions, federal income tax is $5,552 a year, Social Security $4,030 and Medicare $942.50, before any state tax. Pre-tax 401(k) and health deductions lower the federal and state tax."),
