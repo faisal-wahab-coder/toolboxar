@@ -13,7 +13,7 @@
 },
 "/age-calculator/": {
 "d": "2026-12-31",
-"h": "50cd1bf66a8d783d"
+"h": "ad15ff784d3880d1"
 },
 "/all-tools/": {
 "d": "2026-12-31",
@@ -33,7 +33,7 @@
 },
 "/bmi-calculator/": {
 "d": "2026-12-31",
-"h": "5f9e43d98b6c4578"
+"h": "6d050e13b53edfb5"
 },
 "/calorie-calculator/": {
 "d": "2026-12-31",
@@ -92,8 +92,8 @@
 "h": "6240c387aa9f5560"
 },
 "/compress-pdf/": {
-"d": "2026-12-24",
-"h": "bd4eb69022c88794"
+"d": "2026-12-31",
+"h": "77ec05064e8c2fa2"
 },
 "/contact/": {
 "d": "2026-12-12",
@@ -297,7 +297,7 @@
 },
 "/date-difference-calculator/": {
 "d": "2026-12-31",
-"h": "6e80dba73803d0b5"
+"h": "368cf6416a200cfb"
 },
 "/debt-payoff-calculator/": {
 "d": "2026-12-12",
@@ -340,16 +340,16 @@
 "h": "e2f147e279edd958"
 },
 "/grade-calculator/": {
-"d": "2026-12-28",
-"h": "8e4962cafd9b3bfd"
+"d": "2026-12-31",
+"h": "251089a2fdfb7fe2"
 },
 "/hash-generator/": {
 "d": "2026-12-12",
 "h": "bf714fa84884b7e7"
 },
 "/heic-to-jpg/": {
-"d": "2026-12-24",
-"h": "a87088a170ee51b9"
+"d": "2026-12-31",
+"h": "a44b8bd4eaccf49e"
 },
 "/holidays/": {
 "d": "2026-12-28",
@@ -548,20 +548,20 @@
 "h": "afefbf8bab24e2f7"
 },
 "/image-converter/": {
-"d": "2026-12-24",
-"h": "5178e373c7efe8ca"
+"d": "2026-12-31",
+"h": "f97c144548bd17ca"
 },
 "/image-resizer/": {
-"d": "2026-12-24",
-"h": "533af7d2a04e1677"
+"d": "2026-12-31",
+"h": "bde7c8b8bb23884c"
 },
 "/inflation-calculator/": {
 "d": "2026-12-21",
 "h": "efa21f40c398ff02"
 },
 "/jpg-to-pdf/": {
-"d": "2026-12-24",
-"h": "a309ecf1524d2b08"
+"d": "2026-12-31",
+"h": "f15c0cc0d37963f1"
 },
 "/json-formatter/": {
 "d": "2026-12-12",
@@ -604,8 +604,8 @@
 "h": "29fea437a8ffc3cc"
 },
 "/merge-pdf/": {
-"d": "2026-12-24",
-"h": "166ac89b68bc39ad"
+"d": "2026-12-31",
+"h": "60480ab0a8fb73d3"
 },
 "/mortgage-calculator/": {
 "d": "2026-12-14",
@@ -697,7 +697,7 @@
 },
 "/time-card-calculator/": {
 "d": "2026-12-31",
-"h": "3e921f87fb6e066e"
+"h": "45f3a3f0f2050bfa"
 },
 "/tip-calculator/": {
 "d": "2026-12-17",
@@ -728,8 +728,8 @@
 "h": "ee5b768b4d08373a"
 },
 "/word-counter/": {
-"d": "2026-12-12",
-"h": "24ea8a66fe9ed2da"
+"d": "2026-12-31",
+"h": "7acd5f7f6eea9780"
 },
 "/xml-formatter/": {
 "d": "2026-12-12",

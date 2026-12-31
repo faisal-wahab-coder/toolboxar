@@ -64,6 +64,8 @@ TOOLS = []
 for f in sorted(glob.glob(os.path.join(ROOT, "tools_*.py"))):
     mod = importlib.import_module(os.path.basename(f)[:-3])
     TOOLS.extend(mod.TOOLS)
+from seo_upgrades import apply_upgrades
+apply_upgrades(TOOLS)
 BY_SLUG = {t["slug"]: t for t in TOOLS}
 
 esc = html.escape
