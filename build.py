@@ -50,7 +50,7 @@ def asset(rel):
 CATS = [
     ("finance", "Finance Calculators", "💰", "Mortgage, loan, interest, debt and salary calculators."),
     ("everyday", "Everyday & Date Calculators", "📅", "Percentages, ages, dates, hours and grades."),
-    ("health", "Health & Fitness", "❤️", "BMI, calories and body calculators."),
+    ("health", "Health & Fitness", "❤️", "BMI, calories, macros and pregnancy due date calculators."),
     ("image", "Image Tools", "🖼️", "Compress, resize and convert images in your browser."),
     ("pdf", "PDF Tools", "📄", "Merge, create and compress PDF files privately."),
     ("developer", "Developer Tools", "🧑‍💻", "JSON, Base64, hashes and other dev utilities."),
@@ -254,10 +254,11 @@ CAT_NOTE = {
 # About-this-category text for categories with few tools (SEO audit, 30 Dec 2026: these pages had 41-139 words).
 CAT_INTRO = {
     "health": ("About these health calculators", [
-        "These two calculators answer the questions people ask most when they start tracking their weight: is my weight in a healthy range, and how much should I eat?",
+        "These calculators answer common questions about weight, eating and pregnancy: is my weight in a healthy range, how much should I eat, how should I split those calories, and when is my baby due?",
         "The <a href=\"/bmi-calculator/\">BMI calculator</a> works in kilograms and centimetres or pounds, feet and inches. It shows your Body Mass Index, the World Health Organization weight category it falls in, and the weight range that counts as healthy for your height. BMI is a quick screening number. It does not measure body fat directly, so very muscular people, older adults and pregnant women should read it with care.",
-        "The <a href=\"/calorie-calculator/\">calorie and TDEE calculator</a> estimates your basal metabolic rate with the Mifflin-St Jeor equation, then multiplies it by your activity level to give total daily energy expenditure. It shows calorie targets to keep your weight steady, lose weight slowly or gain weight.",
-        "Both tools run in your browser and nothing you enter is saved or sent anywhere. The results are estimates for general information, not medical advice. If you have a health condition, are pregnant or plan a big change in diet, talk to a doctor or a registered dietitian first.",
+        "The <a href=\"/calorie-calculator/\">calorie and TDEE calculator</a> estimates your basal metabolic rate with the Mifflin-St Jeor equation, then multiplies it by your activity level to give total daily energy expenditure. It shows calorie targets to keep your weight steady, lose weight slowly or gain weight. The <a href=\"/macro-calculator/\">macro calculator</a> turns that target into grams of protein, carbohydrate and fat, with protein set per kilogram of body weight.",
+        "The <a href=\"/due-date-calculator/\">pregnancy due date calculator</a> works from the first day of the last period, a conception date or an IVF transfer date, and shows how many weeks pregnant you are and the dates of each trimester and of full term.",
+        "All of these tools run in your browser and nothing you enter is saved or sent anywhere. The results are estimates for general information, not medical advice. If you have a health condition, are pregnant or plan a big change in diet, talk to a doctor, midwife or registered dietitian first.",
     ]),
     "text": ("About these text tools", [
         "These tools help with everyday writing and editing jobs: checking length, fixing capitalisation, previewing formatting and comparing two versions of a document.",
@@ -295,7 +296,7 @@ CAT_INTRO = {
 CAT_META = {
     "finance": "{n} free finance calculators for mortgages, loans, interest, debt payoff, salary, paycheck and tax refunds, with the formula shown for each result.",
     "everyday": "{n} free everyday calculators for percentages, age, dates, hours worked, GPA, grades, fractions and averages. Instant answers with the working shown.",
-    "health": "Free BMI and calorie calculators: check your BMI and WHO weight category, and estimate your daily calories (TDEE) for maintaining, losing or gaining.",
+    "health": "Free health calculators: BMI and WHO weight category, daily calories (TDEE), macros in grams, and your pregnancy due date and weeks pregnant.",
     "image": "{n} free image tools to compress, resize, crop, rotate and convert JPG, PNG, WebP and HEIC photos, plus a favicon maker. Your photos are not uploaded.",
     "pdf": "{n} free PDF tools to merge, split, compress and sign PDFs and convert JPG to PDF or PDF to JPG. Files are processed in your browser, never uploaded.",
     "developer": "{n} free developer tools: JSON formatter, Base64, JWT decoder, regex tester, hash generator, cURL to code, SQL formatter and more, all in your browser.",

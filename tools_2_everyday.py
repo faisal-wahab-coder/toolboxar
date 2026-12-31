@@ -66,7 +66,7 @@ title="Age Calculator: How Old Am I in Years, Months & Days",
 meta="Calculate your exact age in years, months, weeks, days and hours from your date of birth, and find how many days until your next birthday.",
 h1="Age Calculator",
 sub="Find your exact age — or anyone's age on any date.",
-related=["date-difference-calculator", "time-card-calculator", "percentage-calculator", "gpa-calculator"],
+related=["date-difference-calculator", "week-number-calculator", "time-card-calculator", "percentage-calculator", "gpa-calculator"],
 ui=fields(field("dob", "Date of birth", "1995-06-15", type="date"), field("asof", "Age on this date", "", type="date", hint="Leave as today, or pick any date.")) + buttons(btn("go", "Calculate age")) + RESULT,
 js="""
 var t=new Date();TBX.$('asof').value=t.toISOString().slice(0,10);
@@ -113,7 +113,7 @@ title="Days Between Dates Calculator — Including Business Days | Toolboxar",
 meta="Count the days, weeks, months and business days between two dates, with options to include the end date or skip weekends. Add or subtract days too.",
 h1="Days Between Dates Calculator",
 sub="Count calendar days and business days between any two dates — or add days to a date.",
-related=["age-calculator", "time-card-calculator", "percentage-calculator", "salary-to-hourly-calculator"],
+related=["age-calculator", "week-number-calculator", "due-date-calculator", "time-card-calculator", "percentage-calculator", "salary-to-hourly-calculator"],
 ui=fields(field("d1", "Start date", "", type="date"), field("d2", "End date", "", type="date"),
           select("inc", "Include end date?", [("0", "No"), ("1", "Yes (count both days)")], "0")) + buttons(btn("go", "Count days")) + RESULT +
 """<h3 style="margin-top:28px">Add or subtract days</h3>""" + fields(field("d3", "Start date", "", type="date"), field("n", "Days to add (use − to subtract)", "30"), select("bd", "Count", [("cal", "Calendar days"), ("biz", "Business days (Mon–Fri)")], "cal")) + buttons(btn("go2", "Calculate date")) + '<div class="result" id="out2"></div>',
@@ -158,7 +158,7 @@ title="Time Card Calculator — Weekly Hours & Pay with Breaks | Toolboxar",
 meta="Free time card calculator: enter clock-in and clock-out times for each day, subtract breaks, and get total weekly hours, overtime and gross pay.",
 h1="Time Card Calculator",
 sub="Enter start and end times for each day to total your hours, overtime and pay.",
-related=["paycheck-calculator", "salary-to-hourly-calculator", "date-difference-calculator", "percentage-calculator", "age-calculator"],
+related=["paycheck-calculator", "salary-to-hourly-calculator", "date-difference-calculator", "week-number-calculator", "percentage-calculator", "age-calculator"],
 ui="""<div class="scroll" style="max-height:none"><table class="tbl" id="tc"><thead><tr><th>Day</th><th>Start</th><th>End</th><th>Break (min)</th><th>Hours</th></tr></thead><tbody></tbody></table></div>""" +
 fields(field("rate", "Hourly rate ($)", "20"), field("ot", "Overtime after (hours/week)", "40"), field("otm", "Overtime multiplier", "1.5")) + RESULT,
 js="""
@@ -677,4 +677,103 @@ faq=[
 ("Do the weights have to add up to 100%?", "No. The calculator divides by the total weight, so 2, 3 and 5 give the same answer as 20%, 30% and 50%. If some graded work is still to come, the result is your standing on the work so far."),
 ("What is the difference between a weighted and a simple average?", "A simple average treats every value equally. A weighted average lets some values count more. They are equal only when all the weights are the same."),
 ("How do I work out my average share price?", "Enter each purchase price as a value and the number of shares as its weight. 10 shares at $50 and 30 at $40 average $42.50 a share."),
+]))
+
+# ---------------------------------------------------------------- Week number (added 31 Dec 2026)
+TOOLS.append(dict(
+slug="week-number-calculator", cat="everyday", icon="🗓️", name="Week Number Calculator",
+short="What week of the year it is today or on any date, in ISO 8601 and US numbering.",
+keywords=["what week is it", "current week number", "iso week", "week of the year", "calendar week", "kw", "weeknum", "isoweeknum", "week 1"],
+title="What Week Is It? Week Number Calculator (ISO & US)",
+meta="See today's week number or the week of any date in ISO 8601 (Monday start) and US (Sunday start) numbering, with the week's dates and a full-year list.",
+h1="Week Number Calculator",
+sub="Find the week number for today or any date, and list every week of the year with its start and end dates.",
+related=["date-difference-calculator", "age-calculator", "time-card-calculator", "unix-timestamp-converter", "due-date-calculator"],
+ui=fields(field("d", "Date", "", type="date"),
+          select("sys", "Numbering", [("iso", "ISO 8601 (weeks start Monday)"), ("us", "US (weeks start Sunday)")], "iso")) +
+   buttons(btn("go", "Find week number"), btn("today", "Today", ghost=True), btn("cp", "Copy result", ghost=True), btn("csv", "Download CSV of all weeks", ghost=True)) + RESULT,
+js="""
+function P(v){return new Date(v+'T12:00')}
+function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function L(d,y){return d.toLocaleDateString('en-US',y?{weekday:'short',month:'short',day:'numeric',year:'numeric'}:{weekday:'short',month:'short',day:'numeric'})}
+function doy(d){return Math.round((d-new Date(d.getFullYear(),0,1,12))/864e5)+1}
+function iso(d){var t=add(d,3-(d.getDay()+6)%7),y=t.getFullYear(),j4=new Date(y,0,4,12),w1=add(j4,-((j4.getDay()+6)%7));return {y:y,w:Math.round((t-w1)/6048e5)+1,mon:add(d,-((d.getDay()+6)%7))}}
+function isoWeeks(y){return iso(new Date(y,11,28,12)).w}
+function isoStart(y,w){var j4=new Date(y,0,4,12);return add(add(j4,-((j4.getDay()+6)%7)),(w-1)*7)}
+function us(d){var j1=new Date(d.getFullYear(),0,1,12);return Math.floor((doy(d)-1+j1.getDay())/7)+1}
+function usWeeks(y){return us(new Date(y,11,31,12))}
+function usRange(y,w){var j1=new Date(y,0,1,12),s=add(j1,(w-1)*7-j1.getDay()),e=add(s,6),a=s.getFullYear()<y?j1:s,b=e.getFullYear()>y?new Date(y,11,31,12):e;return [a,b]}
+var rowsCsv=[],txt='',csvYr='';
+TBX.$('d').value=ymd(new Date());
+function calc(){
+ var o=TBX.$('out'),v=TBX.$('d').value;if(!v){o.innerHTML='<span class="err">Pick a date.</span>';return}
+ var d=P(v);if(isNaN(d)){o.innerHTML='<span class="err">Pick a valid date.</span>';return}
+ var sys=TBX.$('sys').value,I=iso(d),U=us(d),y=d.getFullYear(),ly=(y%4===0&&y%100!==0)||y%400===0,dl=(ly?366:365)-doy(d);
+ var wk,rng,lbl,yr,n,rows=[];
+ if(sys==='iso'){wk=I.w;yr=I.y;rng=[I.mon,add(I.mon,6)];n=isoWeeks(yr);lbl=yr+'-W'+('0'+wk).slice(-2)+'-'+((d.getDay()+6)%7+1);
+  for(var w=1;w<=n;w++){var s=isoStart(yr,w);rows.push([w,s,add(s,6)])}}
+ else{wk=U;yr=y;rng=usRange(y,U);n=usWeeks(y);lbl='Week '+wk+' of '+y;for(var w2=1;w2<=n;w2++){var r=usRange(y,w2);rows.push([w2,r[0],r[1]])}}
+ txt=L(d,1)+' is in '+(sys==='iso'?'ISO week '+wk+' of '+yr+' ('+lbl+')':'US week '+wk+' of '+yr)+', '+L(rng[0],1)+' to '+L(rng[1],1)+'.';
+ csvYr=yr;rowsCsv=[['week','start','end']].concat(rows.map(function(r){return [r[0],ymd(r[1]),ymd(r[2])]}));
+ var tb=rows.map(function(r){var c=r[0]===wk;return '<tr'+(c?' style="background:rgba(163,230,53,.18);font-weight:700"':'')+'><td>'+r[0]+'</td><td>'+L(r[1],r[1].getFullYear()!==yr)+'</td><td>'+L(r[2],r[2].getFullYear()!==yr)+'</td></tr>'}).join('');
+ o.innerHTML='<div>'+(sys==='iso'?'ISO week number':'US week number')+'</div><div class="big">Week '+wk+'</div><div style="font-weight:700">'+L(rng[0],1)+' – '+L(rng[1],1)+'</div>'+
+ '<div class="stats"><div class="stat"><b>'+lbl+'</b><span>'+(sys==='iso'?'ISO year-week-day':'Week and year')+'</span></div>'+
+ '<div class="stat"><b>'+(sys==='iso'?U:I.w+(I.y!==y?' ('+I.y+')':''))+'</b><span>'+(sys==='iso'?'US week number (Sunday start)':'ISO week number (Monday start)')+'</span></div>'+
+ '<div class="stat"><b>'+doy(d)+'</b><span>Day of the year</span></div><div class="stat"><b>'+dl+'</b><span>Days left in '+y+'</span></div><div class="stat"><b>'+n+'</b><span>Weeks in '+yr+(sys==='iso'?' (ISO)':' (US)')+'</span></div></div>'+
+ (sys==='iso'&&yr!==y?'<div class="note">This date belongs to the last ISO week of '+yr+', because ISO week 1 is the week that contains the first Thursday of the year.</div>':'')+
+ '<h3 style="margin:18px 0 8px">All '+n+' weeks of '+yr+'</h3><div class="scroll" style="max-height:340px"><table class="tbl"><thead><tr><th>Week</th><th>Starts</th><th>Ends</th></tr></thead><tbody>'+tb+'</tbody></table></div>';
+}
+TBX.$('go').onclick=calc;TBX.$('today').onclick=function(){TBX.$('d').value=ymd(new Date());calc()};
+TBX.$('tool').addEventListener('change',calc);TBX.$('cp').onclick=function(){if(txt)TBX.copy(txt)};
+TBX.$('csv').onclick=function(){if(!rowsCsv.length)return;var b=new Blob([rowsCsv.map(function(r){return r.join(',')}).join('\\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='week-numbers-'+(TBX.$('sys').value)+'-'+csvYr+'.csv';document.body.appendChild(a);a.click();a.remove()};
+calc();
+""",
+content="""
+<h2>How to use the week number calculator</h2>
+<p>The calculator opens on today's date and shows the current week number straight away. Pick any other date to see its week, or press <b>Today</b> to jump back. Choose the numbering system you need:</p>
+<ul>
+<li><b>ISO 8601</b> is the international standard used across Europe, in much of Asia and the Middle East, and by most business software. Weeks run Monday to Sunday.</li>
+<li><b>US</b> numbering is what American calendars and Excel's default <code>WEEKNUM</code> use. Weeks run Sunday to Saturday and week 1 is the week that contains 1 January.</li>
+</ul>
+<p>The result shows the week number, the dates the week starts and ends, the number in the other system, the day of the year and how many weeks the year has. Below it is a list of every week of the year with its dates, and <b>Download CSV of all weeks</b> saves that list for a spreadsheet or planner.</p>
+
+<h2>How ISO week numbers work</h2>
+<p>ISO 8601 has three rules:</p>
+<ul>
+<li>Weeks start on Monday.</li>
+<li>Week 1 is the week that contains the year's first Thursday. In other words, it's the week that contains 4 January, and the first week with at least four days in the new year.</li>
+<li>Every week belongs to exactly one year, so the first days of January can belong to the last week of the previous year, and the last days of December can belong to week 1 of the next year.</li>
+</ul>
+<p>To find the ISO week of a date, move to the Thursday of the same Monday-to-Sunday week. The year of that Thursday is the ISO year, and counting that Thursday's weeks from the start of its year gives the week number. Most years have 52 ISO weeks. A year has 53 when it starts on a Thursday, or when it is a leap year that starts on a Wednesday. 2020 and 2026 have 53 weeks; the next one after 2026 is 2032.</p>
+
+<h2>Worked example: the turn of 2026 to 2027</h2>
+<p>1 January 2027 is a Friday. The Thursday of its week is 31 December 2026, so in ISO numbering New Year's Day 2027 falls in <b>week 53 of 2026</b>, written 2026-W53-5 (the 5 means Friday, the fifth day of the ISO week). That week runs from Monday 28 December 2026 to Sunday 3 January 2027. ISO week 1 of 2027 starts on Monday 4 January 2027, and 2027 has 52 ISO weeks.</p>
+<p>In US numbering the same date is simply <b>week 1 of 2027</b>, because week 1 is whatever week contains 1 January. That US week 1 is only two days long in 2027, Friday 1 and Saturday 2 January, and week 2 starts on Sunday 3 January. So for the first days of January the two systems can differ by a whole week number, and for most of 2027 the US number is one higher than the ISO number.</p>
+
+<h2>Week numbers in Excel, Google Sheets and code</h2>
+<ul>
+<li><b>Excel and Google Sheets:</b> <code>=ISOWEEKNUM(A1)</code> gives the ISO week. <code>=WEEKNUM(A1)</code> gives the US week (Sunday start), and <code>=WEEKNUM(A1,21)</code> is another way to get the ISO week.</li>
+<li><b>Python:</b> <code>date.isocalendar()</code> returns the ISO year, week and weekday, for example (2026, 53, 5) for 1 January 2027.</li>
+<li><b>Format strings:</b> in strftime, <code>%V</code> with <code>%G</code> is the ISO week and year, while <code>%U</code> numbers Sunday-start weeks from the first Sunday, which is not the same as Excel's <code>WEEKNUM</code>.</li>
+</ul>
+<p>Mixing up the ISO year and the calendar year is a common bug. A report that labels 1 January 2027 as "2027-W53" is wrong: it should be 2026-W53. Always pair an ISO week with the ISO year.</p>
+
+<h2>Tips</h2>
+<ul>
+<li>In Germany, the Nordic countries and the Netherlands, week numbers are written as KW (Kalenderwoche), vecka or week, and they follow ISO 8601.</li>
+<li>For shift rotas and pay periods, the CSV list gives every week's Monday and Sunday, ready to paste into a sheet. To total the hours worked in a week, use the <a href="/time-card-calculator/">time card calculator</a>.</li>
+<li>To count the days or weeks between two dates, rather than find a week number, use the <a href="/date-difference-calculator/">days between dates calculator</a>.</li>
+<li>Pregnancy weeks are counted differently, from the first day of the last period. The <a href="/due-date-calculator/">due date calculator</a> shows those.</li>
+</ul>
+
+<h2>Limitations</h2>
+<p>The calculator covers the ISO 8601 and US systems. Some organisations use their own fiscal weeks, for example a retail 4-4-5 calendar or a financial year that starts in April, and those numbers won't match either system. Middle Eastern work weeks that start on Saturday or Sunday still use ISO week numbers in most software. Dates are worked out in your browser using your device's calendar, so "today" follows your own time zone.</p>
+""",
+faq=[
+("What week number is it today?", "The calculator opens on today's date and shows the current week in ISO 8601 numbering, with the US number next to it. Switch the numbering to US if your calendar starts weeks on Sunday."),
+("Which week is 1 January 2027 in?", "In ISO numbering it is week 53 of 2026, because ISO week 1 of 2027 starts on Monday 4 January 2027. In US numbering it is week 1 of 2027."),
+("Does 2026 have 53 weeks?", "Yes. 2026 starts on a Thursday, so it has 53 ISO weeks, from Monday 29 December 2025 to Sunday 3 January 2027. 2027 has 52."),
+("Why do ISO and US week numbers differ?", "ISO weeks start on Monday and week 1 must contain the year's first Thursday. US weeks start on Sunday and week 1 is the week with 1 January in it, even if that week is only one day long."),
+("How do I get the week number in Excel?", "Use =ISOWEEKNUM(date) for ISO weeks, or =WEEKNUM(date) for US weeks that start on Sunday."),
 ]))

@@ -172,7 +172,7 @@ add("unix-timestamp", ["common.js", "unix-timestamp.js"],
     title="Unix Timestamp Converter: Epoch to Date and Back | Toolboxar",
     meta="Convert Unix timestamps to dates and back in any time zone. Detects seconds, milliseconds, microseconds and nanoseconds. Shows the current epoch time live.",
     h1="Unix Timestamp Converter", sub="Epoch time to a readable date in any time zone, and back. The unit is detected automatically.",
-    related=["date-difference-calculator", "age-calculator", "time-card-calculator", "hash-generator", "uuid-generator"],
+    related=["date-difference-calculator", "week-number-calculator", "age-calculator", "time-card-calculator", "hash-generator", "uuid-generator"],
     content="""
 <p>Convert a Unix timestamp to a readable date in any time zone, or a date back to a timestamp. Paste seconds, milliseconds, microseconds or nanoseconds; the unit is detected from the number of digits.</p>
 <h2>How to use it</h2>

@@ -162,4 +162,10 @@ QA = {
         "Find the mean, subtract it from each value, square the differences and add them up. Divide by n − 1 for a sample or by N for a whole population, then take the square root. Example: 72, 85, 90, 66, 85, 78, 94, 70 have a mean of 80 and a sample SD of 10.07."),
     "weighted-average-calculator": ("How do I calculate a weighted average?",
         "Multiply each value by its weight, add the products and divide by the total of the weights. Example: scores of 92, 85, 78 and 88 weighted 20%, 15%, 25% and 40% give 8,585 ÷ 100 = 85.85, a little above the simple average of 85.75."),
+    "due-date-calculator": ("How do I calculate my pregnancy due date?",
+        "Add 280 days (40 weeks) to the first day of your last period, then adjust for your cycle length: a 31-day cycle adds 3 days. Example: a last period on 1 April 2026 with a 28-day cycle gives a due date of 6 January 2027. From conception, add 266 days."),
+    "macro-calculator": ("How do I calculate my macros?",
+        "Estimate your daily calories, set protein per kilogram of body weight, give fat a share of calories and let carbs fill the rest. Example: a 2,390 kcal target, 77 kg body weight, 1.6 g/kg protein and 30% fat gives 123 g protein, 80 g fat and 295 g carbs."),
+    "week-number-calculator": ("What week number is it?",
+        "The calculator shows today's week number as soon as it opens. In ISO 8601 numbering, weeks start on Monday and week 1 contains the first Thursday, so 1 January 2027 falls in week 53 of 2026 (28 December to 3 January). ISO week 1 of 2027 starts Monday 4 January."),
 }
