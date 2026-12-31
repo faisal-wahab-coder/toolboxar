@@ -176,6 +176,20 @@ def card(t):
 
 def write(path, content):
     d = page_lastmod(path, content)
+    # Machine-readable dates (after hashing, so markup changes never move a page's date)
+    content = content.replace("Last updated " + LASTMOD, f'Last updated <time datetime="{d}">{d}</time>')
+    content = content.replace("Dates checked " + LASTMOD_LONG, f'Dates checked <time datetime="{d}">{long_date(d)}</time>')
+    m = re.match(r"^/(holidays|currency)/[^/]+/$", path)
+    if m and '"Article"' not in content:
+        t = re.search(r"<title>([^<]*)</title>", content)
+        art = {"@context": "https://schema.org", "@type": "Article",
+               "headline": html.unescape(t.group(1)) if t else NAME,
+               "datePublished": "2026-12-09" if m.group(1) == "holidays" else "2026-12-10",
+               "dateModified": d, "mainEntityOfPage": SITE + path, "image": SITE + "/assets/og.png",
+               "author": {"@type": "Organization", "name": NAME, "url": SITE + "/"},
+               "publisher": {"@type": "Organization", "name": NAME, "url": SITE + "/",
+                             "logo": {"@type": "ImageObject", "url": SITE + "/assets/logo-512.png"}}}
+        content = content.replace("</head>", '<script type="application/ld+json">' + json.dumps(art, ensure_ascii=False) + "</script>\n</head>", 1)
     content = content.replace(LASTMOD_LONG, long_date(d)).replace(LASTMOD, d)
     full = os.path.join(DIST, path.strip("/"), "index.html") if not path.endswith(".html") else os.path.join(DIST, path.strip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -187,7 +201,9 @@ def write(path, content):
         print(f"WARNING meta description {len(m.group(1))} chars (want 120-155): {path}")
 
 ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "name": "Toolboxar", "url": "https://toolboxar.com/",
-          "logo": "https://toolboxar.com/assets/logo.svg",
+          "logo": {"@type": "ImageObject", "url": "https://toolboxar.com/assets/logo-512.png", "width": 512, "height": 512},
+          "image": "https://toolboxar.com/assets/og.png",
+          "description": "Toolboxar is a free collection of online calculators, PDF, image, text and developer tools that run in the browser, with no sign-up.",
           "founder": {"@type": "Person", "name": "Faisal Wahab", "url": "https://www.faisalwahab.com/"},
           "email": "contact@toolboxar.com",
           "contactPoint": [
