@@ -257,6 +257,114 @@ UP["date-difference-calculator"] = dict(
 )
 
 
+# ---------------------------------------------------------------- Batch 2 (1 Jan 2027): picked with DataForSEO
+# volumes (US): take home pay calculator 60,500 (KD 22), biweekly paycheck calculator 6,600 (KD 13),
+# flip image 22,200 (KD 4), how to rotate a picture on iphone 12,100 (KD 8), xml beautifier 2,900 (KD 9),
+# xml formatter 18,100 (KD 3), standard deviation formula 110,000, credit card payoff calculator 27,100 (KD 10).
+
+UP["paycheck-calculator"] = dict(
+    content_add="""
+<h2>Hourly, biweekly and salary paychecks</h2>
+<p>The same calculator works whether you are paid by the hour or on a salary. Pick <b>Hour</b> and enter your usual weekly hours, or <b>Year (salary)</b> for an annual figure, then choose how often you are paid. Biweekly means every two weeks, which is 26 paychecks a year; semi-monthly (twice a month) is 24, so each semi-monthly paycheck is a little bigger.</p>
+<p><b>Example (hourly, biweekly):</b> a single filer earning $25 an hour for 40 hours a week in a state with no income tax earns $52,000 a year, or $2,000 gross every two weeks. Federal income tax is $3,992 a year ($52,000 − $16,600 standard deduction = $35,400 taxable; 10% of $12,800 plus 12% of $22,600), or $153.54 per paycheck. Social Security takes $124.00 and Medicare $29.00. Take-home pay is about <b>$1,693.46</b> every two weeks, or $44,030 a year, with no 401(k) or other deductions.</p>
+<h2>States with no state income tax on wages</h2>
+<p>If you work in Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington or Wyoming, enter 0% as the state rate. Your paycheck then only loses federal income tax, Social Security and Medicare, plus any pre-tax deductions. Some cities and states also charge local taxes or payroll contributions (for example state disability insurance), so check your pay stub for lines this calculator doesn't show.</p>
+<h2>Gross pay vs net pay</h2>
+<p><b>Gross pay</b> is what you earn before anything is taken out: your salary or your hours times your rate. <b>Net pay</b>, or take-home pay, is what reaches your bank account. The difference is taxes plus deductions such as 401(k), health insurance and HSA contributions. To turn an hourly rate into a yearly salary first, use the <a href="/salary-to-hourly-calculator/">salary to hourly calculator</a>.</p>
+""",
+    faq_add=[
+        ("How much is $25 an hour biweekly after taxes?", "For a single filer working 40 hours a week in a state with no income tax, $25 an hour is $2,000 gross every two weeks and about $1,693 after federal income tax, Social Security and Medicare in 2027."),
+        ("Which states have no income tax on wages?", "Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming. Enter 0% as the state rate if you work in one of them."),
+    ],
+)
+
+UP["rotate-image"] = dict(
+    title="Rotate & Flip Image Online: 90°, 180° or Any Angle",
+    h1="Rotate & Flip Image",
+    meta="Rotate or flip JPG, PNG and WebP images: turn them 90°, 180° or any angle, mirror them, and download one or a batch. Free, private, nothing uploaded.",
+    content_add="""
+<h2>How to flip an image</h2>
+<p>To flip a picture without turning it, choose <b>Don't rotate (flip only)</b>, then pick a flip: <b>Mirror (flip left to right)</b> makes a mirror image, which fixes selfies with back-to-front writing; <b>Flip top to bottom</b> turns the picture upside down like a reflection in water; <b>Both</b> does the two at once, which looks the same as a 180° turn. Flips move pixels without blending them, so the picture stays sharp.</p>
+<h2>How to rotate a picture on iPhone, Android, Windows and Mac</h2>
+<ul>
+<li><b>iPhone and iPad:</b> open the photo in Photos, tap <b>Edit</b>, then the <b>Crop</b> button. Tap the rotate icon at the top to turn it 90° counter-clockwise (tap again for more), or the flip icon next to it to mirror it. Tap <b>Done</b>.</li>
+<li><b>Android (Google Photos):</b> open the photo, tap <b>Edit</b>, then <b>Crop</b>, and tap the rotate icon until it's the right way up. Save a copy.</li>
+<li><b>Windows:</b> in the Photos app, press <b>Ctrl+R</b> to rotate 90° clockwise.</li>
+<li><b>Mac:</b> in Preview, press <b>⌘+R</b> to rotate right or <b>⌘+L</b> to rotate left; <b>Tools → Flip Horizontal</b> mirrors the image.</li>
+</ul>
+<p>These built-in tools handle one photo at a time. This page rotates or flips a whole batch the same way and gives you a ZIP, which is quicker for a folder of sideways scans.</p>
+""",
+    faq_add=[
+        ("How do I rotate a picture on my iPhone?", "Open it in Photos, tap Edit, then the Crop button, and tap the rotate icon until the photo is upright. Tap Done. To rotate many photos at once, open this page in Safari and choose them together."),
+        ("Does rotating or flipping a photo reduce its quality?", "Quarter turns, half turns and flips move pixels without blending them, so the picture itself stays sharp. JPG and WebP files are re-saved at 92% quality; choose PNG to avoid any re-compression."),
+    ],
+)
+
+UP["xml-formatter"] = dict(
+    title="XML Formatter Online: Beautify, Validate & Minify",
+    content_add="""
+<h2>XML formatter, beautifier or pretty printer?</h2>
+<p>They are three names for the same job: adding line breaks and indentation so each element sits on its own line, nested under its parent. “Beautify” and “pretty print” usually mean exactly what <b>Format</b> does here. <b>Minify</b> is the opposite: it removes the whitespace between tags to make the file as small as possible.</p>
+<h2>Example</h2>
+<p>This one-line XML:</p>
+<pre style="white-space:pre-wrap;word-break:break-all"><code>&lt;order id="42"&gt;&lt;item sku="A1"&gt;Pen&lt;/item&gt;&lt;item sku="B7"&gt;Paper&lt;/item&gt;&lt;/order&gt;</code></pre>
+<p>formatted with 2-space indentation becomes:</p>
+<pre style="white-space:pre-wrap;word-break:break-all"><code>&lt;order id="42"&gt;
+  &lt;item sku="A1"&gt;Pen&lt;/item&gt;
+  &lt;item sku="B7"&gt;Paper&lt;/item&gt;
+&lt;/order&gt;</code></pre>
+<p>The text inside each <code>&lt;item&gt;</code> stays on the same line as its tags, so no spaces are added to the values.</p>
+<h2>Formatting XML in VS Code and Notepad++</h2>
+<ul>
+<li><b>VS Code:</b> install an XML extension (for example Red Hat's “XML”), then run <b>Format Document</b> with <b>Shift+Alt+F</b> on Windows, <b>⇧⌥F</b> on Mac or <b>Ctrl+Shift+I</b> on Linux.</li>
+<li><b>Notepad++:</b> install the <b>XML Tools</b> plugin from the Plugins Admin, then choose <b>Plugins → XML Tools → Pretty print</b>.</li>
+</ul>
+<p>This page needs no install and also tells you exactly where malformed XML breaks, which is handy for a quick check of an API response, a sitemap or a config file.</p>
+""",
+    faq_add=[
+        ("How do I pretty print XML?", "Paste the XML into the box above, choose the indentation (2 spaces, 4 spaces or tabs) and press Format. Pretty printing, beautifying and formatting all mean the same thing."),
+        ("How do I format XML in Notepad++?", "Install the XML Tools plugin from Plugins Admin, then use Plugins → XML Tools → Pretty print. Or paste the XML here, which needs no plugin and also shows the position of any error."),
+    ],
+)
+
+UP["standard-deviation-calculator"] = dict(
+    content_add="""
+<h2>Standard deviation on a TI-84 calculator</h2>
+<ol>
+<li>Press <b>STAT</b>, choose <b>1:Edit</b>, and type your numbers into list <b>L1</b>.</li>
+<li>Press <b>STAT</b>, move right to <b>CALC</b>, choose <b>1:1-Var Stats</b> and press <b>ENTER</b> (select L1 if asked).</li>
+<li><b>Sx</b> is the sample standard deviation and <b>σx</b> is the population standard deviation. <b>x̄</b> is the mean and <b>n</b> the count.</li>
+</ol>
+<p>For the eight test scores in the example above, the TI-84 shows Sx = 10.0712 and σx = 9.4207, the same as this calculator.</p>
+<h2>Standard deviation formula in words</h2>
+<p>Find the mean, subtract it from every value, square each difference, add the squares, divide by n − 1 (sample) or N (population), and take the square root. The table under the result shows every one of these steps for your own numbers, so you can copy the working into homework or a lab report.</p>
+""",
+    faq_add=[
+        ("How do I find standard deviation on a TI-84?", "Enter the data in L1 (STAT → Edit), then run STAT → CALC → 1-Var Stats. Sx is the sample standard deviation and σx the population one."),
+        ("What is the formula for standard deviation?", "Sample: s = √(Σ(x − x̄)² ÷ (n − 1)). Population: σ = √(Σ(x − x̄)² ÷ N). x̄ is the mean and n or N the number of values."),
+    ],
+)
+
+UP["credit-card-payoff-calculator"] = dict(
+    content_add="""
+<h2>How long it takes to pay off a credit card at 22.9% APR</h2>
+<p>Months to clear the balance with a fixed monthly payment and no new charges, and the total interest paid (interest charged monthly at APR ÷ 12):</p>
+<div style="overflow-x:auto"><table class="tbl" style="min-width:520px"><thead><tr><th>Balance</th><th>$100 a month</th><th>$200 a month</th><th>$300 a month</th><th>$500 a month</th></tr></thead><tbody>
+<tr><td>$2,000</td><td>26 months · $543</td><td>12 months · $241</td><td>8 months · $160</td><td>5 months · $101</td></tr>
+<tr><td>$5,000</td><td>164 months · $11,308</td><td>35 months · $1,860</td><td>21 months · $1,076</td><td>12 months · $602</td></tr>
+<tr><td>$10,000</td><td>Never (interest is $191 a month)</td><td>164 months · $22,616</td><td>54 months · $6,044</td><td>26 months · $2,716</td></tr>
+</tbody></table></div>
+<p>The jump is the point: on $5,000, paying $200 instead of $100 cuts the time from almost 14 years to under 3 and saves about $9,400 in interest. When the payment is only a little above the monthly interest, most of it never reaches the balance.</p>
+<h2>The minimum payment trap</h2>
+<p>Card issuers usually set the minimum at a small percentage of the balance plus interest, so the minimum falls as the balance falls and repayment can stretch over many years. Your statement includes a “minimum payment warning” showing how long minimum payments alone would take. Paying a fixed amount, as in the table, is what makes the balance shrink steadily.</p>
+""",
+    faq_add=[
+        ("How long does it take to pay off $10,000 in credit card debt?", "At 22.9% APR with no new charges: about 26 months at $500 a month, 54 months at $300 and 164 months at $200. At $100 a month it never gets paid off, because the interest is about $191 a month."),
+        ("How can I pay off credit card debt faster?", "Pay a fixed amount well above the minimum, stop new charges on the card, and consider a 0% balance transfer if the fee is lower than the interest you would pay. With several cards, compare avalanche and snowball in the debt payoff planner."),
+    ],
+)
+
+
 def apply_upgrades(tools):
     for t in tools:
         u = UP.get(t["slug"])
